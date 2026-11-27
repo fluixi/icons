@@ -7,7 +7,6 @@ import { nodeResolve } from "@rollup/plugin-node-resolve";
 import commonjs from "@rollup/plugin-commonjs";
 import json from "@rollup/plugin-json";
 import glob from "fast-glob";
-import typescript from "@rollup/plugin-typescript";
 import { formatCode } from "./format-code.js";
 
 const CDN_DIST_DIR = path.resolve("cdn");
@@ -57,17 +56,17 @@ async function buildCdnBundle(info: {
     entry.replace("src/", "dist/src/").replace(".ts", ".js"),
   )}'`;
 
-  const tsconfig = path.resolve(srcDir.replace(/src\/?$/, ""), "tsconfig.json");
-  const out_dir = path.resolve(CDN_DIST_DIR);
+  // generate already compiled the set to dist/src: bundle that JavaScript instead of
+  // compiling every source again, which also wrote unused declarations into cdn/src.
+  const compiledEntry = entry.replace("src/", "dist/src/").replace(".ts", ".js");
 
   console.log(pc.cyan(`\n🔧 ${name}`));
   const bundle = await rollup({
-    input: entry,
+    input: compiledEntry,
     plugins: [
       nodeResolve({ extensions: [".ts", ".js"] }),
       commonjs(),
       json(),
-      typescript({ tsconfig, outDir: out_dir }),
       terser({ format: { comments: /License|MIT|ISC|Apache/i }, compress: true }),
     ],
   });
@@ -101,7 +100,8 @@ export async function generateAllCdnBundles() {
   if (iconSetsFilter)
     console.log(pc.yellow(`[ICON_SETS] ${[...iconSetsFilter].join(", ")}`));
 
-  const pkgJsonPaths = await glob("packages/icons/*/package.json", { onlyFiles: true });
+  // Sorted: glob order varies between runs, and it sets the order of the super bundle.
+  const pkgJsonPaths = (await glob("packages/icons/*/package.json", { onlyFiles: true })).sort();
   const pkgInfos = pkgJsonPaths
     .filter((p) => {
       if (!iconSetsFilter) return true;
