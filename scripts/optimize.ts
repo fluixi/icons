@@ -54,6 +54,12 @@ export function optimizeSVG(svg: string, setName: string) {
 const KEEPS_COLOURS = new Set(["flags"]);
 // These sets leave the root fill unset, which draws black: follow the text colour.
 const FILL_CURRENT_COLOUR = new Set(["simple-icons", "material-symbols", "material-design", "octicons"]);
+// Iconoir strokes each path and not the root; the child strokes are removed below, so the
+// root takes the stroke or the icon draws nothing.
+const HOIST_STROKE = new Set(["iconoir"]);
+
+const hasChildStroke = (node: any): boolean =>
+    (node.children ?? []).some((child: any) => (child.attributes?.stroke && child.attributes.stroke !== "none") || hasChildStroke(child));
 
 function optimizeUncached(svg: string, setName: string) {
     const keepsColours = KEEPS_COLOURS.has(setName);
@@ -89,6 +95,18 @@ function optimizeUncached(svg: string, setName: string) {
             },
             {
                 name: "removeDimensions",
+            },
+            {
+                name: "hoistStroke",
+                fn: () => ({
+                    element: {
+                        enter: (node: any, parent: any) => {
+                            if (HOIST_STROKE.has(setName) && node.name === "svg" && parent.type === "root" && !node.attributes.stroke && hasChildStroke(node)) {
+                                node.attributes.stroke = "currentColor";
+                            }
+                        },
+                    },
+                }),
             },
             ...(keepsColours ? [] : [{
                 name: "removeAttributesBySelector" as const,

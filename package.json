@@ -20,7 +20,8 @@
     "changeset":     "changeset",
     "version":       "changeset version",
     "check:exports": "tsx scripts/check-exports.ts",
-    "release":       "pnpm run build && pnpm run sprites && pnpm run check:exports && changeset publish"
+    "check:visible": "tsx scripts/check-visible.ts",
+    "release":       "pnpm run build && pnpm run sprites && pnpm run check:exports && pnpm run check:visible && changeset publish"
   },
   "devDependencies": {
     "@changesets/cli":              "^2.31.0",
