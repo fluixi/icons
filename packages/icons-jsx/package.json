@@ -141,6 +141,50 @@
       "types": "./dist/bootstrap/index.d.ts",
       "default": "./dist/bootstrap/index.jsx"
     },
+    "./material-symbols": {
+      "types": "./dist/material-symbols/index.d.ts",
+      "default": "./dist/material-symbols/index.js"
+    },
+    "./material-symbols/outlined": {
+      "types": "./dist/material-symbols/outlined/index.d.ts",
+      "default": "./dist/material-symbols/outlined/index.jsx"
+    },
+    "./material-symbols/outlined-filled": {
+      "types": "./dist/material-symbols/outlined-filled/index.d.ts",
+      "default": "./dist/material-symbols/outlined-filled/index.jsx"
+    },
+    "./material-symbols/rounded": {
+      "types": "./dist/material-symbols/rounded/index.d.ts",
+      "default": "./dist/material-symbols/rounded/index.jsx"
+    },
+    "./material-symbols/rounded-filled": {
+      "types": "./dist/material-symbols/rounded-filled/index.d.ts",
+      "default": "./dist/material-symbols/rounded-filled/index.jsx"
+    },
+    "./material-symbols/sharp": {
+      "types": "./dist/material-symbols/sharp/index.d.ts",
+      "default": "./dist/material-symbols/sharp/index.jsx"
+    },
+    "./material-symbols/sharp-filled": {
+      "types": "./dist/material-symbols/sharp-filled/index.d.ts",
+      "default": "./dist/material-symbols/sharp-filled/index.jsx"
+    },
+    "./simple-icons": {
+      "types": "./dist/simple-icons/index.d.ts",
+      "default": "./dist/simple-icons/index.jsx"
+    },
+    "./flags": {
+      "types": "./dist/flags/index.d.ts",
+      "default": "./dist/flags/index.js"
+    },
+    "./flags/4x3": {
+      "types": "./dist/flags/4x3/index.d.ts",
+      "default": "./dist/flags/4x3/index.jsx"
+    },
+    "./flags/1x1": {
+      "types": "./dist/flags/1x1/index.d.ts",
+      "default": "./dist/flags/1x1/index.jsx"
+    },
     "./iconoir": {
       "types": "./dist/iconoir/index.d.ts",
       "default": "./dist/iconoir/index.js"

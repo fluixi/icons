@@ -14,6 +14,9 @@ export const SETS: SetDef[] = [
   { pkg: "icon-remix",           routes: [{ api: "remix",                 src: "" }] },
   { pkg: "icon-phosphor",        routes: [{ api: "phosphor",              src: "" }, { api: "phosphor/regular", src: "regular" }, { api: "phosphor/fill", src: "fill" }, { api: "phosphor/bold", src: "bold" }, { api: "phosphor/light", src: "light" }, { api: "phosphor/thin", src: "thin" }, { api: "phosphor/duotone", src: "duotone" }] },
   { pkg: "icon-bootstrap",       routes: [{ api: "bootstrap",             src: "__default__" }] },
+  { pkg: "icon-material-symbols", routes: [{ api: "material-symbols", src: "" }, { api: "material-symbols/outlined", src: "outlined" }, { api: "material-symbols/outlined-filled", src: "outlined-filled" }, { api: "material-symbols/rounded", src: "rounded" }, { api: "material-symbols/rounded-filled", src: "rounded-filled" }, { api: "material-symbols/sharp", src: "sharp" }, { api: "material-symbols/sharp-filled", src: "sharp-filled" }] },
+  { pkg: "icon-simple-icons",    routes: [{ api: "simple-icons",          src: "__default__" }] },
+  { pkg: "icon-flags",           routes: [{ api: "flags",                 src: "" }, { api: "flags/4x3", src: "4x3" }, { api: "flags/1x1", src: "1x1" }] },
   { pkg: "icon-iconoir",         routes: [{ api: "iconoir",               src: "" }, { api: "iconoir/regular", src: "regular" }, { api: "iconoir/solid", src: "solid" }] },
   { pkg: "icon-internal",        routes: [{ api: "internal",              src: "" }, { api: "internal/filled", src: "filled" }, { api: "internal/outline", src: "outline" }] },
 ];

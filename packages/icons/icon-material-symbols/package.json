@@ -1,0 +1,418 @@
+{
+  "name": "@fluixi-icons/icon-material-symbols",
+  "description": "Material Symbols SVG data, outlined, rounded and sharp, default and filled",
+  "version": "0.0.4",
+  "license": "MIT",
+  "private": false,
+  "publishConfig": {
+    "registry": "https://registry.npmjs.org/",
+    "access": "public"
+  },
+  "type": "module",
+  "main": "dist/src/index.js",
+  "module": "dist/src/index.js",
+  "types": "dist/src/index.d.ts",
+  "files": [
+    "dist",
+    "LICENSE",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsc --project tsconfig.json"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/fluixi/icons.git",
+    "directory": "packages/icons/icon-material-symbols"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/src/index.d.ts",
+      "default": "./dist/src/index.js"
+    },
+    "./all": {
+      "types": "./dist/src/all.d.ts",
+      "default": "./dist/src/all.js",
+      "import": "./dist/src/all.js",
+      "require": "./dist/src/all.js"
+    },
+    "./all.js": {
+      "types": "./dist/src/all.d.ts",
+      "default": "./dist/src/all.js",
+      "import": "./dist/src/all.js",
+      "require": "./dist/src/all.js"
+    },
+    "./src/all": {
+      "types": "./dist/src/all.d.ts",
+      "default": "./dist/src/all.js",
+      "import": "./dist/src/all.js",
+      "require": "./dist/src/all.js"
+    },
+    "./src/all.js": {
+      "types": "./dist/src/all.d.ts",
+      "default": "./dist/src/all.js",
+      "import": "./dist/src/all.js",
+      "require": "./dist/src/all.js"
+    },
+    "./icons/index": {
+      "types": "./dist/src/icons/index.d.ts",
+      "default": "./dist/src/icons/index.js",
+      "import": "./dist/src/icons/index.js",
+      "require": "./dist/src/icons/index.js"
+    },
+    "./icons/index.js": {
+      "types": "./dist/src/icons/index.d.ts",
+      "default": "./dist/src/icons/index.js",
+      "import": "./dist/src/icons/index.js",
+      "require": "./dist/src/icons/index.js"
+    },
+    "./src/icons/index": {
+      "types": "./dist/src/icons/index.d.ts",
+      "default": "./dist/src/icons/index.js",
+      "import": "./dist/src/icons/index.js",
+      "require": "./dist/src/icons/index.js"
+    },
+    "./src/icons/index.js": {
+      "types": "./dist/src/icons/index.d.ts",
+      "default": "./dist/src/icons/index.js",
+      "import": "./dist/src/icons/index.js",
+      "require": "./dist/src/icons/index.js"
+    },
+    "./index": {
+      "types": "./dist/src/index.d.ts",
+      "default": "./dist/src/index.js",
+      "import": "./dist/src/index.js",
+      "require": "./dist/src/index.js"
+    },
+    "./index.js": {
+      "types": "./dist/src/index.d.ts",
+      "default": "./dist/src/index.js",
+      "import": "./dist/src/index.js",
+      "require": "./dist/src/index.js"
+    },
+    "./src/index": {
+      "types": "./dist/src/index.d.ts",
+      "default": "./dist/src/index.js",
+      "import": "./dist/src/index.js",
+      "require": "./dist/src/index.js"
+    },
+    "./src/index.js": {
+      "types": "./dist/src/index.d.ts",
+      "default": "./dist/src/index.js",
+      "import": "./dist/src/index.js",
+      "require": "./dist/src/index.js"
+    },
+    "./icons/outlined/index": {
+      "types": "./dist/src/icons/outlined/index.d.ts",
+      "default": "./dist/src/icons/outlined/index.js",
+      "import": "./dist/src/icons/outlined/index.js",
+      "require": "./dist/src/icons/outlined/index.js"
+    },
+    "./icons/outlined/index.js": {
+      "types": "./dist/src/icons/outlined/index.d.ts",
+      "default": "./dist/src/icons/outlined/index.js",
+      "import": "./dist/src/icons/outlined/index.js",
+      "require": "./dist/src/icons/outlined/index.js"
+    },
+    "./src/icons/outlined/index": {
+      "types": "./dist/src/icons/outlined/index.d.ts",
+      "default": "./dist/src/icons/outlined/index.js",
+      "import": "./dist/src/icons/outlined/index.js",
+      "require": "./dist/src/icons/outlined/index.js"
+    },
+    "./src/icons/outlined/index.js": {
+      "types": "./dist/src/icons/outlined/index.d.ts",
+      "default": "./dist/src/icons/outlined/index.js",
+      "import": "./dist/src/icons/outlined/index.js",
+      "require": "./dist/src/icons/outlined/index.js"
+    },
+    "./icons/outlined-filled/index": {
+      "types": "./dist/src/icons/outlined-filled/index.d.ts",
+      "default": "./dist/src/icons/outlined-filled/index.js",
+      "import": "./dist/src/icons/outlined-filled/index.js",
+      "require": "./dist/src/icons/outlined-filled/index.js"
+    },
+    "./icons/outlined-filled/index.js": {
+      "types": "./dist/src/icons/outlined-filled/index.d.ts",
+      "default": "./dist/src/icons/outlined-filled/index.js",
+      "import": "./dist/src/icons/outlined-filled/index.js",
+      "require": "./dist/src/icons/outlined-filled/index.js"
+    },
+    "./src/icons/outlined-filled/index": {
+      "types": "./dist/src/icons/outlined-filled/index.d.ts",
+      "default": "./dist/src/icons/outlined-filled/index.js",
+      "import": "./dist/src/icons/outlined-filled/index.js",
+      "require": "./dist/src/icons/outlined-filled/index.js"
+    },
+    "./src/icons/outlined-filled/index.js": {
+      "types": "./dist/src/icons/outlined-filled/index.d.ts",
+      "default": "./dist/src/icons/outlined-filled/index.js",
+      "import": "./dist/src/icons/outlined-filled/index.js",
+      "require": "./dist/src/icons/outlined-filled/index.js"
+    },
+    "./icons/rounded/index": {
+      "types": "./dist/src/icons/rounded/index.d.ts",
+      "default": "./dist/src/icons/rounded/index.js",
+      "import": "./dist/src/icons/rounded/index.js",
+      "require": "./dist/src/icons/rounded/index.js"
+    },
+    "./icons/rounded/index.js": {
+      "types": "./dist/src/icons/rounded/index.d.ts",
+      "default": "./dist/src/icons/rounded/index.js",
+      "import": "./dist/src/icons/rounded/index.js",
+      "require": "./dist/src/icons/rounded/index.js"
+    },
+    "./src/icons/rounded/index": {
+      "types": "./dist/src/icons/rounded/index.d.ts",
+      "default": "./dist/src/icons/rounded/index.js",
+      "import": "./dist/src/icons/rounded/index.js",
+      "require": "./dist/src/icons/rounded/index.js"
+    },
+    "./src/icons/rounded/index.js": {
+      "types": "./dist/src/icons/rounded/index.d.ts",
+      "default": "./dist/src/icons/rounded/index.js",
+      "import": "./dist/src/icons/rounded/index.js",
+      "require": "./dist/src/icons/rounded/index.js"
+    },
+    "./icons/rounded-filled/index": {
+      "types": "./dist/src/icons/rounded-filled/index.d.ts",
+      "default": "./dist/src/icons/rounded-filled/index.js",
+      "import": "./dist/src/icons/rounded-filled/index.js",
+      "require": "./dist/src/icons/rounded-filled/index.js"
+    },
+    "./icons/rounded-filled/index.js": {
+      "types": "./dist/src/icons/rounded-filled/index.d.ts",
+      "default": "./dist/src/icons/rounded-filled/index.js",
+      "import": "./dist/src/icons/rounded-filled/index.js",
+      "require": "./dist/src/icons/rounded-filled/index.js"
+    },
+    "./src/icons/rounded-filled/index": {
+      "types": "./dist/src/icons/rounded-filled/index.d.ts",
+      "default": "./dist/src/icons/rounded-filled/index.js",
+      "import": "./dist/src/icons/rounded-filled/index.js",
+      "require": "./dist/src/icons/rounded-filled/index.js"
+    },
+    "./src/icons/rounded-filled/index.js": {
+      "types": "./dist/src/icons/rounded-filled/index.d.ts",
+      "default": "./dist/src/icons/rounded-filled/index.js",
+      "import": "./dist/src/icons/rounded-filled/index.js",
+      "require": "./dist/src/icons/rounded-filled/index.js"
+    },
+    "./icons/sharp/index": {
+      "types": "./dist/src/icons/sharp/index.d.ts",
+      "default": "./dist/src/icons/sharp/index.js",
+      "import": "./dist/src/icons/sharp/index.js",
+      "require": "./dist/src/icons/sharp/index.js"
+    },
+    "./icons/sharp/index.js": {
+      "types": "./dist/src/icons/sharp/index.d.ts",
+      "default": "./dist/src/icons/sharp/index.js",
+      "import": "./dist/src/icons/sharp/index.js",
+      "require": "./dist/src/icons/sharp/index.js"
+    },
+    "./src/icons/sharp/index": {
+      "types": "./dist/src/icons/sharp/index.d.ts",
+      "default": "./dist/src/icons/sharp/index.js",
+      "import": "./dist/src/icons/sharp/index.js",
+      "require": "./dist/src/icons/sharp/index.js"
+    },
+    "./src/icons/sharp/index.js": {
+      "types": "./dist/src/icons/sharp/index.d.ts",
+      "default": "./dist/src/icons/sharp/index.js",
+      "import": "./dist/src/icons/sharp/index.js",
+      "require": "./dist/src/icons/sharp/index.js"
+    },
+    "./icons/sharp-filled/index": {
+      "types": "./dist/src/icons/sharp-filled/index.d.ts",
+      "default": "./dist/src/icons/sharp-filled/index.js",
+      "import": "./dist/src/icons/sharp-filled/index.js",
+      "require": "./dist/src/icons/sharp-filled/index.js"
+    },
+    "./icons/sharp-filled/index.js": {
+      "types": "./dist/src/icons/sharp-filled/index.d.ts",
+      "default": "./dist/src/icons/sharp-filled/index.js",
+      "import": "./dist/src/icons/sharp-filled/index.js",
+      "require": "./dist/src/icons/sharp-filled/index.js"
+    },
+    "./src/icons/sharp-filled/index": {
+      "types": "./dist/src/icons/sharp-filled/index.d.ts",
+      "default": "./dist/src/icons/sharp-filled/index.js",
+      "import": "./dist/src/icons/sharp-filled/index.js",
+      "require": "./dist/src/icons/sharp-filled/index.js"
+    },
+    "./src/icons/sharp-filled/index.js": {
+      "types": "./dist/src/icons/sharp-filled/index.d.ts",
+      "default": "./dist/src/icons/sharp-filled/index.js",
+      "import": "./dist/src/icons/sharp-filled/index.js",
+      "require": "./dist/src/icons/sharp-filled/index.js"
+    },
+    "./icons/outlined/all": {
+      "types": "./dist/src/icons/outlined/all.d.ts",
+      "default": "./dist/src/icons/outlined/all.js",
+      "import": "./dist/src/icons/outlined/all.js",
+      "require": "./dist/src/icons/outlined/all.js"
+    },
+    "./icons/outlined/all.js": {
+      "types": "./dist/src/icons/outlined/all.d.ts",
+      "default": "./dist/src/icons/outlined/all.js",
+      "import": "./dist/src/icons/outlined/all.js",
+      "require": "./dist/src/icons/outlined/all.js"
+    },
+    "./src/icons/outlined/all": {
+      "types": "./dist/src/icons/outlined/all.d.ts",
+      "default": "./dist/src/icons/outlined/all.js",
+      "import": "./dist/src/icons/outlined/all.js",
+      "require": "./dist/src/icons/outlined/all.js"
+    },
+    "./src/icons/outlined/all.js": {
+      "types": "./dist/src/icons/outlined/all.d.ts",
+      "default": "./dist/src/icons/outlined/all.js",
+      "import": "./dist/src/icons/outlined/all.js",
+      "require": "./dist/src/icons/outlined/all.js"
+    },
+    "./icons/outlined-filled/all": {
+      "types": "./dist/src/icons/outlined-filled/all.d.ts",
+      "default": "./dist/src/icons/outlined-filled/all.js",
+      "import": "./dist/src/icons/outlined-filled/all.js",
+      "require": "./dist/src/icons/outlined-filled/all.js"
+    },
+    "./icons/outlined-filled/all.js": {
+      "types": "./dist/src/icons/outlined-filled/all.d.ts",
+      "default": "./dist/src/icons/outlined-filled/all.js",
+      "import": "./dist/src/icons/outlined-filled/all.js",
+      "require": "./dist/src/icons/outlined-filled/all.js"
+    },
+    "./src/icons/outlined-filled/all": {
+      "types": "./dist/src/icons/outlined-filled/all.d.ts",
+      "default": "./dist/src/icons/outlined-filled/all.js",
+      "import": "./dist/src/icons/outlined-filled/all.js",
+      "require": "./dist/src/icons/outlined-filled/all.js"
+    },
+    "./src/icons/outlined-filled/all.js": {
+      "types": "./dist/src/icons/outlined-filled/all.d.ts",
+      "default": "./dist/src/icons/outlined-filled/all.js",
+      "import": "./dist/src/icons/outlined-filled/all.js",
+      "require": "./dist/src/icons/outlined-filled/all.js"
+    },
+    "./icons/rounded/all": {
+      "types": "./dist/src/icons/rounded/all.d.ts",
+      "default": "./dist/src/icons/rounded/all.js",
+      "import": "./dist/src/icons/rounded/all.js",
+      "require": "./dist/src/icons/rounded/all.js"
+    },
+    "./icons/rounded/all.js": {
+      "types": "./dist/src/icons/rounded/all.d.ts",
+      "default": "./dist/src/icons/rounded/all.js",
+      "import": "./dist/src/icons/rounded/all.js",
+      "require": "./dist/src/icons/rounded/all.js"
+    },
+    "./src/icons/rounded/all": {
+      "types": "./dist/src/icons/rounded/all.d.ts",
+      "default": "./dist/src/icons/rounded/all.js",
+      "import": "./dist/src/icons/rounded/all.js",
+      "require": "./dist/src/icons/rounded/all.js"
+    },
+    "./src/icons/rounded/all.js": {
+      "types": "./dist/src/icons/rounded/all.d.ts",
+      "default": "./dist/src/icons/rounded/all.js",
+      "import": "./dist/src/icons/rounded/all.js",
+      "require": "./dist/src/icons/rounded/all.js"
+    },
+    "./icons/rounded-filled/all": {
+      "types": "./dist/src/icons/rounded-filled/all.d.ts",
+      "default": "./dist/src/icons/rounded-filled/all.js",
+      "import": "./dist/src/icons/rounded-filled/all.js",
+      "require": "./dist/src/icons/rounded-filled/all.js"
+    },
+    "./icons/rounded-filled/all.js": {
+      "types": "./dist/src/icons/rounded-filled/all.d.ts",
+      "default": "./dist/src/icons/rounded-filled/all.js",
+      "import": "./dist/src/icons/rounded-filled/all.js",
+      "require": "./dist/src/icons/rounded-filled/all.js"
+    },
+    "./src/icons/rounded-filled/all": {
+      "types": "./dist/src/icons/rounded-filled/all.d.ts",
+      "default": "./dist/src/icons/rounded-filled/all.js",
+      "import": "./dist/src/icons/rounded-filled/all.js",
+      "require": "./dist/src/icons/rounded-filled/all.js"
+    },
+    "./src/icons/rounded-filled/all.js": {
+      "types": "./dist/src/icons/rounded-filled/all.d.ts",
+      "default": "./dist/src/icons/rounded-filled/all.js",
+      "import": "./dist/src/icons/rounded-filled/all.js",
+      "require": "./dist/src/icons/rounded-filled/all.js"
+    },
+    "./icons/sharp/all": {
+      "types": "./dist/src/icons/sharp/all.d.ts",
+      "default": "./dist/src/icons/sharp/all.js",
+      "import": "./dist/src/icons/sharp/all.js",
+      "require": "./dist/src/icons/sharp/all.js"
+    },
+    "./icons/sharp/all.js": {
+      "types": "./dist/src/icons/sharp/all.d.ts",
+      "default": "./dist/src/icons/sharp/all.js",
+      "import": "./dist/src/icons/sharp/all.js",
+      "require": "./dist/src/icons/sharp/all.js"
+    },
+    "./src/icons/sharp/all": {
+      "types": "./dist/src/icons/sharp/all.d.ts",
+      "default": "./dist/src/icons/sharp/all.js",
+      "import": "./dist/src/icons/sharp/all.js",
+      "require": "./dist/src/icons/sharp/all.js"
+    },
+    "./src/icons/sharp/all.js": {
+      "types": "./dist/src/icons/sharp/all.d.ts",
+      "default": "./dist/src/icons/sharp/all.js",
+      "import": "./dist/src/icons/sharp/all.js",
+      "require": "./dist/src/icons/sharp/all.js"
+    },
+    "./icons/sharp-filled/all": {
+      "types": "./dist/src/icons/sharp-filled/all.d.ts",
+      "default": "./dist/src/icons/sharp-filled/all.js",
+      "import": "./dist/src/icons/sharp-filled/all.js",
+      "require": "./dist/src/icons/sharp-filled/all.js"
+    },
+    "./icons/sharp-filled/all.js": {
+      "types": "./dist/src/icons/sharp-filled/all.d.ts",
+      "default": "./dist/src/icons/sharp-filled/all.js",
+      "import": "./dist/src/icons/sharp-filled/all.js",
+      "require": "./dist/src/icons/sharp-filled/all.js"
+    },
+    "./src/icons/sharp-filled/all": {
+      "types": "./dist/src/icons/sharp-filled/all.d.ts",
+      "default": "./dist/src/icons/sharp-filled/all.js",
+      "import": "./dist/src/icons/sharp-filled/all.js",
+      "require": "./dist/src/icons/sharp-filled/all.js"
+    },
+    "./src/icons/sharp-filled/all.js": {
+      "types": "./dist/src/icons/sharp-filled/all.d.ts",
+      "default": "./dist/src/icons/sharp-filled/all.js",
+      "import": "./dist/src/icons/sharp-filled/all.js",
+      "require": "./dist/src/icons/sharp-filled/all.js"
+    },
+    "./icons/all": {
+      "types": "./dist/src/icons/all.d.ts",
+      "default": "./dist/src/icons/all.js",
+      "import": "./dist/src/icons/all.js",
+      "require": "./dist/src/icons/all.js"
+    },
+    "./icons/all.js": {
+      "types": "./dist/src/icons/all.d.ts",
+      "default": "./dist/src/icons/all.js",
+      "import": "./dist/src/icons/all.js",
+      "require": "./dist/src/icons/all.js"
+    },
+    "./src/icons/all": {
+      "types": "./dist/src/icons/all.d.ts",
+      "default": "./dist/src/icons/all.js",
+      "import": "./dist/src/icons/all.js",
+      "require": "./dist/src/icons/all.js"
+    },
+    "./src/icons/all.js": {
+      "types": "./dist/src/icons/all.d.ts",
+      "default": "./dist/src/icons/all.js",
+      "import": "./dist/src/icons/all.js",
+      "require": "./dist/src/icons/all.js"
+    }
+  }
+}

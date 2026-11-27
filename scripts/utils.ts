@@ -227,6 +227,15 @@ function _getIconShorthand(_name: string){
     if(name==='bootstrap'){
         return `Bi`
     }
+    if(name==='material-symbols'){
+        return `Ms`
+    }
+    if(name==='simple-icons'){
+        return `Si`
+    }
+    if(name==='flags'){
+        return `Fl`
+    }
     if(name==='iconoir'){
         return `Io`
     }

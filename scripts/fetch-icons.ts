@@ -53,7 +53,10 @@ function cloneOrUpdate(lib: IconLib, ref: string): void {
     fs.mkdirSync(repoDir, { recursive: true });
     exec("git init --quiet", repoDir);
     exec(`git remote add origin "${lib.repo}"`, repoDir);
-    if (lib.sparse?.length) exec(`git sparse-checkout set ${lib.sparse.join(" ")}`, repoDir);
+    if (lib.sparse?.length) {
+      const mode = lib.sparsePatterns ? "--no-cone " : "";
+      exec(`git sparse-checkout set ${mode}${lib.sparse.map((p) => `'${p}'`).join(" ")}`, repoDir);
+    }
   } else {
     console.log("    → repo exists, updating…");
   }

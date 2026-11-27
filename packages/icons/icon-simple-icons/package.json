@@ -1,0 +1,106 @@
+{
+  "name": "@fluixi-icons/icon-simple-icons",
+  "description": "Simple Icons brand logos as SVG data",
+  "version": "0.0.4",
+  "license": "MIT",
+  "private": false,
+  "publishConfig": {
+    "registry": "https://registry.npmjs.org/",
+    "access": "public"
+  },
+  "type": "module",
+  "main": "dist/src/index.js",
+  "module": "dist/src/index.js",
+  "types": "dist/src/index.d.ts",
+  "files": [
+    "dist",
+    "LICENSE",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsc --project tsconfig.json"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/fluixi/icons.git",
+    "directory": "packages/icons/icon-simple-icons"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/src/index.d.ts",
+      "default": "./dist/src/index.js"
+    },
+    "./all": {
+      "types": "./dist/src/all.d.ts",
+      "default": "./dist/src/all.js",
+      "import": "./dist/src/all.js",
+      "require": "./dist/src/all.js"
+    },
+    "./all.js": {
+      "types": "./dist/src/all.d.ts",
+      "default": "./dist/src/all.js",
+      "import": "./dist/src/all.js",
+      "require": "./dist/src/all.js"
+    },
+    "./src/all": {
+      "types": "./dist/src/all.d.ts",
+      "default": "./dist/src/all.js",
+      "import": "./dist/src/all.js",
+      "require": "./dist/src/all.js"
+    },
+    "./src/all.js": {
+      "types": "./dist/src/all.d.ts",
+      "default": "./dist/src/all.js",
+      "import": "./dist/src/all.js",
+      "require": "./dist/src/all.js"
+    },
+    "./icons/index": {
+      "types": "./dist/src/icons/index.d.ts",
+      "default": "./dist/src/icons/index.js",
+      "import": "./dist/src/icons/index.js",
+      "require": "./dist/src/icons/index.js"
+    },
+    "./icons/index.js": {
+      "types": "./dist/src/icons/index.d.ts",
+      "default": "./dist/src/icons/index.js",
+      "import": "./dist/src/icons/index.js",
+      "require": "./dist/src/icons/index.js"
+    },
+    "./src/icons/index": {
+      "types": "./dist/src/icons/index.d.ts",
+      "default": "./dist/src/icons/index.js",
+      "import": "./dist/src/icons/index.js",
+      "require": "./dist/src/icons/index.js"
+    },
+    "./src/icons/index.js": {
+      "types": "./dist/src/icons/index.d.ts",
+      "default": "./dist/src/icons/index.js",
+      "import": "./dist/src/icons/index.js",
+      "require": "./dist/src/icons/index.js"
+    },
+    "./icons/all": {
+      "types": "./dist/src/icons/all.d.ts",
+      "default": "./dist/src/icons/all.js",
+      "import": "./dist/src/icons/all.js",
+      "require": "./dist/src/icons/all.js"
+    },
+    "./icons/all.js": {
+      "types": "./dist/src/icons/all.d.ts",
+      "default": "./dist/src/icons/all.js",
+      "import": "./dist/src/icons/all.js",
+      "require": "./dist/src/icons/all.js"
+    },
+    "./src/icons/all": {
+      "types": "./dist/src/icons/all.d.ts",
+      "default": "./dist/src/icons/all.js",
+      "import": "./dist/src/icons/all.js",
+      "require": "./dist/src/icons/all.js"
+    },
+    "./src/icons/all.js": {
+      "types": "./dist/src/icons/all.d.ts",
+      "default": "./dist/src/icons/all.js",
+      "import": "./dist/src/icons/all.js",
+      "require": "./dist/src/icons/all.js"
+    }
+  }
+}

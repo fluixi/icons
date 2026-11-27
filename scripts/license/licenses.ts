@@ -25,7 +25,7 @@ const LICENSES = {
     },
     "icon-tabler":{
         name: "Tabler Icons",
-        license: "Apache-2.0",
+        license: "MIT",
         url: "https://tablericons.com",
         copyright: "© Tabler Contributors",
         variants: ["filled", "outline"],
@@ -34,7 +34,7 @@ const LICENSES = {
     "icon-material-design": {
         name: "Material Design Icons",
         license: "Apache-2.0",
-        url: "https://materialdesignicons.com",
+        url: "https://fonts.google.com/icons",
         copyright: "© Google",
         variants: ["filled", "outlined", "round", "sharp", "two-tone"],
         size: []
@@ -69,6 +69,30 @@ const LICENSES = {
         url: "https://icons.getbootstrap.com",
         copyright: "© 2019–2024 The Bootstrap Authors",
         variants: [],
+        size: []
+    },
+    "icon-material-symbols": {
+        name: "Material Symbols",
+        license: "Apache-2.0",
+        url: "https://fonts.google.com/icons",
+        copyright: "© Google",
+        variants: ["outlined", "outlined-filled", "rounded", "rounded-filled", "sharp", "sharp-filled"],
+        size: []
+    },
+    "icon-simple-icons": {
+        name: "Simple Icons",
+        license: "CC0-1.0",
+        url: "https://simpleicons.org",
+        copyright: "© Simple Icons contributors",
+        variants: [],
+        size: []
+    },
+    "icon-flags": {
+        name: "flag-icons",
+        license: "MIT",
+        url: "https://flagicons.lipis.dev",
+        copyright: "© Panayiotis Lipiridis",
+        variants: ["4x3", "1x1"],
         size: []
     },
     "icon-iconoir": {

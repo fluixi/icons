@@ -1,11 +1,14 @@
 {
   "icon-bootstrap": "v1.13.2",
+  "icon-flags": "v7.6.0",
   "icon-font-awesome": "7.3.1",
   "icon-heroicons": "v2.2.0",
   "icon-iconoir": "v7.12.2",
   "icon-lucide": "1.82.0",
   "icon-material-design": "10ecc14790612ca8fd164e3f4ffe9c16fc50d5b7",
+  "icon-material-symbols": "10ecc14790612ca8fd164e3f4ffe9c16fc50d5b7",
   "icon-phosphor": "v2.0.8",
   "icon-remix": "v4.8.0",
+  "icon-simple-icons": "16.38.1",
   "icon-tabler": "v3.53.0"
 }

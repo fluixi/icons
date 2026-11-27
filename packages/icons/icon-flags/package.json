@@ -1,0 +1,226 @@
+{
+  "name": "@fluixi-icons/icon-flags",
+  "description": "Country flags as SVG data, 4:3 and 1:1",
+  "version": "0.0.4",
+  "license": "MIT",
+  "private": false,
+  "publishConfig": {
+    "registry": "https://registry.npmjs.org/",
+    "access": "public"
+  },
+  "type": "module",
+  "main": "dist/src/index.js",
+  "module": "dist/src/index.js",
+  "types": "dist/src/index.d.ts",
+  "files": [
+    "dist",
+    "LICENSE",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsc --project tsconfig.json"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/fluixi/icons.git",
+    "directory": "packages/icons/icon-flags"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/src/index.d.ts",
+      "default": "./dist/src/index.js"
+    },
+    "./all": {
+      "types": "./dist/src/all.d.ts",
+      "default": "./dist/src/all.js",
+      "import": "./dist/src/all.js",
+      "require": "./dist/src/all.js"
+    },
+    "./all.js": {
+      "types": "./dist/src/all.d.ts",
+      "default": "./dist/src/all.js",
+      "import": "./dist/src/all.js",
+      "require": "./dist/src/all.js"
+    },
+    "./src/all": {
+      "types": "./dist/src/all.d.ts",
+      "default": "./dist/src/all.js",
+      "import": "./dist/src/all.js",
+      "require": "./dist/src/all.js"
+    },
+    "./src/all.js": {
+      "types": "./dist/src/all.d.ts",
+      "default": "./dist/src/all.js",
+      "import": "./dist/src/all.js",
+      "require": "./dist/src/all.js"
+    },
+    "./icons/index": {
+      "types": "./dist/src/icons/index.d.ts",
+      "default": "./dist/src/icons/index.js",
+      "import": "./dist/src/icons/index.js",
+      "require": "./dist/src/icons/index.js"
+    },
+    "./icons/index.js": {
+      "types": "./dist/src/icons/index.d.ts",
+      "default": "./dist/src/icons/index.js",
+      "import": "./dist/src/icons/index.js",
+      "require": "./dist/src/icons/index.js"
+    },
+    "./src/icons/index": {
+      "types": "./dist/src/icons/index.d.ts",
+      "default": "./dist/src/icons/index.js",
+      "import": "./dist/src/icons/index.js",
+      "require": "./dist/src/icons/index.js"
+    },
+    "./src/icons/index.js": {
+      "types": "./dist/src/icons/index.d.ts",
+      "default": "./dist/src/icons/index.js",
+      "import": "./dist/src/icons/index.js",
+      "require": "./dist/src/icons/index.js"
+    },
+    "./index": {
+      "types": "./dist/src/index.d.ts",
+      "default": "./dist/src/index.js",
+      "import": "./dist/src/index.js",
+      "require": "./dist/src/index.js"
+    },
+    "./index.js": {
+      "types": "./dist/src/index.d.ts",
+      "default": "./dist/src/index.js",
+      "import": "./dist/src/index.js",
+      "require": "./dist/src/index.js"
+    },
+    "./src/index": {
+      "types": "./dist/src/index.d.ts",
+      "default": "./dist/src/index.js",
+      "import": "./dist/src/index.js",
+      "require": "./dist/src/index.js"
+    },
+    "./src/index.js": {
+      "types": "./dist/src/index.d.ts",
+      "default": "./dist/src/index.js",
+      "import": "./dist/src/index.js",
+      "require": "./dist/src/index.js"
+    },
+    "./icons/1x1/index": {
+      "types": "./dist/src/icons/1x1/index.d.ts",
+      "default": "./dist/src/icons/1x1/index.js",
+      "import": "./dist/src/icons/1x1/index.js",
+      "require": "./dist/src/icons/1x1/index.js"
+    },
+    "./icons/1x1/index.js": {
+      "types": "./dist/src/icons/1x1/index.d.ts",
+      "default": "./dist/src/icons/1x1/index.js",
+      "import": "./dist/src/icons/1x1/index.js",
+      "require": "./dist/src/icons/1x1/index.js"
+    },
+    "./src/icons/1x1/index": {
+      "types": "./dist/src/icons/1x1/index.d.ts",
+      "default": "./dist/src/icons/1x1/index.js",
+      "import": "./dist/src/icons/1x1/index.js",
+      "require": "./dist/src/icons/1x1/index.js"
+    },
+    "./src/icons/1x1/index.js": {
+      "types": "./dist/src/icons/1x1/index.d.ts",
+      "default": "./dist/src/icons/1x1/index.js",
+      "import": "./dist/src/icons/1x1/index.js",
+      "require": "./dist/src/icons/1x1/index.js"
+    },
+    "./icons/4x3/index": {
+      "types": "./dist/src/icons/4x3/index.d.ts",
+      "default": "./dist/src/icons/4x3/index.js",
+      "import": "./dist/src/icons/4x3/index.js",
+      "require": "./dist/src/icons/4x3/index.js"
+    },
+    "./icons/4x3/index.js": {
+      "types": "./dist/src/icons/4x3/index.d.ts",
+      "default": "./dist/src/icons/4x3/index.js",
+      "import": "./dist/src/icons/4x3/index.js",
+      "require": "./dist/src/icons/4x3/index.js"
+    },
+    "./src/icons/4x3/index": {
+      "types": "./dist/src/icons/4x3/index.d.ts",
+      "default": "./dist/src/icons/4x3/index.js",
+      "import": "./dist/src/icons/4x3/index.js",
+      "require": "./dist/src/icons/4x3/index.js"
+    },
+    "./src/icons/4x3/index.js": {
+      "types": "./dist/src/icons/4x3/index.d.ts",
+      "default": "./dist/src/icons/4x3/index.js",
+      "import": "./dist/src/icons/4x3/index.js",
+      "require": "./dist/src/icons/4x3/index.js"
+    },
+    "./icons/1x1/all": {
+      "types": "./dist/src/icons/1x1/all.d.ts",
+      "default": "./dist/src/icons/1x1/all.js",
+      "import": "./dist/src/icons/1x1/all.js",
+      "require": "./dist/src/icons/1x1/all.js"
+    },
+    "./icons/1x1/all.js": {
+      "types": "./dist/src/icons/1x1/all.d.ts",
+      "default": "./dist/src/icons/1x1/all.js",
+      "import": "./dist/src/icons/1x1/all.js",
+      "require": "./dist/src/icons/1x1/all.js"
+    },
+    "./src/icons/1x1/all": {
+      "types": "./dist/src/icons/1x1/all.d.ts",
+      "default": "./dist/src/icons/1x1/all.js",
+      "import": "./dist/src/icons/1x1/all.js",
+      "require": "./dist/src/icons/1x1/all.js"
+    },
+    "./src/icons/1x1/all.js": {
+      "types": "./dist/src/icons/1x1/all.d.ts",
+      "default": "./dist/src/icons/1x1/all.js",
+      "import": "./dist/src/icons/1x1/all.js",
+      "require": "./dist/src/icons/1x1/all.js"
+    },
+    "./icons/4x3/all": {
+      "types": "./dist/src/icons/4x3/all.d.ts",
+      "default": "./dist/src/icons/4x3/all.js",
+      "import": "./dist/src/icons/4x3/all.js",
+      "require": "./dist/src/icons/4x3/all.js"
+    },
+    "./icons/4x3/all.js": {
+      "types": "./dist/src/icons/4x3/all.d.ts",
+      "default": "./dist/src/icons/4x3/all.js",
+      "import": "./dist/src/icons/4x3/all.js",
+      "require": "./dist/src/icons/4x3/all.js"
+    },
+    "./src/icons/4x3/all": {
+      "types": "./dist/src/icons/4x3/all.d.ts",
+      "default": "./dist/src/icons/4x3/all.js",
+      "import": "./dist/src/icons/4x3/all.js",
+      "require": "./dist/src/icons/4x3/all.js"
+    },
+    "./src/icons/4x3/all.js": {
+      "types": "./dist/src/icons/4x3/all.d.ts",
+      "default": "./dist/src/icons/4x3/all.js",
+      "import": "./dist/src/icons/4x3/all.js",
+      "require": "./dist/src/icons/4x3/all.js"
+    },
+    "./icons/all": {
+      "types": "./dist/src/icons/all.d.ts",
+      "default": "./dist/src/icons/all.js",
+      "import": "./dist/src/icons/all.js",
+      "require": "./dist/src/icons/all.js"
+    },
+    "./icons/all.js": {
+      "types": "./dist/src/icons/all.d.ts",
+      "default": "./dist/src/icons/all.js",
+      "import": "./dist/src/icons/all.js",
+      "require": "./dist/src/icons/all.js"
+    },
+    "./src/icons/all": {
+      "types": "./dist/src/icons/all.d.ts",
+      "default": "./dist/src/icons/all.js",
+      "import": "./dist/src/icons/all.js",
+      "require": "./dist/src/icons/all.js"
+    },
+    "./src/icons/all.js": {
+      "types": "./dist/src/icons/all.d.ts",
+      "default": "./dist/src/icons/all.js",
+      "import": "./dist/src/icons/all.js",
+      "require": "./dist/src/icons/all.js"
+    }
+  }
+}

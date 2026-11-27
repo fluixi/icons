@@ -15,7 +15,7 @@ export function getActiveLibs(libs: IconLib[]): IconLib[] {
   return libs.filter((l) => names.has(l.name.replace("icon-", "")));
 }
 
-export type Handler = "default" | "material-design" | "phosphor";
+export type Handler = "default" | "material-design" | "material-symbols" | "phosphor";
 
 export interface IconLib {
   name: string;
@@ -23,6 +23,8 @@ export interface IconLib {
   svgFolder?: string;
   handler?: Handler;
   sparse?: string[];
+  /** Read `sparse` as gitignore-style file patterns instead of directories. */
+  sparsePatterns?: boolean;
   /** Tag or branch to fetch, which overrides `track`. */
   ref?: string;
   /**
@@ -93,5 +95,28 @@ export const ICON_LIBS: IconLib[] = [
     repo: "https://github.com/iconoir-icons/iconoir.git",
     svgFolder: "icons",
     sparse: ["icons"],
+  },
+  {
+    name: "icon-material-symbols",
+    // Same repository as icon-material-design, whose releases stopped in 2020.
+    track: "branch",
+    repo: "https://github.com/google/material-design-icons.git",
+    handler: "material-symbols",
+    // Each icon ships dozens of files per style (sizes, weights, grades): only the
+    // 24px default and filled ones are used.
+    sparse: ["/symbols/web/*/*/*_24px.svg", "!/symbols/web/*/*/*grad*", "!/symbols/web/*/*/*wght*"],
+    sparsePatterns: true,
+  },
+  {
+    name: "icon-simple-icons",
+    repo: "https://github.com/simple-icons/simple-icons.git",
+    svgFolder: "icons",
+    sparse: ["icons"],
+  },
+  {
+    name: "icon-flags",
+    repo: "https://github.com/lipis/flag-icons.git",
+    svgFolder: "flags",
+    sparse: ["flags"],
   },
 ];

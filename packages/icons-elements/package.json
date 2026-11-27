@@ -169,6 +169,61 @@
       "default": "./dist/bootstrap/index.js"
     },
     "./bootstrap/cdn": "./dist/bootstrap/cdn.js",
+    "./material-symbols": {
+      "types": "./dist/material-symbols/index.d.ts",
+      "default": "./dist/material-symbols/index.js"
+    },
+    "./material-symbols/cdn": "./dist/material-symbols/cdn.js",
+    "./material-symbols/outlined": {
+      "types": "./dist/material-symbols/outlined/index.d.ts",
+      "default": "./dist/material-symbols/outlined/index.js"
+    },
+    "./material-symbols/outlined/cdn": "./dist/material-symbols/outlined/cdn.js",
+    "./material-symbols/outlined-filled": {
+      "types": "./dist/material-symbols/outlined-filled/index.d.ts",
+      "default": "./dist/material-symbols/outlined-filled/index.js"
+    },
+    "./material-symbols/outlined-filled/cdn": "./dist/material-symbols/outlined-filled/cdn.js",
+    "./material-symbols/rounded": {
+      "types": "./dist/material-symbols/rounded/index.d.ts",
+      "default": "./dist/material-symbols/rounded/index.js"
+    },
+    "./material-symbols/rounded/cdn": "./dist/material-symbols/rounded/cdn.js",
+    "./material-symbols/rounded-filled": {
+      "types": "./dist/material-symbols/rounded-filled/index.d.ts",
+      "default": "./dist/material-symbols/rounded-filled/index.js"
+    },
+    "./material-symbols/rounded-filled/cdn": "./dist/material-symbols/rounded-filled/cdn.js",
+    "./material-symbols/sharp": {
+      "types": "./dist/material-symbols/sharp/index.d.ts",
+      "default": "./dist/material-symbols/sharp/index.js"
+    },
+    "./material-symbols/sharp/cdn": "./dist/material-symbols/sharp/cdn.js",
+    "./material-symbols/sharp-filled": {
+      "types": "./dist/material-symbols/sharp-filled/index.d.ts",
+      "default": "./dist/material-symbols/sharp-filled/index.js"
+    },
+    "./material-symbols/sharp-filled/cdn": "./dist/material-symbols/sharp-filled/cdn.js",
+    "./simple-icons": {
+      "types": "./dist/simple-icons/index.d.ts",
+      "default": "./dist/simple-icons/index.js"
+    },
+    "./simple-icons/cdn": "./dist/simple-icons/cdn.js",
+    "./flags": {
+      "types": "./dist/flags/index.d.ts",
+      "default": "./dist/flags/index.js"
+    },
+    "./flags/cdn": "./dist/flags/cdn.js",
+    "./flags/4x3": {
+      "types": "./dist/flags/4x3/index.d.ts",
+      "default": "./dist/flags/4x3/index.js"
+    },
+    "./flags/4x3/cdn": "./dist/flags/4x3/cdn.js",
+    "./flags/1x1": {
+      "types": "./dist/flags/1x1/index.d.ts",
+      "default": "./dist/flags/1x1/index.js"
+    },
+    "./flags/1x1/cdn": "./dist/flags/1x1/cdn.js",
     "./iconoir": {
       "types": "./dist/iconoir/index.d.ts",
       "default": "./dist/iconoir/index.js"

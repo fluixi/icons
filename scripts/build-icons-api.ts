@@ -106,6 +106,30 @@ const SETS: SetDef[] = [
     routes: [{ api: "bootstrap", src: "__default__" }],
   },
   {
+    pkg: "icon-material-symbols", spriteName: "material-symbols",
+    routes: [
+      { api: "material-symbols", src: "" },
+      { api: "material-symbols/outlined", src: "outlined" },
+      { api: "material-symbols/outlined-filled", src: "outlined-filled" },
+      { api: "material-symbols/rounded", src: "rounded" },
+      { api: "material-symbols/rounded-filled", src: "rounded-filled" },
+      { api: "material-symbols/sharp", src: "sharp" },
+      { api: "material-symbols/sharp-filled", src: "sharp-filled" },
+    ],
+  },
+  {
+    pkg: "icon-simple-icons", spriteName: "simple-icons",
+    routes: [{ api: "simple-icons", src: "__default__" }],
+  },
+  {
+    pkg: "icon-flags", spriteName: "flags",
+    routes: [
+      { api: "flags",     src: "" },
+      { api: "flags/4x3", src: "4x3" },
+      { api: "flags/1x1", src: "1x1" },
+    ],
+  },
+  {
     pkg: "icon-iconoir", spriteName: "iconoir",
     routes: [
       { api: "iconoir",         src: "" },

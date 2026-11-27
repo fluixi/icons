@@ -16,6 +16,10 @@
  *                  src/{name}/materialicons{variant}/24px.svg
  *                  → icons/{filled|outlined|round|sharp|two-tone}/{name}.svg
  *
+ * material-symbols google/material-design-icons
+ *                  symbols/web/{name}/materialsymbols{style}/{name}[_fill1]_24px.svg
+ *                  → icons/{style}[-filled]/{name}.svg
+ *
  * phosphor         phosphor-icons/core
  *                  assets/{weight}/{name}.svg
  *                  → icons/{weight}/{name}.svg
@@ -67,6 +71,33 @@ function copyDefault(srcRoot: string, destDir: string): number {
     copyFile(svgPath, path.join(destSubdir, path.basename(svgPath)));
   }
   return svgFiles.length;
+}
+
+/** Material Symbols: the 24px default and filled versions of each style. */
+function copyMaterialSymbols(repoDir: string, destDir: string): number {
+  const webDir = path.join(repoDir, "symbols", "web");
+  if (!fs.existsSync(webDir)) {
+    console.warn("    [warn] symbols/web not found in material-design repo");
+    return 0;
+  }
+  const STYLES: Record<string, string> = {
+    materialsymbolsoutlined: "outlined",
+    materialsymbolsrounded: "rounded",
+    materialsymbolssharp: "sharp",
+  };
+  let count = 0;
+  for (const name of fs.readdirSync(webDir)) {
+    for (const [folder, style] of Object.entries(STYLES)) {
+      const dir = path.join(webDir, name, folder);
+      for (const [file, variant] of [[`${name}_24px.svg`, style], [`${name}_fill1_24px.svg`, `${style}-filled`]]) {
+        const svgPath = path.join(dir, file);
+        if (!fs.existsSync(svgPath)) continue;
+        copyFile(svgPath, path.join(destDir, variant, `${name}.svg`));
+        count++;
+      }
+    }
+  }
+  return count;
 }
 
 /**
@@ -148,6 +179,8 @@ function processLib(lib: IconLib): void {
 
   if (lib.handler === "material-design") {
     count = copyMaterialDesign(repoDir, destDir);
+  } else if (lib.handler === "material-symbols") {
+    count = copyMaterialSymbols(repoDir, destDir);
   } else if (lib.handler === "phosphor") {
     count = copyPhosphor(repoDir, lib.svgFolder ?? "assets", destDir);
   } else {

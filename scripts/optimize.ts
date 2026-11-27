@@ -50,7 +50,13 @@ export function optimizeSVG(svg: string, setName: string) {
     return data;
 }
 
+// Flags are drawn in their own colours: they keep fills and strokes.
+const KEEPS_COLOURS = new Set(["flags"]);
+// These sets leave the root fill unset, which draws black: follow the text colour.
+const FILL_CURRENT_COLOUR = new Set(["simple-icons", "material-symbols", "material-design"]);
+
 function optimizeUncached(svg: string, setName: string) {
+    const keepsColours = KEEPS_COLOURS.has(setName);
     const result = optimize(svg, {
         multipass: true,
         plugins: [
@@ -84,13 +90,13 @@ function optimizeUncached(svg: string, setName: string) {
             {
                 name: "removeDimensions",
             },
-            {
-                name: "removeAttributesBySelector",
+            ...(keepsColours ? [] : [{
+                name: "removeAttributesBySelector" as const,
                 params: {
                     selector: "*:not(svg)",
                     attributes: ["stroke"],
                 },
-            },
+            }]),
             {
                 name: "removeAttrs",
                 params: { attrs: "data.*" },
@@ -117,7 +123,7 @@ function optimizeUncached(svg: string, setName: string) {
             "convertStyleToAttrs",
             "cleanupNumericValues",
             "removeRasterImages",
-            {
+            ...(keepsColours ? [] : [            {
                 name: "replaceColors",
                 fn: () => {
                     // Regex to match hex, rgb, hsl, and named colors
@@ -143,8 +149,20 @@ function optimizeUncached(svg: string, setName: string) {
                         }
                     };
                 }
+            }
+            ]),
+            {
+                name: "fillCurrentColor",
+                fn: () => ({
+                    element: {
+                        enter: (node: any, parent: any) => {
+                            if (FILL_CURRENT_COLOUR.has(setName) && node.name === "svg" && parent.type === "root" && !node.attributes.fill) {
+                                node.attributes.fill = "currentColor";
+                            }
+                        },
+                    },
+                }),
             },
-
         ]
     });
     return result.data;
