@@ -1,0 +1,31 @@
+{
+  "name": "@fluixi-icons/docs",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "fluixi dev",
+    "build": "node build.mjs",
+    "start": "fluixi start"
+  },
+  "dependencies": {
+    "@fluixi-icons/elements": "workspace:*",
+    "@fluixi-icons/icons": "workspace:*",
+    "@fluixi-icons/jsx": "workspace:*",
+    "@fluixi-ui/appearance": "alpha",
+    "@fluixi-ui/button": "alpha",
+    "@fluixi-ui/input": "alpha",
+    "@fluixi-ui/layout": "alpha",
+    "@fluixi-ui/styles": "alpha",
+    "@fluixi-ui/theme": "alpha",
+    "@fluixi-ui/toggle-group": "alpha",
+    "@fluixi-ui/tokens": "alpha",
+    "@fluixi/cli": "alpha",
+    "@fluixi/core": "alpha",
+    "@fluixi/dom": "alpha",
+    "@fluixi/jsx": "alpha",
+    "@fluixi/reactive": "alpha",
+    "@fluixi/server": "alpha",
+    "@fluixi/start": "alpha",
+    "vite": "^8.3.2"
+  }
+}

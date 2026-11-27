@@ -43,3 +43,6 @@ generate-history.json
 
 # SVGO results kept between runs by scripts/optimize.ts
 .cache/
+
+# The docs site build output
+docs/dist/
