@@ -239,14 +239,22 @@ export const getIconShorthand = memoizeFn(_getIconShorthand)
 export function updatePackageJson(pkgDir: string, pkgExported: PkgExport[], test: boolean = false) {
     const pkgJsonPath = path.join(pkgDir, "package.json");
     const pkgJson = JSON.parse(fs.readFileSync(pkgJsonPath, "utf-8"));
-    if(!pkgJson.exports) pkgJson.exports = {};
+    // Rebuilt on every run: merging kept exports of files the generator no longer writes.
+    pkgJson.exports = {};
+    // The package root: with an exports map, Node ignores main.
+    if(pkgJson.main){
+        pkgJson.exports["."] = {
+            ...(pkgJson.types ? {types: `./${pkgJson.types}`} : {}),
+            default: `./${pkgJson.main}`,
+        };
+    }
     for(const exp of pkgExported){
         for (const [key, value] of Object.entries(exp)) {
             pkgJson.exports[key] = value;
         }
     }
     if(!test){
-        fs.writeFileSync(pkgJsonPath, JSON.stringify(pkgJson, null, 2));
+        fs.writeFileSync(pkgJsonPath, JSON.stringify(pkgJson, null, 2) + "\n");
     }else{
         console.log('new pkg exported for '+ pkgDir, pkgJson.exports);
     }

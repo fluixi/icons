@@ -8,9 +8,10 @@
     "registry": "https://registry.npmjs.org/",
     "access": "public"
   },
-  "main": "dist/index.cjs.js",
-  "module": "dist/index.esm.js",
-  "types": "dist/index.d.ts",
+  "type": "module",
+  "main": "dist/src/index.js",
+  "module": "dist/src/index.js",
+  "types": "dist/src/index.d.ts",
   "files": [
     "dist",
     "LICENSE",
@@ -20,245 +21,249 @@
     "build": "tsc --project tsconfig.json"
   },
   "exports": {
+    ".": {
+      "types": "./dist/src/index.d.ts",
+      "default": "./dist/src/index.js"
+    },
     "./all": {
-      "types": "./dist/all.d.ts",
-      "default": "./dist/all.js",
-      "import": "./dist/all.js",
-      "require": "./dist/all.js"
+      "types": "./dist/src/all.d.ts",
+      "default": "./dist/src/all.js",
+      "import": "./dist/src/all.js",
+      "require": "./dist/src/all.js"
     },
     "./all.js": {
-      "types": "./dist/all.d.ts",
-      "default": "./dist/all.js",
-      "import": "./dist/all.js",
-      "require": "./dist/all.js"
+      "types": "./dist/src/all.d.ts",
+      "default": "./dist/src/all.js",
+      "import": "./dist/src/all.js",
+      "require": "./dist/src/all.js"
     },
     "./src/all": {
-      "types": "./dist/all.d.ts",
-      "default": "./dist/all.js",
-      "import": "./dist/all.js",
-      "require": "./dist/all.js"
+      "types": "./dist/src/all.d.ts",
+      "default": "./dist/src/all.js",
+      "import": "./dist/src/all.js",
+      "require": "./dist/src/all.js"
     },
     "./src/all.js": {
-      "types": "./dist/all.d.ts",
-      "default": "./dist/all.js",
-      "import": "./dist/all.js",
-      "require": "./dist/all.js"
+      "types": "./dist/src/all.d.ts",
+      "default": "./dist/src/all.js",
+      "import": "./dist/src/all.js",
+      "require": "./dist/src/all.js"
     },
     "./icons/index": {
-      "types": "./dist/icons/index.d.ts",
-      "default": "./dist/icons/index.js",
-      "import": "./dist/icons/index.js",
-      "require": "./dist/icons/index.js"
+      "types": "./dist/src/icons/index.d.ts",
+      "default": "./dist/src/icons/index.js",
+      "import": "./dist/src/icons/index.js",
+      "require": "./dist/src/icons/index.js"
     },
     "./icons/index.js": {
-      "types": "./dist/icons/index.d.ts",
-      "default": "./dist/icons/index.js",
-      "import": "./dist/icons/index.js",
-      "require": "./dist/icons/index.js"
+      "types": "./dist/src/icons/index.d.ts",
+      "default": "./dist/src/icons/index.js",
+      "import": "./dist/src/icons/index.js",
+      "require": "./dist/src/icons/index.js"
     },
     "./src/icons/index": {
-      "types": "./dist/icons/index.d.ts",
-      "default": "./dist/icons/index.js",
-      "import": "./dist/icons/index.js",
-      "require": "./dist/icons/index.js"
+      "types": "./dist/src/icons/index.d.ts",
+      "default": "./dist/src/icons/index.js",
+      "import": "./dist/src/icons/index.js",
+      "require": "./dist/src/icons/index.js"
     },
     "./src/icons/index.js": {
-      "types": "./dist/icons/index.d.ts",
-      "default": "./dist/icons/index.js",
-      "import": "./dist/icons/index.js",
-      "require": "./dist/icons/index.js"
+      "types": "./dist/src/icons/index.d.ts",
+      "default": "./dist/src/icons/index.js",
+      "import": "./dist/src/icons/index.js",
+      "require": "./dist/src/icons/index.js"
     },
     "./index": {
-      "types": "./dist/index.d.ts",
-      "default": "./dist/index.js",
-      "import": "./dist/index.js",
-      "require": "./dist/index.js"
+      "types": "./dist/src/index.d.ts",
+      "default": "./dist/src/index.js",
+      "import": "./dist/src/index.js",
+      "require": "./dist/src/index.js"
     },
     "./index.js": {
-      "types": "./dist/index.d.ts",
-      "default": "./dist/index.js",
-      "import": "./dist/index.js",
-      "require": "./dist/index.js"
+      "types": "./dist/src/index.d.ts",
+      "default": "./dist/src/index.js",
+      "import": "./dist/src/index.js",
+      "require": "./dist/src/index.js"
     },
     "./src/index": {
-      "types": "./dist/index.d.ts",
-      "default": "./dist/index.js",
-      "import": "./dist/index.js",
-      "require": "./dist/index.js"
+      "types": "./dist/src/index.d.ts",
+      "default": "./dist/src/index.js",
+      "import": "./dist/src/index.js",
+      "require": "./dist/src/index.js"
     },
     "./src/index.js": {
-      "types": "./dist/index.d.ts",
-      "default": "./dist/index.js",
-      "import": "./dist/index.js",
-      "require": "./dist/index.js"
+      "types": "./dist/src/index.d.ts",
+      "default": "./dist/src/index.js",
+      "import": "./dist/src/index.js",
+      "require": "./dist/src/index.js"
     },
     "./icons/brands/index": {
-      "types": "./dist/icons/brands/index.d.ts",
-      "default": "./dist/icons/brands/index.js",
-      "import": "./dist/icons/brands/index.js",
-      "require": "./dist/icons/brands/index.js"
+      "types": "./dist/src/icons/brands/index.d.ts",
+      "default": "./dist/src/icons/brands/index.js",
+      "import": "./dist/src/icons/brands/index.js",
+      "require": "./dist/src/icons/brands/index.js"
     },
     "./icons/brands/index.js": {
-      "types": "./dist/icons/brands/index.d.ts",
-      "default": "./dist/icons/brands/index.js",
-      "import": "./dist/icons/brands/index.js",
-      "require": "./dist/icons/brands/index.js"
+      "types": "./dist/src/icons/brands/index.d.ts",
+      "default": "./dist/src/icons/brands/index.js",
+      "import": "./dist/src/icons/brands/index.js",
+      "require": "./dist/src/icons/brands/index.js"
     },
     "./src/icons/brands/index": {
-      "types": "./dist/icons/brands/index.d.ts",
-      "default": "./dist/icons/brands/index.js",
-      "import": "./dist/icons/brands/index.js",
-      "require": "./dist/icons/brands/index.js"
+      "types": "./dist/src/icons/brands/index.d.ts",
+      "default": "./dist/src/icons/brands/index.js",
+      "import": "./dist/src/icons/brands/index.js",
+      "require": "./dist/src/icons/brands/index.js"
     },
     "./src/icons/brands/index.js": {
-      "types": "./dist/icons/brands/index.d.ts",
-      "default": "./dist/icons/brands/index.js",
-      "import": "./dist/icons/brands/index.js",
-      "require": "./dist/icons/brands/index.js"
+      "types": "./dist/src/icons/brands/index.d.ts",
+      "default": "./dist/src/icons/brands/index.js",
+      "import": "./dist/src/icons/brands/index.js",
+      "require": "./dist/src/icons/brands/index.js"
     },
     "./icons/regular/index": {
-      "types": "./dist/icons/regular/index.d.ts",
-      "default": "./dist/icons/regular/index.js",
-      "import": "./dist/icons/regular/index.js",
-      "require": "./dist/icons/regular/index.js"
+      "types": "./dist/src/icons/regular/index.d.ts",
+      "default": "./dist/src/icons/regular/index.js",
+      "import": "./dist/src/icons/regular/index.js",
+      "require": "./dist/src/icons/regular/index.js"
     },
     "./icons/regular/index.js": {
-      "types": "./dist/icons/regular/index.d.ts",
-      "default": "./dist/icons/regular/index.js",
-      "import": "./dist/icons/regular/index.js",
-      "require": "./dist/icons/regular/index.js"
+      "types": "./dist/src/icons/regular/index.d.ts",
+      "default": "./dist/src/icons/regular/index.js",
+      "import": "./dist/src/icons/regular/index.js",
+      "require": "./dist/src/icons/regular/index.js"
     },
     "./src/icons/regular/index": {
-      "types": "./dist/icons/regular/index.d.ts",
-      "default": "./dist/icons/regular/index.js",
-      "import": "./dist/icons/regular/index.js",
-      "require": "./dist/icons/regular/index.js"
+      "types": "./dist/src/icons/regular/index.d.ts",
+      "default": "./dist/src/icons/regular/index.js",
+      "import": "./dist/src/icons/regular/index.js",
+      "require": "./dist/src/icons/regular/index.js"
     },
     "./src/icons/regular/index.js": {
-      "types": "./dist/icons/regular/index.d.ts",
-      "default": "./dist/icons/regular/index.js",
-      "import": "./dist/icons/regular/index.js",
-      "require": "./dist/icons/regular/index.js"
+      "types": "./dist/src/icons/regular/index.d.ts",
+      "default": "./dist/src/icons/regular/index.js",
+      "import": "./dist/src/icons/regular/index.js",
+      "require": "./dist/src/icons/regular/index.js"
     },
     "./icons/solid/index": {
-      "types": "./dist/icons/solid/index.d.ts",
-      "default": "./dist/icons/solid/index.js",
-      "import": "./dist/icons/solid/index.js",
-      "require": "./dist/icons/solid/index.js"
+      "types": "./dist/src/icons/solid/index.d.ts",
+      "default": "./dist/src/icons/solid/index.js",
+      "import": "./dist/src/icons/solid/index.js",
+      "require": "./dist/src/icons/solid/index.js"
     },
     "./icons/solid/index.js": {
-      "types": "./dist/icons/solid/index.d.ts",
-      "default": "./dist/icons/solid/index.js",
-      "import": "./dist/icons/solid/index.js",
-      "require": "./dist/icons/solid/index.js"
+      "types": "./dist/src/icons/solid/index.d.ts",
+      "default": "./dist/src/icons/solid/index.js",
+      "import": "./dist/src/icons/solid/index.js",
+      "require": "./dist/src/icons/solid/index.js"
     },
     "./src/icons/solid/index": {
-      "types": "./dist/icons/solid/index.d.ts",
-      "default": "./dist/icons/solid/index.js",
-      "import": "./dist/icons/solid/index.js",
-      "require": "./dist/icons/solid/index.js"
+      "types": "./dist/src/icons/solid/index.d.ts",
+      "default": "./dist/src/icons/solid/index.js",
+      "import": "./dist/src/icons/solid/index.js",
+      "require": "./dist/src/icons/solid/index.js"
     },
     "./src/icons/solid/index.js": {
-      "types": "./dist/icons/solid/index.d.ts",
-      "default": "./dist/icons/solid/index.js",
-      "import": "./dist/icons/solid/index.js",
-      "require": "./dist/icons/solid/index.js"
+      "types": "./dist/src/icons/solid/index.d.ts",
+      "default": "./dist/src/icons/solid/index.js",
+      "import": "./dist/src/icons/solid/index.js",
+      "require": "./dist/src/icons/solid/index.js"
     },
     "./icons/brands/all": {
-      "types": "./dist/icons/brands/all.d.ts",
-      "default": "./dist/icons/brands/all.js",
-      "import": "./dist/icons/brands/all.js",
-      "require": "./dist/icons/brands/all.js"
+      "types": "./dist/src/icons/brands/all.d.ts",
+      "default": "./dist/src/icons/brands/all.js",
+      "import": "./dist/src/icons/brands/all.js",
+      "require": "./dist/src/icons/brands/all.js"
     },
     "./icons/brands/all.js": {
-      "types": "./dist/icons/brands/all.d.ts",
-      "default": "./dist/icons/brands/all.js",
-      "import": "./dist/icons/brands/all.js",
-      "require": "./dist/icons/brands/all.js"
+      "types": "./dist/src/icons/brands/all.d.ts",
+      "default": "./dist/src/icons/brands/all.js",
+      "import": "./dist/src/icons/brands/all.js",
+      "require": "./dist/src/icons/brands/all.js"
     },
     "./src/icons/brands/all": {
-      "types": "./dist/icons/brands/all.d.ts",
-      "default": "./dist/icons/brands/all.js",
-      "import": "./dist/icons/brands/all.js",
-      "require": "./dist/icons/brands/all.js"
+      "types": "./dist/src/icons/brands/all.d.ts",
+      "default": "./dist/src/icons/brands/all.js",
+      "import": "./dist/src/icons/brands/all.js",
+      "require": "./dist/src/icons/brands/all.js"
     },
     "./src/icons/brands/all.js": {
-      "types": "./dist/icons/brands/all.d.ts",
-      "default": "./dist/icons/brands/all.js",
-      "import": "./dist/icons/brands/all.js",
-      "require": "./dist/icons/brands/all.js"
+      "types": "./dist/src/icons/brands/all.d.ts",
+      "default": "./dist/src/icons/brands/all.js",
+      "import": "./dist/src/icons/brands/all.js",
+      "require": "./dist/src/icons/brands/all.js"
     },
     "./icons/regular/all": {
-      "types": "./dist/icons/regular/all.d.ts",
-      "default": "./dist/icons/regular/all.js",
-      "import": "./dist/icons/regular/all.js",
-      "require": "./dist/icons/regular/all.js"
+      "types": "./dist/src/icons/regular/all.d.ts",
+      "default": "./dist/src/icons/regular/all.js",
+      "import": "./dist/src/icons/regular/all.js",
+      "require": "./dist/src/icons/regular/all.js"
     },
     "./icons/regular/all.js": {
-      "types": "./dist/icons/regular/all.d.ts",
-      "default": "./dist/icons/regular/all.js",
-      "import": "./dist/icons/regular/all.js",
-      "require": "./dist/icons/regular/all.js"
+      "types": "./dist/src/icons/regular/all.d.ts",
+      "default": "./dist/src/icons/regular/all.js",
+      "import": "./dist/src/icons/regular/all.js",
+      "require": "./dist/src/icons/regular/all.js"
     },
     "./src/icons/regular/all": {
-      "types": "./dist/icons/regular/all.d.ts",
-      "default": "./dist/icons/regular/all.js",
-      "import": "./dist/icons/regular/all.js",
-      "require": "./dist/icons/regular/all.js"
+      "types": "./dist/src/icons/regular/all.d.ts",
+      "default": "./dist/src/icons/regular/all.js",
+      "import": "./dist/src/icons/regular/all.js",
+      "require": "./dist/src/icons/regular/all.js"
     },
     "./src/icons/regular/all.js": {
-      "types": "./dist/icons/regular/all.d.ts",
-      "default": "./dist/icons/regular/all.js",
-      "import": "./dist/icons/regular/all.js",
-      "require": "./dist/icons/regular/all.js"
+      "types": "./dist/src/icons/regular/all.d.ts",
+      "default": "./dist/src/icons/regular/all.js",
+      "import": "./dist/src/icons/regular/all.js",
+      "require": "./dist/src/icons/regular/all.js"
     },
     "./icons/solid/all": {
-      "types": "./dist/icons/solid/all.d.ts",
-      "default": "./dist/icons/solid/all.js",
-      "import": "./dist/icons/solid/all.js",
-      "require": "./dist/icons/solid/all.js"
+      "types": "./dist/src/icons/solid/all.d.ts",
+      "default": "./dist/src/icons/solid/all.js",
+      "import": "./dist/src/icons/solid/all.js",
+      "require": "./dist/src/icons/solid/all.js"
     },
     "./icons/solid/all.js": {
-      "types": "./dist/icons/solid/all.d.ts",
-      "default": "./dist/icons/solid/all.js",
-      "import": "./dist/icons/solid/all.js",
-      "require": "./dist/icons/solid/all.js"
+      "types": "./dist/src/icons/solid/all.d.ts",
+      "default": "./dist/src/icons/solid/all.js",
+      "import": "./dist/src/icons/solid/all.js",
+      "require": "./dist/src/icons/solid/all.js"
     },
     "./src/icons/solid/all": {
-      "types": "./dist/icons/solid/all.d.ts",
-      "default": "./dist/icons/solid/all.js",
-      "import": "./dist/icons/solid/all.js",
-      "require": "./dist/icons/solid/all.js"
+      "types": "./dist/src/icons/solid/all.d.ts",
+      "default": "./dist/src/icons/solid/all.js",
+      "import": "./dist/src/icons/solid/all.js",
+      "require": "./dist/src/icons/solid/all.js"
     },
     "./src/icons/solid/all.js": {
-      "types": "./dist/icons/solid/all.d.ts",
-      "default": "./dist/icons/solid/all.js",
-      "import": "./dist/icons/solid/all.js",
-      "require": "./dist/icons/solid/all.js"
+      "types": "./dist/src/icons/solid/all.d.ts",
+      "default": "./dist/src/icons/solid/all.js",
+      "import": "./dist/src/icons/solid/all.js",
+      "require": "./dist/src/icons/solid/all.js"
     },
     "./icons/all": {
-      "types": "./dist/icons/all.d.ts",
-      "default": "./dist/icons/all.js",
-      "import": "./dist/icons/all.js",
-      "require": "./dist/icons/all.js"
+      "types": "./dist/src/icons/all.d.ts",
+      "default": "./dist/src/icons/all.js",
+      "import": "./dist/src/icons/all.js",
+      "require": "./dist/src/icons/all.js"
     },
     "./icons/all.js": {
-      "types": "./dist/icons/all.d.ts",
-      "default": "./dist/icons/all.js",
-      "import": "./dist/icons/all.js",
-      "require": "./dist/icons/all.js"
+      "types": "./dist/src/icons/all.d.ts",
+      "default": "./dist/src/icons/all.js",
+      "import": "./dist/src/icons/all.js",
+      "require": "./dist/src/icons/all.js"
     },
     "./src/icons/all": {
-      "types": "./dist/icons/all.d.ts",
-      "default": "./dist/icons/all.js",
-      "import": "./dist/icons/all.js",
-      "require": "./dist/icons/all.js"
+      "types": "./dist/src/icons/all.d.ts",
+      "default": "./dist/src/icons/all.js",
+      "import": "./dist/src/icons/all.js",
+      "require": "./dist/src/icons/all.js"
     },
     "./src/icons/all.js": {
-      "types": "./dist/icons/all.d.ts",
-      "default": "./dist/icons/all.js",
-      "import": "./dist/icons/all.js",
-      "require": "./dist/icons/all.js"
+      "types": "./dist/src/icons/all.d.ts",
+      "default": "./dist/src/icons/all.js",
+      "import": "./dist/src/icons/all.js",
+      "require": "./dist/src/icons/all.js"
     }
   },
   "repository": {

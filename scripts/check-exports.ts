@@ -9,8 +9,15 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const PACKAGES = ["packages/icons-api", "packages/icons-jsx", "packages/icons-elements"];
-const sets = process.env.ICON_SETS?.split(",").map((s) => s.trim()).filter(Boolean);
+const listed = process.env.ICON_SETS?.split(",").map((s) => s.trim()).filter(Boolean);
+const sets = listed?.length ? listed : undefined;
+const UMBRELLAS = ["packages/icons-api", "packages/icons-jsx", "packages/icons-elements"];
+// The data packages, each one set: with ICON_SETS, only the sets that were built.
+const DATA = fs
+  .readdirSync(path.join(ROOT, "packages", "icons"), { withFileTypes: true })
+  .filter((e) => e.isDirectory() && e.name.startsWith("icon-"))
+  .filter((e) => !sets || sets.includes(e.name.replace(/^icon-/, "")))
+  .map((e) => `packages/icons/${e.name}`);
 
 function targets(value: unknown): string[] {
   if (typeof value === "string") return [value];
@@ -19,11 +26,14 @@ function targets(value: unknown): string[] {
 }
 
 let missing = 0;
-for (const dir of PACKAGES) {
+for (const dir of [...UMBRELLAS, ...DATA]) {
   const pkg = JSON.parse(fs.readFileSync(path.join(ROOT, dir, "package.json"), "utf8"));
-  for (const [key, value] of Object.entries<unknown>(pkg.exports ?? {})) {
+  const entries: [string, unknown][] = Object.entries<unknown>(pkg.exports ?? {});
+  for (const field of ["main", "module", "types"]) if (pkg[field]) entries.push([field, pkg[field]]);
+  for (const [key, value] of entries) {
     const route = key.replace(/^\.\/?/, "").split("/")[0];
-    if (sets && route && !["all", "types"].includes(route) && !sets.includes(route)) continue;
+    const umbrella = UMBRELLAS.includes(dir);
+    if (umbrella && sets && route && !["all", "types"].includes(route) && !sets.includes(route)) continue;
     for (const target of targets(value)) {
       if (!fs.existsSync(path.join(ROOT, dir, target))) {
         console.error(`  ${pkg.name} "${key}" -> ${target} is missing`);

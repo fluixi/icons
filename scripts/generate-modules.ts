@@ -944,7 +944,7 @@ async function generateIconsModules(test: boolean = false) {
                             if(!full_maps.some(m=>file===m.file)){
                                 if(file!==outIconsDir){
                                     full_maps.push(writeFullImportMap(file, outIconsDir, setName, map, combined_variants, true))
-                                    pkgs.push(construcPkgExport(getRelativeImportPath(outIconsDir, srcDir!)!, ALL_FILES, {distDir: path.basename(distDir), includes: ['types', 'default', "import", "require"], addSrc: true}))
+                                    pkgs.push(construcPkgExport(getRelativeImportPath(outIconsDir, srcDir!)!, ALL_FILES, {distDir: `${path.basename(distDir)}/src`, includes: ['types', 'default', "import", "require"], addSrc: true}))
 
                                 }
                             }
@@ -955,7 +955,7 @@ async function generateIconsModules(test: boolean = false) {
                     }
                 }
                 full_maps.push(writeFullImportMap(outIconsDir, outIconsDir, setName, map, combined_variants,  isModule))
-                pkgs.push(construcPkgExport(getRelativeImportPath(outIconsDir, srcDir!)!, ALL_FILES, {distDir: path.basename(distDir), includes: ['types', 'default', "import", "require"], addSrc: true}))
+                pkgs.push(construcPkgExport(getRelativeImportPath(outIconsDir, srcDir!)!, ALL_FILES, {distDir: `${path.basename(distDir)}/src`, includes: ['types', 'default', "import", "require"], addSrc: true}))
 
                 for(const file of uniqueFiles){
                     const items = registry_results.slice().filter(r=>r.file===file)
@@ -973,7 +973,7 @@ async function generateIconsModules(test: boolean = false) {
                     const baseName = path.basename(file)
                     let path_relative = getRelativeImportPath(file, srcDir)
 
-                    pkgs.push(construcPkgExport(path_relative!, baseName!, {distDir: path.basename(distDir), includes: ['types', 'default', "import", "require"], addSrc: true}))
+                    pkgs.push(construcPkgExport(path_relative!, baseName!, {distDir: `${path.basename(distDir)}/src`, includes: ['types', 'default', "import", "require"], addSrc: true}))
                     writeFiles(`${file}.ts`, formatted_code)
 
                 }
@@ -994,7 +994,7 @@ async function generateIconsModules(test: boolean = false) {
                             let path_relative = getRelativeImportPath(file, srcDir)
                             writeFiles(`${file}`, formatted_code)
 
-                            pkgs.push(construcPkgExport(path_relative!, baseName!, {distDir: path.basename(distDir), includes: ['types', 'default', "import", "require"], addSrc: true}))
+                            pkgs.push(construcPkgExport(path_relative!, baseName!, {distDir: `${path.basename(distDir)}/src`, includes: ['types', 'default', "import", "require"], addSrc: true}))
                         }catch(errFormat){
                             console.error(`Failed to format code ${file}`, errFormat)
                             throw Error(`Failed to format code ${file}`)
@@ -1003,7 +1003,7 @@ async function generateIconsModules(test: boolean = false) {
                 }
                 await generateGlobalRegistryAll({setName, srcDir} as any);
                 await generateGlobalRegistryIndex({setName, srcDir} as any, INDEX_FILE, combined_variants);
-                pkgs.push(construcPkgExport('', ALL_FILES, {distDir: path.basename(distDir), includes: ['types', 'default', "import", "require"], addSrc: true}))
+                pkgs.push(construcPkgExport('', ALL_FILES, {distDir: `${path.basename(distDir)}/src`, includes: ['types', 'default', "import", "require"], addSrc: true}))
                 await writeComponents(setName, templates, distDir, isModule)
                 const all_variants = Array.from(new Set(registry_results.map(r=>r.variants).flat()))
                 const dts_file = path.join(srcDir, "registry.d.ts");
