@@ -23,8 +23,14 @@ export interface IconLib {
   svgFolder?: string;
   handler?: Handler;
   sparse?: string[];
-  /** Tag or branch to fetch instead of the default branch. */
+  /** Tag or branch to fetch, which overrides `track`. */
   ref?: string;
+  /**
+   * What to follow when no ref is set. "release" (the default) fetches the tag of the
+   * repository's latest GitHub release; "branch" its default branch, for a project
+   * whose releases have stopped while its icons keep changing.
+   */
+  track?: "release" | "branch";
 }
 
 export const ICON_LIBS: IconLib[] = [
@@ -63,6 +69,8 @@ export const ICON_LIBS: IconLib[] = [
   },
   {
     name: "icon-material-design",
+    // The last GitHub release is from 2020; the icons are updated on the default branch.
+    track: "branch",
     repo: "https://github.com/google/material-design-icons.git",
     handler: "material-design",
     sparse: ["src"],

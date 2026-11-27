@@ -149,11 +149,11 @@ Remix Icon is pinned to v4.8.0, its last release under Apache-2.0. Later release
 
 ## Development
 
-The icons are fetched from their upstream repositories at build time; generated files are not committed.
+The icons are fetched from their upstream repositories at build time, at each library's latest GitHub release; Material Design follows its default branch, whose releases stopped in 2020, and Remix Icon is pinned to v4.8.0. Generated files are not committed, and every release generates from what it fetched.
 
 ```sh
 pnpm install
-pnpm fetch:icons   # clone the upstream repositories into tmp-icons/
+pnpm fetch:icons   # clone each library at its latest release into tmp-icons/
 pnpm copy-icons    # copy their SVGs into packages/icons/
 pnpm generate      # write the per-set modules
 pnpm sprites       # write the sprite sheets
