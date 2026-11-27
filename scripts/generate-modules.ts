@@ -5,6 +5,7 @@ import { AstExportOption, CodeResult, createRegistyWindowMap, declareInterface, 
 import type { GeneratorParams, IconNode, PkgExport } from "./types";
 import { addOptions, capitalize, construcPkgExport, deduplicateByValue, ensureDir, getIconShorthand, getParentDir, getValueDeep, objectFromArrayKeys, pick, removeUrlParts, safePath, sanitizeName, toJSONString, toPascalCase, updateBuildConfigJson, updatePackageJson } from "./utils";
 import { generateIconComponent } from "./generate-component";
+import { toTsStringLiteral } from "./ts-literal";
 import LICENSES, { LICENCES_VARIANTS } from "./license/licenses";
 import { getLicense, insertLicense } from "./license/utils";
 import { optimizeSVG } from "./optimize";
@@ -259,7 +260,13 @@ export type IconName = '${baseName}';\n\
             } as AstCode)
             addOptions(_exports, exportOptions)
 
-            writeFiles(fileOut, formatted_code)
+            // The declaration is the source with the literal as a string. Written directly:
+            // a TypeScript program per icon was most of the run.
+            const declaration = tsCode.replace(
+                `const ${varName} = \`${withLicense}\`;`,
+                () => `declare const ${varName} = ${toTsStringLiteral(withLicense)};`,
+            ).replace(/\s*$/, '\n')
+            writeFiles(fileOut, formatted_code, declaration)
             const template = await generateIconComponent(setName!, baseName!, parents!, withLicense)
             writeTemplate(template, setName!, templates as any)
             templates.files.push(template.file_path)
