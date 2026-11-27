@@ -40,3 +40,6 @@ sprites/
 generate-history.json
 .DS_Store
 *.log
+
+# SVGO results kept between runs by scripts/optimize.ts
+.cache/

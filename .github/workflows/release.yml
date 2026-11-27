@@ -66,6 +66,15 @@ jobs:
             packages/icons/*/src/all.ts
           key: gen-icons-v2-${{ hashFiles('scripts/**', 'pnpm-lock.yaml') }}
 
+      # SVGO results by content, restored from the latest run: a regeneration only
+      # optimizes the icons that changed upstream.
+      - name: Cache SVGO results
+        uses: actions/cache@v4
+        with:
+          path: .cache/svgo
+          key: svgo-v1-${{ github.run_id }}
+          restore-keys: svgo-v1-
+
       - name: Fetch icon repos
         run: pnpm run fetch:icons
 

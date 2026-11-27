@@ -8,7 +8,7 @@ import { generateIconComponent } from "./generate-component";
 import { toTsStringLiteral } from "./ts-literal";
 import LICENSES, { LICENCES_VARIANTS } from "./license/licenses";
 import { getLicense, insertLicense } from "./license/utils";
-import { optimizeSVG } from "./optimize";
+import { optimizeSVG, saveSvgoCache } from "./optimize";
 import { compile, compileTsToJs, generateTypes, getPathMatcher } from "./generate-types";
 import { cwd } from "process";
 
@@ -1018,6 +1018,7 @@ async function generateIconsModules(test: boolean = false) {
     await generateGlobalRegistry({srcDir: PACKAGES_DIR} as any, INDEX_FILE)
     await generateGlobalRegistry({srcDir: PACKAGES_DIR} as any, ALL_FILES)
     await flushWrites()
+    saveSvgoCache()
     console.log("🎉 All icons generated successfully!");
     return whitelist_packages
 }
