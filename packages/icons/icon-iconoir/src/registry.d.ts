@@ -2,7 +2,7 @@ type P = (() => Promise<{ default: string; }>) | ({[k: string]: (() => Promise<{
 type K = {"regular":{[k: string]:string | any},"solid":{[k: string]:string | any}};
 declare global {
 interface Window {
-    FLUIXI_ICONS?: Record<"bootstrap" | "font-awesome" | "heroicons" | "iconoir" | "lucide" | "material-design" | "phosphor" | "remix" | "tabler", K>;
+    FLUIXI_ICONS?: Record<"bootstrap" | "font-awesome" | "heroicons" | "iconoir" | "internal" | "lucide" | "material-design" | "phosphor" | "remix" | "tabler", K>;
 }
 }
 export {}
