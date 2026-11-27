@@ -12,6 +12,9 @@ import path from "path";
  * @param source TypeScript code as string
  * @returns Generated .d.ts string
  */
+// The default lib files never change during a run: parse each once instead of per icon.
+const libSourceFiles = new Map<string, ts.SourceFile>();
+
 export function generateTypes(source: string, file: string, options?: any): string {
   // Create an in-memory compiler host
   const fileName = path.basename(file);
@@ -41,9 +44,14 @@ export function generateTypes(source: string, file: string, options?: any): stri
     const base = libPath.substring(0, libPath.lastIndexOf("/"));
     try {
       const fs = require("fs");
+      const cacheKey = `${name}:${JSON.stringify(lang)}`;
+      const cached = libSourceFiles.get(cacheKey);
+      if (cached) return cached;
       if (name.startsWith("lib.") && fs.existsSync(`${base}/${name}`)) {
         const text = fs.readFileSync(`${base}/${name}`, "utf8");
-        return ts.createSourceFile(name, text, lang);
+        const sourceFile = ts.createSourceFile(name, text, lang);
+        libSourceFiles.set(cacheKey, sourceFile);
+        return sourceFile;
       }
     } catch {}
     return undefined;

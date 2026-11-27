@@ -105,12 +105,37 @@ export const _deduplicateByValue = <T>(arr: T[]): T[] => {
         return [...new Set(arr)];
     }
 
-    // For objects, use JSON.stringify for comparison
+    // For objects, compare by value. Items often share the same nested arrays (every tree
+    // node holds the import and export lists of its directory), so each array is serialized
+    // once per call and stands in the key as a small id: two keys are equal exactly when
+    // JSON.stringify of the items would be.
+    const arrayIds = new WeakMap<object, number>()
+    const idsByContent = new Map<string, number>()
+    const arrayId = (value: any[]) => {
+        let id = arrayIds.get(value)
+        if(id===undefined){
+            const content = JSON.stringify(value)
+            id = idsByContent.get(content)
+            if(id===undefined){ id = idsByContent.size; idsByContent.set(content, id) }
+            arrayIds.set(value, id)
+        }
+        return id
+    }
+    const keyOf = (item: any) => {
+        if(item===null || typeof item!=='object' || Array.isArray(item) || typeof item.toJSON==='function') return JSON.stringify(item)
+        let key = '{'
+        for(const k of Object.keys(item)){
+            const v = item[k]
+            if(v===undefined || typeof v==='function' || typeof v==='symbol') continue
+            key += JSON.stringify(k) + ':' + (Array.isArray(v) ? '#' + arrayId(v) : JSON.stringify(v)) + ','
+        }
+        return key + '}'
+    }
     const seen = new Set();
     const values: any[] = []
     for (let i=0; i<arr.length; i++){ {
         const item = arr[i];
-        const serialized = JSON.stringify(item);
+        const serialized = keyOf(item);
         if (seen.has(serialized)) continue;
         seen.add(serialized);
         values.push(item);
@@ -407,7 +432,8 @@ export function objectFromArrayKeys(object: any, keys: string[], default_value =
         }
         if(i===keys.length-1){
             if(typeof default_value === "object" && !Array.isArray(default_value)){
-                data_map[key] = {...data_map[key], ...default_value}
+                // In place: a spread copied the whole map on every icon.
+                data_map[key] = Object.assign(data_map[key], default_value)
             }else{
                 if(typeof default_value === 'string'){
                     if(typeof data_map[key] === 'string'){
@@ -436,13 +462,27 @@ export const addOption = <T>(option: T, options: T[])=>{
         console.log('option already exist')
     }
 }
+// Serialized forms of the entries already in each options array, so adding to it
+// costs the new values only: re-deduplicating the whole array per icon made a
+// directory of n icons cost n squared.
+const seenOptions = new WeakMap<object, Set<string>>()
+const normalizeOption = (value: any) => deduplicateByValue([value])[0]
 export const addOptions = <T>(values: T[], options: T[])=>{
-    const opts = options.slice()
-    for(const v of values){
-        addOption(v, opts)
+    let seen = seenOptions.get(options)
+    if(!seen){
+        const existing = deduplicateByValue(options)
+        options.splice(0, options.length, ...existing)
+        seen = new Set(existing.map((o)=>JSON.stringify(o)))
+        seenOptions.set(options, seen)
     }
-    options.splice(0)
-    options.push(...deduplicateByValue(opts))
+    for(const v of values){
+        if(v===undefined || v===null) continue
+        const value = typeof v==='object' ? normalizeOption(v) : v
+        const key = JSON.stringify(value)
+        if(seen.has(key)) continue
+        seen.add(key)
+        options.push(value)
+    }
 }
 
 export const removeUrlParts = (url: string, index: number)=>{
