@@ -796,9 +796,39 @@ const writeComponents = async (setName: string, _templates: TreeTemplate, distDi
 
 }
 
+// Generated files are written asynchronously, a bounded number at a time: one
+// synchronous write after another left the disk idle between them. Writes to the same
+// path keep their order, and flushWrites() runs before anything reads the files back.
+const MAX_PARALLEL_WRITES = 64
+const lastWrite = new Map<string, Promise<void>>()
+let activeWrites = 0
+const waitingWrites: (() => void)[] = []
+const writeSlot = () => activeWrites < MAX_PARALLEL_WRITES
+    ? Promise.resolve()
+    : new Promise<void>((resolve) => waitingWrites.push(resolve))
+const queueWrite = (file: string, data: string) => {
+    const previous = lastWrite.get(file) ?? Promise.resolve()
+    const write = previous.then(async () => {
+        await writeSlot()
+        activeWrites++
+        try {
+            await fs.promises.writeFile(file, data, "utf8")
+        } finally {
+            activeWrites--
+            waitingWrites.shift()?.()
+        }
+    })
+    lastWrite.set(file, write)
+}
+const flushWrites = async () => {
+    const writes = [...lastWrite.values()]
+    lastWrite.clear()
+    await Promise.all(writes)
+}
+
 const writeFiles = (file: string, code: string, types: string | boolean = true, replace: {matcher: string, value: string} = {matcher: 'src/', value: 'dist/src/'})=>{
     ensureDir(path.dirname(file));
-    fs.writeFileSync(file, code, "utf8");
+    queueWrite(file, code);
     const {dts_path, js_path} = getPathMatcher(file, replace)
     let data_types = ''
     if(typeof types === 'string'){
@@ -811,10 +841,10 @@ const writeFiles = (file: string, code: string, types: string | boolean = true, 
     if(js.length>0){
         ensureDir(path.dirname(js_path));
     }
-    fs.writeFileSync(js_path, js, "utf8");
+    queueWrite(js_path, js);
     if(data_types.length>0){
         ensureDir(path.dirname(dts_path));
-        fs.writeFileSync(dts_path, data_types, "utf8");
+        queueWrite(dts_path, data_types);
     }
 
 }
@@ -866,6 +896,7 @@ async function generateIconsModules(test: boolean = false) {
         if (fs.lstatSync(pkgDir).isDirectory()){
             console.time(`generate icons for ${dir}`)
             const generated  = await generateAll(pkgDir);
+            await flushWrites()
             console.timeEnd(`generate icons for ${dir}`)
             if(generated){
                 const {ast, setName, srcDir, outIconsDir, map: map, files_import_map, pkgs: _pkgs, distDir, templates} = generated
@@ -974,6 +1005,7 @@ async function generateIconsModules(test: boolean = false) {
                 const dts_file = path.join(srcDir, "registry.d.ts");
                 const types_declare = declareInterface(libraries, combined_variants);
                 const code = types_declare
+                await flushWrites()
                 fs.writeFileSync(dts_file, code.trim() + "\n");
                 updatePackageJson(pkgDir, deduplicateByValue(pkgs));
                 console.timeEnd('last module write')
@@ -985,6 +1017,7 @@ async function generateIconsModules(test: boolean = false) {
     }
     await generateGlobalRegistry({srcDir: PACKAGES_DIR} as any, INDEX_FILE)
     await generateGlobalRegistry({srcDir: PACKAGES_DIR} as any, ALL_FILES)
+    await flushWrites()
     console.log("🎉 All icons generated successfully!");
     return whitelist_packages
 }
