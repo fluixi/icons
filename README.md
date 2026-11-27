@@ -14,20 +14,21 @@ Ten icon sets, more than 39,000 icons, packaged for the web: SVG strings with na
 | [`@fluixi-icons/elements`](packages/icons-elements) | Native custom elements: one per icon, or `<fx-icon>`. |
 | `@fluixi-icons/icon-{set}` | The raw data of one set, which the two packages above are built from. |
 
-## Usage
+## Which package
 
-```sh
-npm i @fluixi-icons/icons
-```
+| You are building | Use |
+| --- | --- |
+| A Fluixi, React or Preact app | [`@fluixi-icons/ui`](packages/icons-jsx), JSX components |
+| Plain HTML, Vue, Svelte, Lit, Angular, or several frameworks at once | [`@fluixi-icons/elements`](packages/icons-elements), custom elements |
+| An icon named by data at runtime | `<fx-icon>` from `@fluixi-icons/elements` |
+| Pages rendered on the server | `renderIcon` from `@fluixi-icons/elements` |
+| Raw markup: `innerHTML`, canvas, emails, `data:` URLs | [`@fluixi-icons/icons`](packages/icons-api), SVG strings |
+| One icon repeated many times | Sprites from `@fluixi-icons/icons` |
+| An icon picker or search | Manifests from `@fluixi-icons/icons` |
 
-```ts
-import { LuActivity } from '@fluixi-icons/icons/lucide';
-import { HiHome } from '@fluixi-icons/icons/heroicons/24/outline';
+The `@fluixi-icons/icon-*` packages are the raw data the others are built from; apps do not need them.
 
-element.innerHTML = LuActivity; // '<svg ...>...</svg>'
-```
-
-With JSX:
+### In a JSX app
 
 ```sh
 npm i @fluixi-icons/ui
@@ -36,23 +37,90 @@ npm i @fluixi-icons/ui
 ```jsx
 import { LuActivity } from '@fluixi-icons/ui/lucide';
 
-<LuActivity size={20} />
+<button><LuActivity size={16} /> Activity</button>
 ```
 
-As custom elements, with no framework:
+Your bundler compiles the components with the app's own JSX, and only the icons you import ship.
 
-```js
-import { defineIcons } from '@fluixi-icons/elements';
-import { LuActivity } from '@fluixi-icons/elements/lucide';
-
-defineIcons(LuActivity);
-```
+### Without a build step
 
 ```html
+<script type="module" src="https://cdn.jsdelivr.net/npm/@fluixi-icons/elements/dist/lucide/cdn.js"></script>
+
 <lu-activity size="20"></lu-activity>
 ```
 
-Each package README covers sprites, manifests and the CDN bundles.
+The script defines every icon of the route, close to 1 MB for the larger ones: right for prototypes, docs and internal tools.
+
+### With a bundler, in any framework or none
+
+```sh
+npm i @fluixi-icons/elements
+```
+
+```js
+import { defineIcons } from '@fluixi-icons/elements';
+import { LuActivity, LuHouse } from '@fluixi-icons/elements/lucide';
+
+defineIcons(LuActivity, LuHouse);
+```
+
+```html
+<lu-house label="Home"></lu-house>
+```
+
+They are standard HTML elements, so the same icons work in every framework on the page. Only the icons passed to `defineIcons` ship.
+
+### An icon chosen at runtime
+
+```js
+import { register } from '@fluixi-icons/elements';
+import { LuActivity, LuHouse, LuSettings } from '@fluixi-icons/elements/lucide';
+
+register(LuActivity, LuHouse, LuSettings); // the icons your data may name
+```
+
+```html
+<fx-icon name="lu-settings"></fx-icon>
+```
+
+`name` can come from a database, a CMS or a user setting. When it can be any icon of a set, load that route's `cdn.js` instead.
+
+### Server rendering
+
+```js
+import { renderIcon } from '@fluixi-icons/elements';
+import { LuHouse } from '@fluixi-icons/elements/lucide';
+
+const html = `<a href="/">${renderIcon(LuHouse, { size: 20, label: 'Home' })} Home</a>`;
+```
+
+The icon is in the HTML before any script runs. If the page also defines the element, it keeps that markup and renders again only when an attribute changes.
+
+### Raw SVG markup
+
+```sh
+npm i @fluixi-icons/icons
+```
+
+```ts
+import { LuActivity } from '@fluixi-icons/icons/lucide';
+
+element.innerHTML = LuActivity;
+image.src = `data:image/svg+xml,${encodeURIComponent(LuActivity)}`;
+```
+
+### The same icon many times
+
+```html
+<svg width="16" height="16"><use href="/icons/lucide-sprite.svg#check" /></svg>
+```
+
+Serve `@fluixi-icons/icons/lucide/sprite.svg` from your public folder. The paths exist once in the page, and each use only references them, which suits tables and long lists.
+
+### An icon picker
+
+`@fluixi-icons/icons/lucide/manifest.json` lists every icon id of the set with its `viewBox`, and `all/manifest.json` every set's.
 
 ## Icon sets
 
