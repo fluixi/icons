@@ -9,8 +9,8 @@
  * Libraries fetched
  *  icon-lucide           Lucide Icons       (ISC)
  *  icon-heroicons        Heroicons          (MIT)
- *  icon-tabler           Tabler Icons       (Apache-2.0)
- *  icon-remix            Remix Icon         (Apache-2.0)
+ *  icon-tabler           Tabler Icons       (MIT)
+ *  icon-remix            Remix Icon         (Apache-2.0, pinned to v4.8.0)
  *  icon-font-awesome     Font Awesome Free  (CC-BY 4.0 / MIT / SIL)
  *  icon-material-design  Material Design    (Apache-2.0)
  *  icon-phosphor         Phosphor Icons     (MIT)  9 000+ icons, 6 weights
@@ -22,7 +22,7 @@ import { execSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { ICON_LIBS, getActiveLibs } from "./icon-libs.js";
+import { ICON_LIBS, getActiveLibs, type IconLib } from "./icon-libs.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT      = path.resolve(__dirname, "..");
@@ -38,20 +38,21 @@ function cloneOrUpdate(lib: IconLib): void {
   if (fs.existsSync(path.join(repoDir, ".git"))) {
     console.log("    → repo exists, updating…");
     // fetch + hard-reset avoids divergent-branch errors from `git pull`
-    exec("git fetch --depth 1 origin", repoDir);
+    exec(`git fetch --depth 1 origin ${lib.ref ?? ""}`.trim(), repoDir);
     exec("git reset --hard FETCH_HEAD", repoDir);
     return;
   }
 
   fs.mkdirSync(repoDir, { recursive: true });
 
+  const branch = lib.ref ? `--branch "${lib.ref}" ` : "";
   if (lib.sparse?.length) {
-    exec(`git clone --depth 1 --filter=blob:none --sparse "${lib.repo}" "${repoDir}"`);
+    exec(`git clone --depth 1 ${branch}--filter=blob:none --sparse "${lib.repo}" "${repoDir}"`);
     exec(`git sparse-checkout set ${lib.sparse.join(" ")}`, repoDir);
     // sparse-checkout set updates the index; checkout hydrates the working tree
     exec("git checkout", repoDir);
   } else {
-    exec(`git clone --depth 1 "${lib.repo}" "${repoDir}"`);
+    exec(`git clone --depth 1 ${branch}"${lib.repo}" "${repoDir}"`);
   }
 }
 

@@ -23,6 +23,8 @@ export interface IconLib {
   svgFolder?: string;
   handler?: Handler;
   sparse?: string[];
+  /** Tag or branch to fetch instead of the default branch. */
+  ref?: string;
 }
 
 export const ICON_LIBS: IconLib[] = [
@@ -47,6 +49,9 @@ export const ICON_LIBS: IconLib[] = [
   {
     name: "icon-remix",
     repo: "https://github.com/Remix-Design/RemixIcon.git",
+    // v4.9.0 moved to the Remix Icon License v1.0, which forbids redistributing the icons
+    // in another icon library. v4.8.0 is the last release under Apache-2.0.
+    ref: "v4.8.0",
     svgFolder: "icons",
     sparse: ["icons"],
   },
