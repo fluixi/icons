@@ -1,0 +1,203 @@
+{
+  "name": "@fluixi-icons/elements",
+  "description": "Icons as native custom elements, one per icon or through <fx-icon>",
+  "version": "0.0.4",
+  "license": "MIT",
+  "type": "module",
+  "publishConfig": {
+    "registry": "https://registry.npmjs.org/",
+    "access": "public"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsx ../../scripts/build-icons-elements.ts"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/fluixi/icons.git",
+    "directory": "packages/icons-elements"
+  },
+  "sideEffects": [
+    "./dist/**/cdn.js"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./lucide": {
+      "types": "./dist/lucide/index.d.ts",
+      "default": "./dist/lucide/index.js"
+    },
+    "./lucide/cdn": "./dist/lucide/cdn.js",
+    "./tabler": {
+      "types": "./dist/tabler/index.d.ts",
+      "default": "./dist/tabler/index.js"
+    },
+    "./tabler/cdn": "./dist/tabler/cdn.js",
+    "./tabler/filled": {
+      "types": "./dist/tabler/filled/index.d.ts",
+      "default": "./dist/tabler/filled/index.js"
+    },
+    "./tabler/filled/cdn": "./dist/tabler/filled/cdn.js",
+    "./tabler/outline": {
+      "types": "./dist/tabler/outline/index.d.ts",
+      "default": "./dist/tabler/outline/index.js"
+    },
+    "./tabler/outline/cdn": "./dist/tabler/outline/cdn.js",
+    "./heroicons": {
+      "types": "./dist/heroicons/index.d.ts",
+      "default": "./dist/heroicons/index.js"
+    },
+    "./heroicons/cdn": "./dist/heroicons/cdn.js",
+    "./heroicons/24/outline": {
+      "types": "./dist/heroicons/24/outline/index.d.ts",
+      "default": "./dist/heroicons/24/outline/index.js"
+    },
+    "./heroicons/24/outline/cdn": "./dist/heroicons/24/outline/cdn.js",
+    "./heroicons/24/solid": {
+      "types": "./dist/heroicons/24/solid/index.d.ts",
+      "default": "./dist/heroicons/24/solid/index.js"
+    },
+    "./heroicons/24/solid/cdn": "./dist/heroicons/24/solid/cdn.js",
+    "./heroicons/16/solid": {
+      "types": "./dist/heroicons/16/solid/index.d.ts",
+      "default": "./dist/heroicons/16/solid/index.js"
+    },
+    "./heroicons/16/solid/cdn": "./dist/heroicons/16/solid/cdn.js",
+    "./heroicons/20/solid": {
+      "types": "./dist/heroicons/20/solid/index.d.ts",
+      "default": "./dist/heroicons/20/solid/index.js"
+    },
+    "./heroicons/20/solid/cdn": "./dist/heroicons/20/solid/cdn.js",
+    "./font-awesome": {
+      "types": "./dist/font-awesome/index.d.ts",
+      "default": "./dist/font-awesome/index.js"
+    },
+    "./font-awesome/cdn": "./dist/font-awesome/cdn.js",
+    "./font-awesome/solid": {
+      "types": "./dist/font-awesome/solid/index.d.ts",
+      "default": "./dist/font-awesome/solid/index.js"
+    },
+    "./font-awesome/solid/cdn": "./dist/font-awesome/solid/cdn.js",
+    "./font-awesome/regular": {
+      "types": "./dist/font-awesome/regular/index.d.ts",
+      "default": "./dist/font-awesome/regular/index.js"
+    },
+    "./font-awesome/regular/cdn": "./dist/font-awesome/regular/cdn.js",
+    "./font-awesome/brands": {
+      "types": "./dist/font-awesome/brands/index.d.ts",
+      "default": "./dist/font-awesome/brands/index.js"
+    },
+    "./font-awesome/brands/cdn": "./dist/font-awesome/brands/cdn.js",
+    "./material-design": {
+      "types": "./dist/material-design/index.d.ts",
+      "default": "./dist/material-design/index.js"
+    },
+    "./material-design/cdn": "./dist/material-design/cdn.js",
+    "./material-design/filled": {
+      "types": "./dist/material-design/filled/index.d.ts",
+      "default": "./dist/material-design/filled/index.js"
+    },
+    "./material-design/filled/cdn": "./dist/material-design/filled/cdn.js",
+    "./material-design/outlined": {
+      "types": "./dist/material-design/outlined/index.d.ts",
+      "default": "./dist/material-design/outlined/index.js"
+    },
+    "./material-design/outlined/cdn": "./dist/material-design/outlined/cdn.js",
+    "./material-design/round": {
+      "types": "./dist/material-design/round/index.d.ts",
+      "default": "./dist/material-design/round/index.js"
+    },
+    "./material-design/round/cdn": "./dist/material-design/round/cdn.js",
+    "./material-design/sharp": {
+      "types": "./dist/material-design/sharp/index.d.ts",
+      "default": "./dist/material-design/sharp/index.js"
+    },
+    "./material-design/sharp/cdn": "./dist/material-design/sharp/cdn.js",
+    "./material-design/two-tone": {
+      "types": "./dist/material-design/two-tone/index.d.ts",
+      "default": "./dist/material-design/two-tone/index.js"
+    },
+    "./material-design/two-tone/cdn": "./dist/material-design/two-tone/cdn.js",
+    "./remix": {
+      "types": "./dist/remix/index.d.ts",
+      "default": "./dist/remix/index.js"
+    },
+    "./remix/cdn": "./dist/remix/cdn.js",
+    "./phosphor": {
+      "types": "./dist/phosphor/index.d.ts",
+      "default": "./dist/phosphor/index.js"
+    },
+    "./phosphor/cdn": "./dist/phosphor/cdn.js",
+    "./phosphor/regular": {
+      "types": "./dist/phosphor/regular/index.d.ts",
+      "default": "./dist/phosphor/regular/index.js"
+    },
+    "./phosphor/regular/cdn": "./dist/phosphor/regular/cdn.js",
+    "./phosphor/fill": {
+      "types": "./dist/phosphor/fill/index.d.ts",
+      "default": "./dist/phosphor/fill/index.js"
+    },
+    "./phosphor/fill/cdn": "./dist/phosphor/fill/cdn.js",
+    "./phosphor/bold": {
+      "types": "./dist/phosphor/bold/index.d.ts",
+      "default": "./dist/phosphor/bold/index.js"
+    },
+    "./phosphor/bold/cdn": "./dist/phosphor/bold/cdn.js",
+    "./phosphor/light": {
+      "types": "./dist/phosphor/light/index.d.ts",
+      "default": "./dist/phosphor/light/index.js"
+    },
+    "./phosphor/light/cdn": "./dist/phosphor/light/cdn.js",
+    "./phosphor/thin": {
+      "types": "./dist/phosphor/thin/index.d.ts",
+      "default": "./dist/phosphor/thin/index.js"
+    },
+    "./phosphor/thin/cdn": "./dist/phosphor/thin/cdn.js",
+    "./phosphor/duotone": {
+      "types": "./dist/phosphor/duotone/index.d.ts",
+      "default": "./dist/phosphor/duotone/index.js"
+    },
+    "./phosphor/duotone/cdn": "./dist/phosphor/duotone/cdn.js",
+    "./bootstrap": {
+      "types": "./dist/bootstrap/index.d.ts",
+      "default": "./dist/bootstrap/index.js"
+    },
+    "./bootstrap/cdn": "./dist/bootstrap/cdn.js",
+    "./iconoir": {
+      "types": "./dist/iconoir/index.d.ts",
+      "default": "./dist/iconoir/index.js"
+    },
+    "./iconoir/cdn": "./dist/iconoir/cdn.js",
+    "./iconoir/regular": {
+      "types": "./dist/iconoir/regular/index.d.ts",
+      "default": "./dist/iconoir/regular/index.js"
+    },
+    "./iconoir/regular/cdn": "./dist/iconoir/regular/cdn.js",
+    "./iconoir/solid": {
+      "types": "./dist/iconoir/solid/index.d.ts",
+      "default": "./dist/iconoir/solid/index.js"
+    },
+    "./iconoir/solid/cdn": "./dist/iconoir/solid/cdn.js",
+    "./internal": {
+      "types": "./dist/internal/index.d.ts",
+      "default": "./dist/internal/index.js"
+    },
+    "./internal/cdn": "./dist/internal/cdn.js",
+    "./internal/filled": {
+      "types": "./dist/internal/filled/index.d.ts",
+      "default": "./dist/internal/filled/index.js"
+    },
+    "./internal/filled/cdn": "./dist/internal/filled/cdn.js",
+    "./internal/outline": {
+      "types": "./dist/internal/outline/index.d.ts",
+      "default": "./dist/internal/outline/index.js"
+    },
+    "./internal/outline/cdn": "./dist/internal/outline/cdn.js"
+  }
+}

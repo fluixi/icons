@@ -15,7 +15,8 @@
       "@fluixi-icons/icon-iconoir",
       "@fluixi-icons/icon-internal",
       "@fluixi-icons/icons",
-      "@fluixi-icons/ui"
+      "@fluixi-icons/ui",
+      "@fluixi-icons/elements"
     ]
   ],
   "linked": [],

@@ -70,3 +70,6 @@ jobs:
 
       - name: Check package exports
         run: pnpm check:exports
+
+      - name: Test
+        run: pnpm test

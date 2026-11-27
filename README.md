@@ -11,6 +11,7 @@ Ten icon sets, more than 39,000 icons, packaged for the web: SVG strings with na
 | --- | --- |
 | [`@fluixi-icons/icons`](packages/icons-api) | SVG strings, sprites, manifests and CDN bundles for every set. |
 | [`@fluixi-icons/ui`](packages/icons-jsx) | One JSX component per icon. |
+| [`@fluixi-icons/elements`](packages/icons-elements) | Native custom elements: one per icon, or `<fx-icon>`. |
 | `@fluixi-icons/icon-{set}` | The raw data of one set, which the two packages above are built from. |
 
 ## Usage
@@ -36,6 +37,19 @@ npm i @fluixi-icons/ui
 import { LuActivity } from '@fluixi-icons/ui/lucide';
 
 <LuActivity size={20} />
+```
+
+As custom elements, with no framework:
+
+```js
+import { defineIcons } from '@fluixi-icons/elements';
+import { LuActivity } from '@fluixi-icons/elements/lucide';
+
+defineIcons(LuActivity);
+```
+
+```html
+<lu-activity size="20"></lu-activity>
 ```
 
 Each package README covers sprites, manifests and the CDN bundles.
@@ -69,8 +83,9 @@ pnpm fetch:icons   # clone the upstream repositories into tmp-icons/
 pnpm copy-icons    # copy their SVGs into packages/icons/
 pnpm generate      # write the per-set modules
 pnpm sprites       # write the sprite sheets
-pnpm build         # build the data packages, CDN bundles and both umbrella packages
+pnpm build         # build the data packages, CDN bundles and the three umbrella packages
 pnpm check:exports # fail if a package export points at a missing file
+pnpm test          # test the custom elements
 ```
 
 Set `ICON_SETS` to work on a few sets, for example `ICON_SETS=lucide,bootstrap pnpm generate`.

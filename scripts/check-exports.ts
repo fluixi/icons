@@ -9,7 +9,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const PACKAGES = ["packages/icons-api", "packages/icons-jsx"];
+const PACKAGES = ["packages/icons-api", "packages/icons-jsx", "packages/icons-elements"];
 const sets = process.env.ICON_SETS?.split(",").map((s) => s.trim()).filter(Boolean);
 
 function targets(value: unknown): string[] {

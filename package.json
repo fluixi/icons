@@ -13,7 +13,9 @@
     "build:ts":      "tsx scripts/build-ts.ts",
     "build:api":     "tsx scripts/build-icons-api.ts",
     "build:jsx":     "tsx scripts/build-icons-jsx.ts",
-    "build":         "pnpm run build:ts && pnpm run bundle && pnpm run build:api && pnpm run build:jsx",
+    "build:elements": "tsx scripts/build-icons-elements.ts",
+    "build":         "pnpm run build:ts && pnpm run bundle && pnpm run build:api && pnpm run build:jsx && pnpm run build:elements",
+    "test":          "vitest run",
     "format":        "prettier --write \"**/*.{ts,js,json,md}\" --ignore-path .gitignore",
     "format:check":  "prettier --check \"**/*.{ts,js,json,md}\" --ignore-path .gitignore",
     "changeset":     "changeset",
@@ -32,12 +34,14 @@
     "@types/react":                 "^19.0.0",
     "@xmldom/xmldom":               "^0.8.11",
     "fast-glob":                    "^3.3.3",
+    "jsdom":                        "^26.1.0",
     "picocolors":                   "^1.1.1",
     "prettier":                     "^3.6.2",
     "rollup":                       "^4.52.4",
     "rollup-plugin-dts":            "^6.2.3",
     "svgo":                         "^3.1.0",
     "tsx":                          "^4.20.6",
+    "vitest":                       "^3.2.7",
     "typescript":                   "^5.9.3"
   }
 }

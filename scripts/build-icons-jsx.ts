@@ -30,6 +30,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { SETS, collectIcons, type IconEntry } from "./icon-routes.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT      = path.resolve(__dirname, "..");
@@ -110,30 +111,6 @@ function svgToJsxNamed(svg: string, name: string): string {
   ].join("\n");
 }
 
-interface IconEntry {
-  name: string;   // PascalCase component name e.g. BiAlarm
-  slug: string;   // kebab-case filename stem e.g. alarm
-  svg: string;    // raw SVG string
-}
-
-function collectIcons(dir: string): IconEntry[] {
-  if (!fs.existsSync(dir)) return [];
-  const results: IconEntry[] = [];
-  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
-    if (!entry.isFile() || !entry.name.endsWith(".ts")) continue;
-    if (entry.name === "index.ts" || entry.name === "all.ts") continue;
-    const content = fs.readFileSync(path.join(dir, entry.name), "utf8");
-    const match = content.match(/^const (\w+) = (`[\s\S]*?`);/m);
-    if (!match) continue;
-    results.push({
-      name: match[1],
-      slug: entry.name.replace(/\.ts$/, ""),
-      svg:  match[2].slice(1, -1).trim(),
-    });
-  }
-  return results;
-}
-
 function writeJsxSet(outDir: string, route: string, icons: IconEntry[]): void {
   fs.mkdirSync(outDir, { recursive: true });
 
@@ -163,22 +140,6 @@ function writeJsxSet(outDir: string, route: string, icons: IconEntry[]): void {
   fs.writeFileSync(path.join(outDir, "index.jsx"),  components.join("\n\n") + "\n");
   fs.writeFileSync(path.join(outDir, "index.d.ts"), dtsLines.join("\n")     + "\n");
 }
-
-interface Route { api: string; src: string }
-interface SetDef { pkg: string; routes: Route[] }
-
-const SETS: SetDef[] = [
-  { pkg: "icon-lucide",          routes: [{ api: "lucide",                src: "__default__" }] },
-  { pkg: "icon-tabler",          routes: [{ api: "tabler",                src: "" }, { api: "tabler/filled",  src: "filled" }, { api: "tabler/outline", src: "outline" }] },
-  { pkg: "icon-heroicons",       routes: [{ api: "heroicons",             src: "" }, { api: "heroicons/24/outline", src: "24/outline" }, { api: "heroicons/24/solid", src: "24/solid" }, { api: "heroicons/16/solid", src: "16/solid" }, { api: "heroicons/20/solid", src: "20/solid" }] },
-  { pkg: "icon-font-awesome",    routes: [{ api: "font-awesome",          src: "" }, { api: "font-awesome/solid",   src: "solid"   }, { api: "font-awesome/regular", src: "regular" }, { api: "font-awesome/brands", src: "brands" }] },
-  { pkg: "icon-material-design", routes: [{ api: "material-design",       src: "" }, { api: "material-design/filled", src: "filled" }, { api: "material-design/outlined", src: "outlined" }, { api: "material-design/round", src: "round" }, { api: "material-design/sharp", src: "sharp" }, { api: "material-design/two-tone", src: "two-tone" }] },
-  { pkg: "icon-remix",           routes: [{ api: "remix",                 src: "" }] },
-  { pkg: "icon-phosphor",        routes: [{ api: "phosphor",              src: "" }, { api: "phosphor/regular", src: "regular" }, { api: "phosphor/fill", src: "fill" }, { api: "phosphor/bold", src: "bold" }, { api: "phosphor/light", src: "light" }, { api: "phosphor/thin", src: "thin" }, { api: "phosphor/duotone", src: "duotone" }] },
-  { pkg: "icon-bootstrap",       routes: [{ api: "bootstrap",             src: "__default__" }] },
-  { pkg: "icon-iconoir",         routes: [{ api: "iconoir",               src: "" }, { api: "iconoir/regular", src: "regular" }, { api: "iconoir/solid", src: "solid" }] },
-  { pkg: "icon-internal",        routes: [{ api: "internal",              src: "" }, { api: "internal/filled", src: "filled" }, { api: "internal/outline", src: "outline" }] },
-];
 
 const activeSets = FILTER
   ? SETS.filter((s) => FILTER.has(s.pkg.replace("icon-", "")))

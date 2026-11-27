@@ -3,4 +3,5 @@ packages:
   - "packages/icons/*"
   - "packages/icons-api"
   - "packages/icons-jsx"
+  - "packages/icons-elements"
   - "!packages/@fluixi/lit-icon-lib/*"
