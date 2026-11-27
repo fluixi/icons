@@ -1,89 +1,82 @@
-<div align="center">
-  <a href="https://fluixi.dev" target="_blank" rel="noreferrer">
-    <img src="https://raw.githubusercontent.com/fluixi/assets/main/logos/512x512.png" alt="Fluixi" width="128" height="128" />
-  </a>
+# Fluixi Icons
 
-  <h1>Fluixi Icons</h1>
+[![npm](https://img.shields.io/npm/v/@fluixi-icons/icons?color=0f9f87&label=npm)](https://www.npmjs.com/package/@fluixi-icons/icons)
+[![MIT license](https://img.shields.io/badge/license-MIT-4d7c0f)](./LICENSE)
 
-  <p><strong>9 icon sets · 48,000+ icons · SVG strings, JSX components, sprites & CDN bundles.</strong></p>
-
-  <p>
-    <a href="./LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/License-MIT-22c55e.svg" /></a>
-    <img alt="Icons" src="https://img.shields.io/badge/icons-48%2C000%2B-ec4899" />
-    <img alt="Registry" src="https://img.shields.io/badge/registry-GitHub%20Packages-181717?logo=github" />
-    <img alt="Sets" src="https://img.shields.io/badge/icon%20sets-9-8b5cf6" />
-  </p>
-</div>
-
----
-
-Monorepo that fetches icons from upstream projects and publishes them as
-npm packages on GitHub Packages — as raw SVG strings, JSX components, web
-components, sprites, and CDN bundles.
+Ten icon sets, more than 39,000 icons, packaged for the web: SVG strings with named exports, JSX components, SVG sprites and CDN bundles. Every format tree-shakes, so an app ships only the icons it imports.
 
 ## Packages
 
-| Package | What it provides |
-|---|---|
-| [`@fluixi/icons`](packages/icons-api) | SVG strings (one file per icon) + sprites + manifests + CDN/registry bundles |
-| [`@fluixi/icons-jsx`](packages/icons-jsx) | Tree-shakeable JSX components, one file per icon, no React dependency |
-| `@fluixi/icon-{set}` | Per-set SVG string data packages (lucide, tabler, heroicons, …) |
+| Package | |
+| --- | --- |
+| [`@fluixi-icons/icons`](packages/icons-api) | SVG strings, sprites, manifests and CDN bundles for every set. |
+| [`@fluixi-icons/ui`](packages/icons-jsx) | One JSX component per icon. |
+| `@fluixi-icons/icon-{set}` | The raw data of one set, which the two packages above are built from. |
 
-9 icon sets, 48 000+ icons: Lucide, Tabler, Heroicons, Font Awesome,
-Material Design, Remix, Phosphor, Bootstrap, Iconoir.
-
-## Pipeline
-
-```
-pnpm fetch:icons   # clone/update upstream icon repos → tmp-icons/
-pnpm copy-icons    # copy SVGs → packages/icons/{set}/icons/
-pnpm generate      # SVG strings + web components + React wrappers
-pnpm sprites       # SVG sprite sheets → sprites/
-pnpm bundle        # CDN/registry IIFE bundles → cdn/
-pnpm build         # build:ts + build:api + build:jsx
-```
-
-`build` runs:
-- `build:ts`  — compile each `@fluixi/icon-{set}` data package
-- `build:api` — assemble `@fluixi/icons` (per-icon files, sprites, registry, cdn)
-- `build:jsx` — assemble `@fluixi/icons-jsx` (per-icon JSX components)
-
-### Testing a subset
-
-Every step honours the `ICON_SETS` env var (comma-separated, no `icon-` prefix):
+## Usage
 
 ```sh
-ICON_SETS=lucide,bootstrap pnpm copy-icons
-ICON_SETS=lucide,bootstrap pnpm generate
-ICON_SETS=lucide,bootstrap pnpm build
+npm i @fluixi-icons/icons
 ```
 
-## Releasing
+```ts
+import { LuActivity } from '@fluixi-icons/icons/lucide';
+import { HiHome } from '@fluixi-icons/icons/heroicons/24/outline';
 
-Uses [changesets](https://github.com/changesets/changesets) + GitHub Actions.
-
-1. `pnpm changeset` — describe the change (patch/minor/major)
-2. Commit and push to `main`
-3. CI opens a **Version Packages** PR
-4. Merge it → CI builds and publishes all packages to GitHub Packages,
-   then notifies `fluixi/fluixi-webcomponents` to pull the new icon build
-
-Source SVGs and generated files are **not** committed (see `.gitignore`);
-CI regenerates them on every run.
-
-## Installing the published packages
-
-```ini
-# .npmrc
-@fluixi:registry=https://npm.pkg.github.com
+element.innerHTML = LuActivity; // '<svg ...>...</svg>'
 ```
+
+With JSX:
 
 ```sh
-pnpm add @fluixi/icons        # SVG strings, sprites, CDN
-pnpm add @fluixi/icons-jsx    # JSX components
+npm i @fluixi-icons/ui
 ```
+
+```jsx
+import { LuActivity } from '@fluixi-icons/ui/lucide';
+
+<LuActivity size={20} />
+```
+
+Each package README covers sprites, manifests and the CDN bundles.
+
+## Icon sets
+
+Names are the set prefix plus the icon's name in PascalCase: `activity` in Lucide is `LuActivity`. A set with variants is imported per variant, as in `@fluixi-icons/icons/tabler/outline`.
+
+| Set | Route | Prefix | Variants | Icon license |
+| --- | --- | --- | --- | --- |
+| Lucide | `lucide` | `Lu` | one | [ISC](https://lucide.dev) |
+| Tabler Icons | `tabler` | `Tr` | `filled`, `outline` | [MIT](https://tabler.io/icons) |
+| Heroicons | `heroicons` | `Hi` | `24/outline`, `24/solid`, `20/solid`, `16/solid` | [MIT](https://heroicons.com) |
+| Font Awesome Free | `font-awesome` | `Fa` | `solid`, `regular`, `brands` | [CC BY 4.0](https://fontawesome.com) |
+| Material Design Icons | `material-design` | `Md` | `filled`, `outlined`, `round`, `sharp`, `two-tone` | [Apache-2.0](https://fonts.google.com/icons) |
+| Remix Icon | `remix` | `Ri` | one | [Apache-2.0 (v4.8.0)](https://remixicon.com) |
+| Phosphor Icons | `phosphor` | `Ph` | `regular`, `fill`, `bold`, `light`, `thin`, `duotone` | [MIT](https://phosphoricons.com) |
+| Bootstrap Icons | `bootstrap` | `Bi` | one | [MIT](https://icons.getbootstrap.com) |
+| Iconoir | `iconoir` | `Io` | `regular`, `solid` | [MIT](https://iconoir.com) |
+| Icons collected for Fluixi | `internal` | `Fx` | `filled`, `outline` | per icon, mostly from [SVG Repo](https://www.svgrepo.com) |
+
+Remix Icon is pinned to v4.8.0, its last release under Apache-2.0. Later releases use the Remix Icon License, which does not allow redistributing the icons in another icon library.
+
+## Development
+
+The icons are fetched from their upstream repositories at build time; generated files are not committed.
+
+```sh
+pnpm install
+pnpm fetch:icons   # clone the upstream repositories into tmp-icons/
+pnpm copy-icons    # copy their SVGs into packages/icons/
+pnpm generate      # write the per-set modules
+pnpm sprites       # write the sprite sheets
+pnpm build         # build the data packages, CDN bundles and both umbrella packages
+pnpm check:exports # fail if a package export points at a missing file
+```
+
+Set `ICON_SETS` to work on a few sets, for example `ICON_SETS=lucide,bootstrap pnpm generate`.
+
+Releases go through [Changesets](https://github.com/changesets/changesets): add one with `pnpm changeset`, and merging the Version Packages pull request publishes to npm. See the [contributing guide](https://github.com/fluixi/.github/blob/main/CONTRIBUTING.md).
 
 ## License
 
-MIT (this repo's code). Icon artwork is licensed by each upstream project —
-see [LICENSE](LICENSE).
+The code is [MIT](https://github.com/fluixi/icons/blob/main/LICENSE) © Ibrahima Touré. Each icon keeps its upstream license, listed per set above; the SVG strings carry it in a comment.

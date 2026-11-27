@@ -1,6 +1,6 @@
 {
   "name": "@fluixi-icons/ui",
-  "description": "Tree-shakeable JSX icon components — one file per icon, no React dependency, pure JSX",
+  "description": "Tree-shakeable JSX icon components for ten icon sets",
   "version": "0.0.4",
   "license": "MIT",
   "type": "module",

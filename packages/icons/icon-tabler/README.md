@@ -1,44 +1,22 @@
-<p align="center">
-  <img src="https://raw.githubusercontent.com/fluixi/assets/main/logos/128x128.png" alt="Fluixi" width="120" height="120" />
-</p>
+# @fluixi-icons/icon-tabler
 
-# @fluixi/icon-tabler
+Tabler Icons as SVG data: the source that [`@fluixi-icons/icons`](https://www.npmjs.com/package/@fluixi-icons/icons) and [`@fluixi-icons/ui`](https://www.npmjs.com/package/@fluixi-icons/ui) are built from.
 
-**Tabler Icons as SVG data for the Fluixi icon system — 6,100+ icons.**
+Most apps want one of those two instead:
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-22c55e.svg)](./LICENSE)
-![Icon license](https://img.shields.io/badge/icons-MIT-8b5cf6)
-![Icons](https://img.shields.io/badge/icons-6%2C100%2B-ec4899)
-![Registry](https://img.shields.io/badge/registry-GitHub%20Packages-181717?logo=github)
-
----
-
-## ✨ Overview
-
-`@fluixi/icon-tabler` is the **Tabler Icons** data package for the Fluixi icon system. It ships the raw SVG/icon data that powers the ergonomic umbrella packages. Source artwork: [Tabler Icons](https://tabler.io/icons) (licensed **MIT**).
-
-Variants: `filled` · `outline`
-
-> **Most users want the umbrella packages instead**, which provide tree-shakeable named exports, sprites, and CDN bundles:
->
-> - **SVG strings / sprites / CDN** → [`@fluixi/icons`](../../icons-api) — `import { TrHome } from '@fluixi/icons/tabler/filled'`
-> - **JSX components** → [`@fluixi/icons-jsx`](../../icons-jsx) — `import { TrHome } from '@fluixi/icons-jsx/tabler/filled'`
-
-## 📦 Installation
-
-```ini
-# .npmrc
-@fluixi:registry=https://npm.pkg.github.com
-//npm.pkg.github.com/:_authToken=${NODE_AUTH_TOKEN}
+```ts
+import { TrAccessible } from '@fluixi-icons/icons/tabler/filled'; // SVG string
+import { TrAccessible } from '@fluixi-icons/ui/tabler/filled';    // JSX component
 ```
+
+Variants: `filled`, `outline`.
+
+## Install
 
 ```sh
-pnpm add @fluixi/icon-tabler
+npm i @fluixi-icons/icon-tabler
 ```
 
-## 📋 License
+## License
 
-This package's code is [MIT](./LICENSE). The **Tabler Icons** artwork is licensed
-**MIT** by its authors — see [https://tabler.io/icons](https://tabler.io/icons).
-
-<sub>Part of the <a href="../../../README.md">Fluixi Icons</a> monorepo.</sub>
+The package code is [MIT](https://github.com/fluixi/icons/blob/main/LICENSE) © Ibrahima Touré. The icons are [Tabler Icons](https://tabler.io/icons), licensed MIT by their authors.
