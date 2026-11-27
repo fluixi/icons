@@ -38,18 +38,17 @@ const API_DIST   = path.join(ROOT, "packages", "icons-api", "dist");
 interface Route { api: string; src: string }
 interface SetDef {
   pkg: string;           // dir under packages/icons/
-  cdnName: string;       // cdn/{cdnName}.js
   spriteName: string;    // sprites/{spriteName}-sprite.svg
   routes: Route[];       // SVG string subpath routes
 }
 
 const SETS: SetDef[] = [
   {
-    pkg: "icon-lucide", cdnName: "fluixi_icon-lucide", spriteName: "lucide",
+    pkg: "icon-lucide", spriteName: "lucide",
     routes: [{ api: "lucide", src: "__default__" }],
   },
   {
-    pkg: "icon-tabler", cdnName: "fluixi_icon-tabler", spriteName: "tabler",
+    pkg: "icon-tabler", spriteName: "tabler",
     routes: [
       { api: "tabler",         src: "" },
       { api: "tabler/filled",  src: "filled" },
@@ -57,7 +56,7 @@ const SETS: SetDef[] = [
     ],
   },
   {
-    pkg: "icon-heroicons", cdnName: "fluixi_icon-heroicons", spriteName: "heroicons",
+    pkg: "icon-heroicons", spriteName: "heroicons",
     routes: [
       { api: "heroicons",              src: "" },
       { api: "heroicons/24/outline",   src: "24/outline" },
@@ -67,7 +66,7 @@ const SETS: SetDef[] = [
     ],
   },
   {
-    pkg: "icon-font-awesome", cdnName: "fluixi_icon-fontawesome", spriteName: "font-awesome",
+    pkg: "icon-font-awesome", spriteName: "font-awesome",
     routes: [
       { api: "font-awesome",         src: "" },
       { api: "font-awesome/solid",   src: "solid" },
@@ -76,7 +75,7 @@ const SETS: SetDef[] = [
     ],
   },
   {
-    pkg: "icon-material-design", cdnName: "fluixi_icon-material-design", spriteName: "material-design",
+    pkg: "icon-material-design", spriteName: "material-design",
     routes: [
       { api: "material-design",          src: "" },
       { api: "material-design/filled",   src: "filled" },
@@ -87,11 +86,11 @@ const SETS: SetDef[] = [
     ],
   },
   {
-    pkg: "icon-remix", cdnName: "fluixi_icon-remix", spriteName: "remix",
+    pkg: "icon-remix", spriteName: "remix",
     routes: [{ api: "remix", src: "" }],
   },
   {
-    pkg: "icon-phosphor", cdnName: "fluixi_icon-phosphor", spriteName: "phosphor",
+    pkg: "icon-phosphor", spriteName: "phosphor",
     routes: [
       { api: "phosphor",          src: "" },
       { api: "phosphor/regular",  src: "regular" },
@@ -103,11 +102,11 @@ const SETS: SetDef[] = [
     ],
   },
   {
-    pkg: "icon-bootstrap", cdnName: "fluixi_icon-bootstrap", spriteName: "bootstrap",
+    pkg: "icon-bootstrap", spriteName: "bootstrap",
     routes: [{ api: "bootstrap", src: "__default__" }],
   },
   {
-    pkg: "icon-iconoir", cdnName: "fluixi_icon-iconoir", spriteName: "iconoir",
+    pkg: "icon-iconoir", spriteName: "iconoir",
     routes: [
       { api: "iconoir",         src: "" },
       { api: "iconoir/regular", src: "regular" },
@@ -116,7 +115,7 @@ const SETS: SetDef[] = [
   },
   {
     // Our own internal icon set: SVGs committed to the repo, not fetched.
-    pkg: "icon-internal", cdnName: "fluixi_icon-internal", spriteName: "internal",
+    pkg: "icon-internal", spriteName: "internal",
     routes: [
       { api: "internal",         src: "" },
       { api: "internal/filled",  src: "filled" },
@@ -136,6 +135,12 @@ const activeSets = FILTER
 function write(filePath: string, content: string): void {
   fs.mkdirSync(path.dirname(filePath), { recursive: true });
   fs.writeFileSync(filePath, content);
+}
+
+/** The file `pnpm bundle` writes for a set: its package name with the scope flattened. */
+function cdnFileName(pkgDir: string): string {
+  const { name } = JSON.parse(fs.readFileSync(path.join(ICONS_DIR, pkgDir, "package.json"), "utf8"));
+  return name.replace(/^@/, "").replace(/\//g, "_");
 }
 
 function copyFile(src: string, dest: string): void {
@@ -207,6 +212,7 @@ fs.mkdirSync(API_DIST, { recursive: true });
 if (FILTER) console.log(`Filtering to: ${[...FILTER].join(", ")}\n`);
 
 const allSpriteParts: string[] = [];
+const allManifest: Record<string, Record<string, string>> = {};
 const rootBarrelRoutes: string[] = []; // first route per set, for the root barrel
 
 for (const set of activeSets) {
@@ -252,12 +258,13 @@ for (const set of activeSets) {
     const spriteContent = fs.readFileSync(spriteSrc, "utf8");
     const symbols = spriteContent.match(/<symbol[\s\S]*?<\/symbol>/g) ?? [];
     allSpriteParts.push(...symbols);
+    allManifest[spriteApi] = JSON.parse(fs.readFileSync(manifestSrc, "utf8"));
     console.log(`  ✓ sprite.svg + manifest.json`);
   }
 
   // One physical file (registry.js). The `./{set}/cdn` and `./{set}/registry`
   // package exports both point at it, so there is no duplicated content.
-  const cdnSrc = path.join(CDN, `${set.cdnName}.js`);
+  const cdnSrc = path.join(CDN, `${cdnFileName(set.pkg)}.js`);
   copyFile(cdnSrc, path.join(API_DIST, spriteApi, "registry.js"));
   if (fs.existsSync(cdnSrc)) console.log(`  ✓ registry.js`);
 }
@@ -278,6 +285,10 @@ const allSpriteXml =
   `\n</svg>\n`;
 write(path.join(API_DIST, "all", "sprite.svg"), allSpriteXml);
 console.log(`  ✓ all/sprite.svg (${allSpriteParts.length} symbols)`);
+
+// Merged manifest, grouped by set: ids repeat across sets.
+write(path.join(API_DIST, "all", "manifest.json"), JSON.stringify(allManifest, null, 2) + "\n");
+console.log(`  ✓ all/manifest.json (${Object.keys(allManifest).length} sets)`);
 
 // Full CDN blob (single file; ./all/registry and ./all/cdn both point at it)
 const fullCdnSrc = path.join(CDN, "fluixi-icons-all.js");

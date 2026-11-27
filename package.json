@@ -18,7 +18,8 @@
     "format:check":  "prettier --check \"**/*.{ts,js,json,md}\" --ignore-path .gitignore",
     "changeset":     "changeset",
     "version":       "changeset version",
-    "release":       "pnpm run build && pnpm run sprites && changeset publish"
+    "check:exports": "tsx scripts/check-exports.ts",
+    "release":       "pnpm run build && pnpm run sprites && pnpm run check:exports && changeset publish"
   },
   "devDependencies": {
     "@changesets/cli":              "^2.31.0",
