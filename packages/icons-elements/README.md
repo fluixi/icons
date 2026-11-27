@@ -41,6 +41,26 @@ register(PhHouseBold);
 
 `name` takes the same tag names. `register` makes icons available to `<fx-icon>` without defining their own tags; `defineIcons` does both. An `<fx-icon>` whose icon is registered later renders at that point.
 
+## Where to call it
+
+| Function | When | Where |
+| --- | --- | --- |
+| `defineIcons` | Once, at startup | One `icons.js` listing the app's icons, imported by the entry file. Defining an icon twice does nothing, so a component may also define its own icons. |
+| `register` | Once, at startup | The same module, for the icons `<fx-icon>` may be asked for. |
+| `renderIcon` | Each icon you output | Server templates. It returns a string and keeps no state. |
+| `cdn.js` | Once per page | A `<script type="module">` in the page head, for pages without a build step. |
+
+```js
+// icons.js, imported once by the app's entry
+import { defineIcons, register } from '@fluixi-icons/elements';
+import { LuActivity, LuHouse, LuSettings, LuUser } from '@fluixi-icons/elements/lucide';
+
+defineIcons(LuActivity, LuHouse); // used as <lu-activity>, <lu-house>
+register(LuSettings, LuUser);     // named by data: <fx-icon name="lu-settings">
+```
+
+Order does not matter. Elements already in the page draw when their icon is defined or registered, and elements added later draw as they are inserted. On the server, `defineIcons` and `register` do nothing, so code shared with the server can call them.
+
 ## Attributes
 
 | Attribute | |

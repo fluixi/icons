@@ -71,6 +71,8 @@ defineIcons(LuActivity, LuHouse);
 
 They are standard HTML elements, so the same icons work in every framework on the page. Only the icons passed to `defineIcons` ship.
 
+Call `defineIcons` once, at startup: list the app's icons in one module, `icons.js`, and import it from the entry file. Elements already in the page are drawn when it runs, and elements added later as they are inserted. A component can also define the icons it uses in its own module, since defining an icon twice does nothing.
+
 ### An icon chosen at runtime
 
 ```js
@@ -86,6 +88,8 @@ register(LuActivity, LuHouse, LuSettings); // the icons your data may name
 
 `name` can come from a database, a CMS or a user setting. When it can be any icon of a set, load that route's `cdn.js` instead.
 
+Call `register` once at startup, like `defineIcons`. An `<fx-icon>` whose icon is not registered yet stays empty and draws as soon as it is.
+
 ### Server rendering
 
 ```js
@@ -95,7 +99,9 @@ import { LuHouse } from '@fluixi-icons/elements/lucide';
 const html = `<a href="/">${renderIcon(LuHouse, { size: 20, label: 'Home' })} Home</a>`;
 ```
 
-The icon is in the HTML before any script runs. If the page also defines the element, it keeps that markup and renders again only when an attribute changes.
+The icon is in the HTML before any script runs. Call `renderIcon` wherever the server writes an icon: it returns a string and keeps no state.
+
+To have the icons respond to attribute changes after the page loads, also call `defineIcons` once in the browser. The elements keep the server markup and render again only when an attribute changes; without it they stay static SVG. On the server, `defineIcons` and `register` do nothing, so shared code can call them.
 
 ### Raw SVG markup
 
