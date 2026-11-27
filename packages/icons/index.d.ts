@@ -4,7 +4,6 @@ import "./remix/index.js";
 import "./tabler/index.js";
 import "./material-design/index.js";
 import "./font-awesome/index.js";
-import "./internal/index.js";
 import "./phosphor/index.js";
 import "./bootstrap/index.js";
 import "./material-symbols/index.js";

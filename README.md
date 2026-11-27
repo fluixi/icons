@@ -143,7 +143,6 @@ Names are the set prefix plus the icon's name in PascalCase: `activity` in Lucid
 | Phosphor Icons | `phosphor` | `Ph` | `regular`, `fill`, `bold`, `light`, `thin`, `duotone` | [MIT](https://phosphoricons.com) |
 | Bootstrap Icons | `bootstrap` | `Bi` | one | [MIT](https://icons.getbootstrap.com) |
 | Iconoir | `iconoir` | `Io` | `regular`, `solid` | [MIT](https://iconoir.com) |
-| Icons collected for Fluixi | `internal` | `Fx` | `filled`, `outline` | per icon, mostly from [SVG Repo](https://www.svgrepo.com) |
 
 Remix Icon is pinned to v4.8.0, its last release under Apache-2.0. Later releases use the Remix Icon License, which does not allow redistributing the icons in another icon library.
 

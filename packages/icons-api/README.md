@@ -53,7 +53,6 @@ Copy `@fluixi-icons/icons/lucide/sprite.svg` to your public folder to serve it.
 | Phosphor Icons | `@fluixi-icons/icons/phosphor` + variant | `Ph` |
 | Bootstrap Icons | `@fluixi-icons/icons/bootstrap` | `Bi` |
 | Iconoir | `@fluixi-icons/icons/iconoir` + variant | `Io` |
-| Icons collected for Fluixi | `@fluixi-icons/icons/internal` + variant | `Fx` |
 
 Variants and icon licenses are listed in the [repository README](https://github.com/fluixi/icons#icon-sets).
 

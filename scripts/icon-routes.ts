@@ -18,7 +18,6 @@ export const SETS: SetDef[] = [
   { pkg: "icon-simple-icons",    routes: [{ api: "simple-icons",          src: "__default__" }] },
   { pkg: "icon-flags",           routes: [{ api: "flags",                 src: "" }, { api: "flags/4x3", src: "4x3" }, { api: "flags/1x1", src: "1x1" }] },
   { pkg: "icon-iconoir",         routes: [{ api: "iconoir",               src: "" }, { api: "iconoir/regular", src: "regular" }, { api: "iconoir/solid", src: "solid" }] },
-  { pkg: "icon-internal",        routes: [{ api: "internal",              src: "" }, { api: "internal/filled", src: "filled" }, { api: "internal/outline", src: "outline" }] },
 ];
 
 

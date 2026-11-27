@@ -196,18 +196,6 @@
     "./iconoir/solid": {
       "types": "./dist/iconoir/solid/index.d.ts",
       "default": "./dist/iconoir/solid/index.jsx"
-    },
-    "./internal": {
-      "types": "./dist/internal/index.d.ts",
-      "default": "./dist/internal/index.js"
-    },
-    "./internal/filled": {
-      "types": "./dist/internal/filled/index.d.ts",
-      "default": "./dist/internal/filled/index.jsx"
-    },
-    "./internal/outline": {
-      "types": "./dist/internal/outline/index.d.ts",
-      "default": "./dist/internal/outline/index.jsx"
     }
   },
   "scripts": {

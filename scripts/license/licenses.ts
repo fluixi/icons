@@ -47,14 +47,6 @@ const LICENSES = {
         variants: ["brands", "regular", "solid"],
         size: []
     },
-    "icon-internal": {
-        name: "Internal Fluixi Icons",
-        license: "MIT",
-        url: "https://fluixi.dev",
-        copyright: "© Fluixi",
-        variants: ["outline", "filled"],
-        size: []
-    },
     "icon-phosphor": {
         name: "Phosphor Icons",
         license: "MIT",

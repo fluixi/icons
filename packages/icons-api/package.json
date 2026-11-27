@@ -178,23 +178,7 @@
     "./iconoir/solid": {
       "types": "./dist/iconoir/solid/index.d.ts",
       "import": "./dist/iconoir/solid/index.js"
-    },
-    "./internal": {
-      "types": "./dist/internal/index.d.ts",
-      "import": "./dist/internal/index.js"
-    },
-    "./internal/filled": {
-      "types": "./dist/internal/filled/index.d.ts",
-      "import": "./dist/internal/filled/index.js"
-    },
-    "./internal/outline": {
-      "types": "./dist/internal/outline/index.d.ts",
-      "import": "./dist/internal/outline/index.js"
-    },
-    "./internal/sprite.svg": "./dist/internal/sprite.svg",
-    "./internal/manifest.json": "./dist/internal/manifest.json",
-    "./internal/registry": "./dist/internal/registry.js",
-    "./internal/cdn": "./dist/internal/registry.js"
+    }
   },
   "scripts": {
     "build": "tsx ../../scripts/build-icons-api.ts"

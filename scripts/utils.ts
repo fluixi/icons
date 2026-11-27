@@ -215,9 +215,6 @@ function _getIconShorthand(_name: string){
     if(name==='tabler'){
         return `Tr`
     }
-    if(name==='internal'){
-        return `Fx`
-    }
     if(name==='lucide'){
         return `Lu`
     }

@@ -238,21 +238,6 @@
       "types": "./dist/iconoir/solid/index.d.ts",
       "default": "./dist/iconoir/solid/index.js"
     },
-    "./iconoir/solid/cdn": "./dist/iconoir/solid/cdn.js",
-    "./internal": {
-      "types": "./dist/internal/index.d.ts",
-      "default": "./dist/internal/index.js"
-    },
-    "./internal/cdn": "./dist/internal/cdn.js",
-    "./internal/filled": {
-      "types": "./dist/internal/filled/index.d.ts",
-      "default": "./dist/internal/filled/index.js"
-    },
-    "./internal/filled/cdn": "./dist/internal/filled/cdn.js",
-    "./internal/outline": {
-      "types": "./dist/internal/outline/index.d.ts",
-      "default": "./dist/internal/outline/index.js"
-    },
-    "./internal/outline/cdn": "./dist/internal/outline/cdn.js"
+    "./iconoir/solid/cdn": "./dist/iconoir/solid/cdn.js"
   }
 }

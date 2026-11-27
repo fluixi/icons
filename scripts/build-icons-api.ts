@@ -135,15 +135,6 @@ const SETS: SetDef[] = [
       { api: "iconoir/solid",   src: "solid" },
     ],
   },
-  {
-    // Our own internal icon set: SVGs committed to the repo, not fetched.
-    pkg: "icon-internal", spriteName: "internal",
-    routes: [
-      { api: "internal",         src: "" },
-      { api: "internal/filled",  src: "filled" },
-      { api: "internal/outline", src: "outline" },
-    ],
-  },
 ];
 
 // Respect ICON_SETS filter for quick local testing

@@ -134,7 +134,7 @@ function optimizeUncached(svg: string, setName: string) {
                         element: {
                             enter: (node) => {
                                 if (node.attributes) {
-                                    if(node.attributes.fill === "white" || node.attributes.fill === "#fff" && setName==="internal"){
+                                    if(node.attributes.fill === "white"){
                                         node.attributes.fill = "transparent";
                                     }else{
                                         if (node.attributes.fill && colorRegex.test(node.attributes.fill)) {
