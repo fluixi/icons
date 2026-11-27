@@ -40,7 +40,7 @@ const LICENSES = {
         size: []
     },
     "icon-font-awesome": {
-        name: "Font Awesome Free 7.1.0",
+        name: "Font Awesome Free",
         license: "CC BY 4.0",
         url: "https://fontawesome.com",
         copyright: "© 2025 Fonticons, Inc",

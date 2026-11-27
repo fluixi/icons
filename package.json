@@ -5,6 +5,7 @@
   "scripts": {
     "clean":         "tsx scripts/clean-generated-files.ts",
     "fetch:icons":   "tsx scripts/fetch-icons.ts",
+    "update:upstream": "tsx scripts/update-upstream.ts",
     "copy-icons":    "tsx scripts/copy-icons.ts",
     "generate":      "tsx scripts/run-generate.ts",
     "sprites":       "tsx scripts/generate-sprites.ts",

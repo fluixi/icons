@@ -1,0 +1,62 @@
+name: Upstream icon sets
+
+# Every Monday, moves upstream-versions.json to each library's latest version and, when
+# anything changed, opens or updates a pull request with a changeset. Merging it
+# releases through the usual Version Packages pull request. Nothing publishes from here.
+on:
+  schedule:
+    - cron: "0 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency: upstream-icon-sets
+
+jobs:
+  update:
+    name: Check upstream versions
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Look up the latest versions
+        run: pnpm update:upstream --changeset
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Open or update the pull request
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if git diff --quiet -- upstream-versions.json; then
+            echo "Every icon set is at its latest version."
+            exit 0
+          fi
+          branch=upstream/icon-sets
+          changes=$(sed -n '/^- /p' .changeset/upstream-icon-sets.md)
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -B "$branch"
+          git add upstream-versions.json .changeset/upstream-icon-sets.md
+          git commit -m "Update upstream icon sets" -m "$changes"
+          git push --force origin "$branch"
+          body=$(printf 'New upstream versions:\n\n%s\n\nMerging this adds the changeset; the next Version Packages pull request releases them.\n' "$changes")
+          if [ "$(gh pr view "$branch" --json state --jq .state 2>/dev/null)" = "OPEN" ]; then
+            gh pr edit "$branch" --body "$body"
+          else
+            gh pr create --head "$branch" --base main --title "Update upstream icon sets" --body "$body"
+          fi

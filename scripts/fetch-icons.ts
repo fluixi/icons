@@ -6,9 +6,9 @@
  *
  * Usage:  pnpm fetch           (or: tsx scripts/fetch-icons.ts)
  *
- * Each library is fetched at the tag of its latest GitHub release, unless icon-libs.ts
- * pins a ref or tracks its default branch. A failed fetch fails the run, so a release
- * never builds from a stale or missing checkout.
+ * Each library is fetched at the version upstream-versions.json records, so a release
+ * builds from known sources; `pnpm update:upstream` moves those forward. A failed
+ * fetch fails the run, so a release never builds from a stale or missing checkout.
  *
  * Libraries fetched
  *  icon-lucide           Lucide Icons       (ISC)
@@ -27,6 +27,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { ICON_LIBS, getActiveLibs, type IconLib } from "./icon-libs.js";
+import { readUpstreamVersions } from "./upstream-versions.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT      = path.resolve(__dirname, "..");
@@ -36,44 +37,30 @@ function exec(cmd: string, cwd?: string): void {
   execSync(cmd, { stdio: "inherit", cwd });
 }
 
-/** The tag of the repository's latest GitHub release. */
-async function latestRelease(repo: string): Promise<string> {
-  const slug = new URL(repo).pathname.replace(/^\//, "").replace(/\.git$/, "");
-  const headers: Record<string, string> = { accept: "application/vnd.github+json" };
-  if (process.env.GITHUB_TOKEN) headers.authorization = `Bearer ${process.env.GITHUB_TOKEN}`;
-  const res = await fetch(`https://api.github.com/repos/${slug}/releases/latest`, { headers });
-  if (!res.ok) throw new Error(`latest release of ${slug}: HTTP ${res.status}`);
-  return (await res.json()).tag_name;
+/** The version upstream-versions.json records for the library. */
+function resolveRef(lib: IconLib, versions: Record<string, string>): string {
+  const ref = versions[lib.name];
+  if (!ref) throw new Error(`${lib.name} has no version in upstream-versions.json: run pnpm update:upstream`);
+  return ref;
 }
 
-async function resolveRef(lib: IconLib): Promise<string | undefined> {
-  if (lib.ref) return lib.ref;
-  if (lib.track === "branch") return undefined;
-  return latestRelease(lib.repo);
-}
-
-function cloneOrUpdate(lib: IconLib, ref: string | undefined): void {
+function cloneOrUpdate(lib: IconLib, ref: string): void {
   const repoDir = path.join(TMP_DIR, lib.name);
 
-  if (fs.existsSync(path.join(repoDir, ".git"))) {
-    console.log("    → repo exists, updating…");
-    // fetch + hard-reset avoids divergent-branch errors from `git pull`
-    exec(`git fetch --depth 1 origin ${ref ?? ""}`.trim(), repoDir);
-    exec("git reset --hard FETCH_HEAD", repoDir);
-    return;
-  }
-
-  fs.mkdirSync(repoDir, { recursive: true });
-
-  const branch = ref ? `--branch "${ref}" ` : "";
-  if (lib.sparse?.length) {
-    exec(`git clone --depth 1 ${branch}--filter=blob:none --sparse "${lib.repo}" "${repoDir}"`);
-    exec(`git sparse-checkout set ${lib.sparse.join(" ")}`, repoDir);
-    // sparse-checkout set updates the index; checkout hydrates the working tree
-    exec("git checkout", repoDir);
+  // init + fetch of the exact ref works for a tag and a commit alike, which
+  // `git clone --branch` does not.
+  if (!fs.existsSync(path.join(repoDir, ".git"))) {
+    fs.mkdirSync(repoDir, { recursive: true });
+    exec("git init --quiet", repoDir);
+    exec(`git remote add origin "${lib.repo}"`, repoDir);
+    if (lib.sparse?.length) exec(`git sparse-checkout set ${lib.sparse.join(" ")}`, repoDir);
   } else {
-    exec(`git clone --depth 1 ${branch}"${lib.repo}" "${repoDir}"`);
+    console.log("    → repo exists, updating…");
   }
+  const filter = lib.sparse?.length ? "--filter=blob:none " : "";
+  exec(`git fetch --quiet --depth 1 ${filter}origin "${ref}"`, repoDir);
+  // A hard reset avoids divergent-branch errors from `git pull`.
+  exec("git reset --quiet --hard FETCH_HEAD", repoDir);
 }
 
 fs.mkdirSync(TMP_DIR, { recursive: true });
@@ -83,12 +70,13 @@ if (libs.length < ICON_LIBS.length)
   console.log(`Filtering to: ${libs.map(l => l.name).join(", ")}\n`);
 
 async function main() {
+  const versions = readUpstreamVersions();
   let failed = 0;
   for (const lib of libs) {
     console.log(`\n▸ ${lib.name}`);
     try {
-      const ref = await resolveRef(lib);
-      console.log(`    → ${ref ?? "default branch"}`);
+      const ref = resolveRef(lib, versions);
+      console.log(`    → ${ref}`);
       cloneOrUpdate(lib, ref);
       console.log(`    ✓ done`);
     } catch (err) {

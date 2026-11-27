@@ -153,7 +153,7 @@ The icons are fetched from their upstream repositories at build time, at each li
 
 ```sh
 pnpm install
-pnpm fetch:icons   # clone each library at its latest release into tmp-icons/
+pnpm fetch:icons   # clone each library at the version in upstream-versions.json
 pnpm copy-icons    # copy their SVGs into packages/icons/
 pnpm generate      # write the per-set modules
 pnpm sprites       # write the sprite sheets
@@ -161,6 +161,8 @@ pnpm build         # build the data packages, CDN bundles and the three umbrella
 pnpm check:exports # fail if a package export points at a missing file
 pnpm test          # test the custom elements
 ```
+
+`upstream-versions.json` records the release, or commit, each library is built from. `pnpm update:upstream` moves it to the latest versions; a weekly workflow does the same and opens a pull request with a changeset when a library has a new release.
 
 Set `ICON_SETS` to work on a few sets, for example `ICON_SETS=lucide,bootstrap pnpm generate`.
 
