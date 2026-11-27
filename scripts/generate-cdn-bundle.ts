@@ -7,7 +7,6 @@ import { nodeResolve } from "@rollup/plugin-node-resolve";
 import commonjs from "@rollup/plugin-commonjs";
 import json from "@rollup/plugin-json";
 import glob from "fast-glob";
-import { formatCode } from "./format-code.js";
 
 const CDN_DIST_DIR = path.resolve("cdn");
 
@@ -22,14 +21,6 @@ function readPackageInfo(pkgDir: string) {
     : path.join(srcDir, "index.ts");
   return [{ name, version, license, pkgDir, srcDir, entry }];
 }
-
-/** Strip known scoped prefixes and convert remaining hyphens to underscores
- *  so the result is always a valid JS identifier. */
-const getLibName = (name: string) =>
-  name
-    .replace("fluixi_icon-", "")
-    .replace("fluixi_icon_", "")
-    .replace(/-/g, "_");
 
 async function buildCdnBundle(info: {
   name: string; entry: string; version: string; license: string; srcDir: string;
@@ -51,10 +42,6 @@ async function buildCdnBundle(info: {
   const shortName = name.replace(/^@/, "").replace(/\//g, "_");
   const globalVar = shortName.toUpperCase().replace(/-/g, "_");
   const distFile = path.join(CDN_DIST_DIR, `${shortName}.js`);
-  const libName = getLibName(shortName);
-  const namedImport = `import {Icons as ${libName}} from '${path.resolve(
-    entry.replace("src/", "dist/src/").replace(".ts", ".js"),
-  )}'`;
 
   // generate already compiled the set to dist/src: bundle that JavaScript instead of
   // compiling every source again, which also wrote unused declarations into cdn/src.
@@ -87,7 +74,7 @@ async function buildCdnBundle(info: {
   });
 
   console.log(pc.green(`   ✅ → cdn/${path.basename(distFile)} (${iconCount} icons)`));
-  return { shortName, distFile, globalVar, namedImport, libName };
+  return distFile;
 }
 
 export async function generateAllCdnBundles() {
@@ -100,7 +87,7 @@ export async function generateAllCdnBundles() {
   if (iconSetsFilter)
     console.log(pc.yellow(`[ICON_SETS] ${[...iconSetsFilter].join(", ")}`));
 
-  // Sorted: glob order varies between runs, and it sets the order of the super bundle.
+  // Sorted, so runs build the sets in the same order.
   const pkgJsonPaths = (await glob("packages/icons/*/package.json", { onlyFiles: true })).sort();
   const pkgInfos = pkgJsonPaths
     .filter((p) => {
@@ -115,36 +102,8 @@ export async function generateAllCdnBundles() {
     return;
   }
 
-  const builtBundles: NonNullable<Awaited<ReturnType<typeof buildCdnBundle>>>[] = [];
-  for (const info of pkgInfos) {
-    const result = await buildCdnBundle(info as any);
-    if (result) builtBundles.push(result);
-  }
+  for (const info of pkgInfos) await buildCdnBundle(info as any);
 
-  if (!builtBundles.length) return;
-
-  // Super bundle: aggregates all icon sets
-  const superFile = path.join(CDN_DIST_DIR, "fluixi-icons-all.js");
-  console.log(pc.cyan("\n🔧 Super bundle: fluixi-icons-all.js"));
-
-  const tempCode = [
-    "// Auto-generated super bundle",
-    ...builtBundles.map((b) => `${b.namedImport};`),
-    "",
-    `export const FLUIXI_ICONS = { ${builtBundles.map((b) => b.libName).join(", ")} };`,
-  ].join("\n");
-
-  const tempFile = path.join(CDN_DIST_DIR, "__super-temp.js");
-  fs.writeFileSync(tempFile, await formatCode(tempCode, {}, tempFile));
-
-  const superBundle = await rollup({
-    input: tempFile,
-    plugins: [nodeResolve(), commonjs(), terser()],
-  });
-  await superBundle.write({ file: superFile, format: "iife", name: "FLUIXI_ICONS" });
-  fs.unlinkSync(tempFile);
-
-  console.log(pc.green(`   ✅ → cdn/fluixi-icons-all.js`));
 }
 
 generateAllCdnBundles().catch((err) => {

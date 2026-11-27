@@ -10,7 +10,6 @@
     "generate":      "tsx scripts/run-generate.ts",
     "sprites":       "tsx scripts/generate-sprites.ts",
     "bundle":        "tsx scripts/generate-cdn-bundle.ts",
-    "copy-registry": "tsx scripts/copy-registry.ts",
     "build:api":     "tsx scripts/build-icons-api.ts",
     "build:jsx":     "tsx scripts/build-icons-jsx.ts",
     "build:elements": "tsx scripts/build-icons-elements.ts",

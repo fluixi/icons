@@ -27,7 +27,7 @@ Every set ships one sprite sheet, with a `<symbol>` per icon whose id is the ico
 <svg width="24" height="24"><use href="/icons/lucide-sprite.svg#activity" /></svg>
 ```
 
-Copy `@fluixi-icons/icons/lucide/sprite.svg` to your public folder to serve it. `@fluixi-icons/icons/all/sprite.svg` merges every set into one file.
+Copy `@fluixi-icons/icons/lucide/sprite.svg` to your public folder to serve it.
 
 `@fluixi-icons/icons/lucide/manifest.json` maps each icon id to its `viewBox`. `all/manifest.json` holds every set's manifest, keyed by set.
 
@@ -39,7 +39,6 @@ Copy `@fluixi-icons/icons/lucide/sprite.svg` to your public folder to serve it. 
 <script src="https://cdn.jsdelivr.net/npm/@fluixi-icons/icons/dist/lucide/registry.js"></script>
 ```
 
-`all/registry` registers every set at once, and is large.
 
 ## Sets
 

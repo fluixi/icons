@@ -18,10 +18,7 @@
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js"
     },
-    "./all/sprite.svg": "./dist/all/sprite.svg",
     "./all/manifest.json": "./dist/all/manifest.json",
-    "./all/registry": "./dist/all/registry.js",
-    "./all/cdn": "./dist/all/registry.js",
     "./lucide/sprite.svg": "./dist/lucide/sprite.svg",
     "./lucide/manifest.json": "./dist/lucide/manifest.json",
     "./lucide/registry": "./dist/lucide/registry.js",

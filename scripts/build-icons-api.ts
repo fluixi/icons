@@ -11,11 +11,9 @@
  *   dist/{lib}/registry.js  : standalone CDN/IIFE bundle for this set
  *                              (the ./{lib}/cdn export aliases this same file)
  *
- * Plus combined "all" outputs:
- *   dist/index.js           : all icons from every set (very large)
- *   dist/all/sprite.svg     : all sets merged into one sprite
- *   dist/all/registry.js    : the full fluixi-icons-all.js CDN blob
- *                              (the ./all/cdn export aliases this same file)
+ * Plus:
+ *   dist/index.js           : re-exports every set's barrel
+ *   dist/all/manifest.json  : every set's manifest, keyed by set
  *
  * Usage:
  *   import { LuActivity }       from '@fluixi-icons/icons/lucide'
@@ -235,7 +233,6 @@ function writeIconFiles(apiDir: string, icons: IconEntry[]): void {
 fs.mkdirSync(API_DIST, { recursive: true });
 if (FILTER) console.log(`Filtering to: ${[...FILTER].join(", ")}\n`);
 
-const allSpriteParts: string[] = [];
 const allManifest: Record<string, Record<string, string>> = {};
 const rootBarrelRoutes: string[] = []; // first route per set, for the root barrel
 
@@ -278,10 +275,6 @@ for (const set of activeSets) {
   copyFile(manifestSrc, path.join(API_DIST, spriteApi, "manifest.json"));
 
   if (fs.existsSync(spriteSrc)) {
-    // Collect <symbol> elements for the merged all-sprite
-    const spriteContent = fs.readFileSync(spriteSrc, "utf8");
-    const symbols = spriteContent.match(/<symbol[\s\S]*?<\/symbol>/g) ?? [];
-    allSpriteParts.push(...symbols);
     allManifest[spriteApi] = JSON.parse(fs.readFileSync(manifestSrc, "utf8"));
     console.log(`  ✓ sprite.svg + manifest.json`);
   }
@@ -302,21 +295,8 @@ write(path.join(API_DIST, "index.js"),   rootJs + "\n");
 write(path.join(API_DIST, "index.d.ts"), rootJs + "\n");
 console.log(`  ✓ index.js: root barrel re-exporting ${rootBarrelRoutes.length} sets`);
 
-// Merged sprite
-const allSpriteXml =
-  `<svg xmlns="http://www.w3.org/2000/svg" style="display:none">\n` +
-  allSpriteParts.join("\n") +
-  `\n</svg>\n`;
-write(path.join(API_DIST, "all", "sprite.svg"), allSpriteXml);
-console.log(`  ✓ all/sprite.svg (${allSpriteParts.length} symbols)`);
-
 // Merged manifest, grouped by set: ids repeat across sets.
 write(path.join(API_DIST, "all", "manifest.json"), JSON.stringify(allManifest, null, 2) + "\n");
 console.log(`  ✓ all/manifest.json (${Object.keys(allManifest).length} sets)`);
-
-// Full CDN blob (single file; ./all/registry and ./all/cdn both point at it)
-const fullCdnSrc = path.join(CDN, "fluixi-icons-all.js");
-copyFile(fullCdnSrc, path.join(API_DIST, "all", "registry.js"));
-if (fs.existsSync(fullCdnSrc)) console.log(`  ✓ all/registry.js`);
 
 console.log(`\n✅ @fluixi-icons/icons built — output: ${path.relative(ROOT, API_DIST)}/`);
