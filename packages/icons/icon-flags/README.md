@@ -1,12 +1,12 @@
 # @fluixi-icons/icon-flags
 
-flag-icons as SVG data: the source that [`@fluixi-icons/icons`](https://www.npmjs.com/package/@fluixi-icons/icons), [`@fluixi-icons/ui`](https://www.npmjs.com/package/@fluixi-icons/ui) and [`@fluixi-icons/elements`](https://www.npmjs.com/package/@fluixi-icons/elements) are built from.
+flag-icons as SVG data: the source that [`@fluixi-icons/icons`](https://www.npmjs.com/package/@fluixi-icons/icons), [`@fluixi-icons/jsx`](https://www.npmjs.com/package/@fluixi-icons/jsx) and [`@fluixi-icons/elements`](https://www.npmjs.com/package/@fluixi-icons/elements) are built from.
 
 Most apps want one of those instead:
 
 ```ts
 import { FlFr } from '@fluixi-icons/icons/flags/4x3'; // SVG string
-import { FlFr } from '@fluixi-icons/ui/flags/4x3';    // JSX component
+import { FlFr } from '@fluixi-icons/jsx/flags/4x3';    // JSX component
 ```
 
 Variants: `4x3`, `1x1`.

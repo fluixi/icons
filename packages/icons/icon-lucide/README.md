@@ -1,12 +1,12 @@
 # @fluixi-icons/icon-lucide
 
-Lucide as SVG data: the source that [`@fluixi-icons/icons`](https://www.npmjs.com/package/@fluixi-icons/icons) and [`@fluixi-icons/ui`](https://www.npmjs.com/package/@fluixi-icons/ui) are built from.
+Lucide as SVG data: the source that [`@fluixi-icons/icons`](https://www.npmjs.com/package/@fluixi-icons/icons) and [`@fluixi-icons/jsx`](https://www.npmjs.com/package/@fluixi-icons/jsx) are built from.
 
 Most apps want one of those two instead:
 
 ```ts
 import { LuActivity } from '@fluixi-icons/icons/lucide'; // SVG string
-import { LuActivity } from '@fluixi-icons/ui/lucide';    // JSX component
+import { LuActivity } from '@fluixi-icons/jsx/lucide';    // JSX component
 ```
 
 ## Install

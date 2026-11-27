@@ -1,12 +1,12 @@
 # @fluixi-icons/icon-tabler
 
-Tabler Icons as SVG data: the source that [`@fluixi-icons/icons`](https://www.npmjs.com/package/@fluixi-icons/icons) and [`@fluixi-icons/ui`](https://www.npmjs.com/package/@fluixi-icons/ui) are built from.
+Tabler Icons as SVG data: the source that [`@fluixi-icons/icons`](https://www.npmjs.com/package/@fluixi-icons/icons) and [`@fluixi-icons/jsx`](https://www.npmjs.com/package/@fluixi-icons/jsx) are built from.
 
 Most apps want one of those two instead:
 
 ```ts
 import { TrAccessible } from '@fluixi-icons/icons/tabler/filled'; // SVG string
-import { TrAccessible } from '@fluixi-icons/ui/tabler/filled';    // JSX component
+import { TrAccessible } from '@fluixi-icons/jsx/tabler/filled';    // JSX component
 ```
 
 Variants: `filled`, `outline`.

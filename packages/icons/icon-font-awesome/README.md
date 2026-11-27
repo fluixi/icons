@@ -1,12 +1,12 @@
 # @fluixi-icons/icon-fontawesome
 
-Font Awesome Free as SVG data: the source that [`@fluixi-icons/icons`](https://www.npmjs.com/package/@fluixi-icons/icons) and [`@fluixi-icons/ui`](https://www.npmjs.com/package/@fluixi-icons/ui) are built from.
+Font Awesome Free as SVG data: the source that [`@fluixi-icons/icons`](https://www.npmjs.com/package/@fluixi-icons/icons) and [`@fluixi-icons/jsx`](https://www.npmjs.com/package/@fluixi-icons/jsx) are built from.
 
 Most apps want one of those two instead:
 
 ```ts
 import { FaUser } from '@fluixi-icons/icons/font-awesome/solid'; // SVG string
-import { FaUser } from '@fluixi-icons/ui/font-awesome/solid';    // JSX component
+import { FaUser } from '@fluixi-icons/jsx/font-awesome/solid';    // JSX component
 ```
 
 Variants: `solid`, `regular`, `brands`.

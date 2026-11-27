@@ -1,12 +1,12 @@
 # @fluixi-icons/icon-radix
 
-Radix Icons as SVG data: the source that [`@fluixi-icons/icons`](https://www.npmjs.com/package/@fluixi-icons/icons), [`@fluixi-icons/ui`](https://www.npmjs.com/package/@fluixi-icons/ui) and [`@fluixi-icons/elements`](https://www.npmjs.com/package/@fluixi-icons/elements) are built from.
+Radix Icons as SVG data: the source that [`@fluixi-icons/icons`](https://www.npmjs.com/package/@fluixi-icons/icons), [`@fluixi-icons/jsx`](https://www.npmjs.com/package/@fluixi-icons/jsx) and [`@fluixi-icons/elements`](https://www.npmjs.com/package/@fluixi-icons/elements) are built from.
 
 Most apps want one of those instead:
 
 ```ts
 import { RxActivityLog } from '@fluixi-icons/icons/radix'; // SVG string
-import { RxActivityLog } from '@fluixi-icons/ui/radix';    // JSX component
+import { RxActivityLog } from '@fluixi-icons/jsx/radix';    // JSX component
 ```
 
 ## Install

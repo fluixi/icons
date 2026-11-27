@@ -1,12 +1,12 @@
 # @fluixi-icons/icon-material-design
 
-Material Design Icons as SVG data: the source that [`@fluixi-icons/icons`](https://www.npmjs.com/package/@fluixi-icons/icons) and [`@fluixi-icons/ui`](https://www.npmjs.com/package/@fluixi-icons/ui) are built from.
+Material Design Icons as SVG data: the source that [`@fluixi-icons/icons`](https://www.npmjs.com/package/@fluixi-icons/icons) and [`@fluixi-icons/jsx`](https://www.npmjs.com/package/@fluixi-icons/jsx) are built from.
 
 Most apps want one of those two instead:
 
 ```ts
 import { MdHome } from '@fluixi-icons/icons/material-design/filled'; // SVG string
-import { MdHome } from '@fluixi-icons/ui/material-design/filled';    // JSX component
+import { MdHome } from '@fluixi-icons/jsx/material-design/filled';    // JSX component
 ```
 
 Variants: `filled`, `outlined`, `round`, `sharp`, `two-tone`.

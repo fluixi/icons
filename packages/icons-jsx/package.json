@@ -1,5 +1,5 @@
 {
-  "name": "@fluixi-icons/ui",
+  "name": "@fluixi-icons/jsx",
   "description": "Tree-shakeable JSX icon components for every Fluixi icon set",
   "version": "0.0.4",
   "license": "MIT",

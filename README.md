@@ -10,7 +10,7 @@ Fourteen icon sets, nearly 70,000 icons, packaged for the web: SVG strings with 
 | Package | |
 | --- | --- |
 | [`@fluixi-icons/icons`](packages/icons-api) | SVG strings, sprites, manifests and CDN bundles for every set. |
-| [`@fluixi-icons/ui`](packages/icons-jsx) | One JSX component per icon. |
+| [`@fluixi-icons/jsx`](packages/icons-jsx) | One JSX component per icon. |
 | [`@fluixi-icons/elements`](packages/icons-elements) | Native custom elements: one per icon, or `<fx-icon>`. |
 | `@fluixi-icons/icon-{set}` | The raw data of one set, which the two packages above are built from. |
 
@@ -18,7 +18,7 @@ Fourteen icon sets, nearly 70,000 icons, packaged for the web: SVG strings with 
 
 | You are building | Use |
 | --- | --- |
-| A Fluixi, React or Preact app | [`@fluixi-icons/ui`](packages/icons-jsx), JSX components |
+| A Fluixi, React or Preact app | [`@fluixi-icons/jsx`](packages/icons-jsx), JSX components |
 | Plain HTML, Vue, Svelte, Lit, Angular, or several frameworks at once | [`@fluixi-icons/elements`](packages/icons-elements), custom elements |
 | An icon named by data at runtime | `<fx-icon>` from `@fluixi-icons/elements` |
 | Pages rendered on the server | `renderIcon` from `@fluixi-icons/elements` |
@@ -31,11 +31,11 @@ The `@fluixi-icons/icon-*` packages are the raw data the others are built from; 
 ### In a JSX app
 
 ```sh
-npm i @fluixi-icons/ui
+npm i @fluixi-icons/jsx
 ```
 
 ```jsx
-import { LuActivity } from '@fluixi-icons/ui/lucide';
+import { LuActivity } from '@fluixi-icons/jsx/lucide';
 
 <button><LuActivity size={16} /> Activity</button>
 ```

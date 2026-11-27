@@ -1,12 +1,12 @@
 # @fluixi-icons/icon-phosphor
 
-Phosphor Icons as SVG data: the source that [`@fluixi-icons/icons`](https://www.npmjs.com/package/@fluixi-icons/icons) and [`@fluixi-icons/ui`](https://www.npmjs.com/package/@fluixi-icons/ui) are built from.
+Phosphor Icons as SVG data: the source that [`@fluixi-icons/icons`](https://www.npmjs.com/package/@fluixi-icons/icons) and [`@fluixi-icons/jsx`](https://www.npmjs.com/package/@fluixi-icons/jsx) are built from.
 
 Most apps want one of those two instead:
 
 ```ts
 import { PhHouse } from '@fluixi-icons/icons/phosphor/regular'; // SVG string
-import { PhHouse } from '@fluixi-icons/ui/phosphor/regular';    // JSX component
+import { PhHouse } from '@fluixi-icons/jsx/phosphor/regular';    // JSX component
 ```
 
 Variants: `regular`, `fill`, `bold`, `light`, `thin`, `duotone`.

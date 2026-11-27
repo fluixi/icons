@@ -1,6 +1,6 @@
 /**
  * Builds @fluixi-icons/elements: one icon definition per icon, grouped one module
- * per route like @fluixi-icons/ui, plus the runtime that turns definitions into
+ * per route like @fluixi-icons/jsx, plus the runtime that turns definitions into
  * custom elements. A definition is a plain object, so bundlers keep only the icons
  * an app imports; nothing is defined until the app calls defineIcons or register.
  *
@@ -69,7 +69,7 @@ for (const set of SETS) {
       const short = tagName(set.pkg, route, slug);
       const full = tagName(set.pkg, route, slug, false);
       const tag = short !== full && (tags.has(short) || fullTags.has(short)) ? full : short;
-      if (names.has(name) || tags.has(tag)) continue; // first wins, as in @fluixi-icons/ui
+      if (names.has(name) || tags.has(tag)) continue; // first wins, as in @fluixi-icons/jsx
       names.add(name);
       tags.add(tag);
       js.push(`export const ${name} = { tag: ${JSON.stringify(tag)}, svg: ${JSON.stringify(svg)} };`);
@@ -85,7 +85,7 @@ for (const set of SETS) {
     console.log(`  ✓ ${route.api}: ${js.length} icons`);
   }
 
-  // A set with variants gets a top route that re-exports each variant, as in @fluixi-icons/ui.
+  // A set with variants gets a top route that re-exports each variant, as in @fluixi-icons/jsx.
   if (!built.includes(topApi) && built.length > 0) {
     const rel = (r: string) => "./" + path.relative(topApi, r).split(path.sep).join("/");
     const barrel = built.map((r) => `export * from '${rel(r)}/index.js'`).join("\n") + "\n";

@@ -1,7 +1,7 @@
 /**
  * build-icons-jsx.ts
  *
- * Builds @fluixi-icons/ui: pure JSX, no React import, no TypeScript syntax.
+ * Builds @fluixi-icons/jsx: pure JSX, no React import, no TypeScript syntax.
  * Works with any JSX runtime (Fluixi, React 17+, Preact, Solid).
  *
  * One bundled module per route (all its icons as named exports), not a file per
@@ -196,7 +196,7 @@ for (const set of activeSets) {
   }
 
   // Combined barrel for multi-variant sets (tabler, heroicons, ...) whose top-level
-  // route is empty, so `@fluixi-icons/ui/tabler` re-exports every variant module.
+  // route is empty, so `@fluixi-icons/jsx/tabler` re-exports every variant module.
   if (!builtRoutes.includes(topApi) && builtRoutes.length > 0) {
     const rel = (r: string) => "./" + path.relative(topApi, r).split(path.sep).join("/");
     const barrel = builtRoutes.map((r) => `export * from '${rel(r)}/index.jsx'`).join("\n");
@@ -209,7 +209,7 @@ for (const set of activeSets) {
 }
 
 // Root entry: exposes shared types only. Components are imported per set
-// (e.g. '@fluixi-icons/ui/lucide') to keep bundles tree-shakeable.
+// (e.g. '@fluixi-icons/jsx/lucide') to keep bundles tree-shakeable.
 fs.writeFileSync(path.join(JSX_DIST, "index.js"), "export {}\n");
 fs.writeFileSync(
   path.join(JSX_DIST, "index.d.ts"),
@@ -222,7 +222,7 @@ fs.writeFileSync(
 // barrel (index.js re-exporting variants); every other route is a bundled `.jsx` leaf.
 writeExportsMap();
 
-console.log(`\n✅ @fluixi-icons/ui built — ${totalIcons} components`);
+console.log(`\n✅ @fluixi-icons/jsx built — ${totalIcons} components`);
 console.log(`   Output: ${path.relative(ROOT, JSX_DIST)}/`);
 
 function writeExportsMap(): void {

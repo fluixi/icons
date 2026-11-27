@@ -1,12 +1,12 @@
 # @fluixi-icons/icon-remix
 
-Remix Icon as SVG data: the source that [`@fluixi-icons/icons`](https://www.npmjs.com/package/@fluixi-icons/icons) and [`@fluixi-icons/ui`](https://www.npmjs.com/package/@fluixi-icons/ui) are built from.
+Remix Icon as SVG data: the source that [`@fluixi-icons/icons`](https://www.npmjs.com/package/@fluixi-icons/icons) and [`@fluixi-icons/jsx`](https://www.npmjs.com/package/@fluixi-icons/jsx) are built from.
 
 Most apps want one of those two instead:
 
 ```ts
 import { RiHomeLine } from '@fluixi-icons/icons/remix'; // SVG string
-import { RiHomeLine } from '@fluixi-icons/ui/remix';    // JSX component
+import { RiHomeLine } from '@fluixi-icons/jsx/remix';    // JSX component
 ```
 
 ## Install
