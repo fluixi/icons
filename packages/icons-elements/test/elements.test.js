@@ -70,6 +70,14 @@ describe("<fx-icon>", () => {
     expect(document.querySelector("fx-icon svg")).not.toBeNull();
   });
 
+  it("draws every waiting <fx-icon> from one register call", () => {
+    const a = icon();
+    const b = icon();
+    document.body.innerHTML = `<fx-icon name="${a.tag}"></fx-icon><fx-icon name="${b.tag}"></fx-icon><fx-icon name="${a.tag}"></fx-icon>`;
+    register(a, b);
+    expect(document.querySelectorAll("fx-icon svg").length).toBe(3);
+  });
+
   it("switches icon when the name changes", () => {
     const a = icon();
     const b = { tag: `ts-icon-${++n}`, svg: '<svg viewBox="0 0 16 16"><circle r="8"/></svg>' };

@@ -87,8 +87,11 @@ export function register(...icons) {
   for (const icon of icons) registry.set(icon.tag, icon.svg);
   defineFxIcon();
   if (typeof document === "undefined") return;
-  for (const icon of icons) {
-    for (const el of document.querySelectorAll(`fx-icon[name="${icon.tag}"]`)) el._render?.();
+  // One pass over the page however many icons arrive: <fx-icon> elements waiting
+  // for one of them draw it now.
+  const added = new Set(icons.map((icon) => icon.tag));
+  for (const el of document.querySelectorAll("fx-icon[name]")) {
+    if (added.has(el.getAttribute("name"))) el._render?.();
   }
 }
 
