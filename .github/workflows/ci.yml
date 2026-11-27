@@ -37,17 +37,6 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
-      # Shares the same key as release.yml, so the generation runs once
-      # and both workflows reuse it until the generator scripts or deps change.
-      - name: Cache generated icon modules
-        id: icons-cache
-        uses: actions/cache@v4
-        with:
-          path: |
-            packages/icons/*/src/icons
-            packages/icons/*/src/all.ts
-          key: gen-icons-v2-${{ hashFiles('scripts/**', 'pnpm-lock.yaml') }}
-
       # SVGO results by content, restored from the latest run: a regeneration only
       # optimizes the icons that changed upstream.
       - name: Cache SVGO results
@@ -59,14 +48,16 @@ jobs:
 
       - name: Fetch icon repos
         run: pnpm run fetch:icons
+        env:
+          # Looks up each library's latest release without the anonymous rate limit.
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Copy SVGs to packages
         run: pnpm copy-icons
 
       - name: Generate icon modules
-        if: steps.icons-cache.outputs.cache-hit != 'true'
         run: pnpm generate
-        timeout-minutes: 45
+        timeout-minutes: 15
 
       - name: Generate SVG sprites
         run: pnpm sprites
