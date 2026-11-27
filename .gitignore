@@ -35,3 +35,8 @@ sprites/
 *.tsbuildinfo
 .rollup.cache.json
 .rollup.cache/
+
+# Per-machine build timings written by scripts/generate-modules.ts
+generate-history.json
+.DS_Store
+*.log
