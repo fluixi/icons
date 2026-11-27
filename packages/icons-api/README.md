@@ -1,6 +1,6 @@
 # @fluixi-icons/icons
 
-SVG icon strings for 10 icon sets, with sprites, manifests and CDN bundles. Each icon is a named export, so bundlers keep only the ones you import.
+SVG icon strings for 14 icon sets, with sprites, manifests and CDN bundles. Each icon is a named export, so bundlers keep only the ones you import.
 
 ## Install
 
@@ -53,6 +53,11 @@ Copy `@fluixi-icons/icons/lucide/sprite.svg` to your public folder to serve it.
 | Phosphor Icons | `@fluixi-icons/icons/phosphor` + variant | `Ph` |
 | Bootstrap Icons | `@fluixi-icons/icons/bootstrap` | `Bi` |
 | Iconoir | `@fluixi-icons/icons/iconoir` + variant | `Io` |
+| Material Symbols | `@fluixi-icons/icons/material-symbols` + variant | `Ms` |
+| Simple Icons | `@fluixi-icons/icons/simple-icons` | `Si` |
+| flag-icons | `@fluixi-icons/icons/flags` + variant | `Fl` |
+| Octicons | `@fluixi-icons/icons/octicons` + size | `Oc` |
+| Radix Icons | `@fluixi-icons/icons/radix` | `Rx` |
 
 Variants and icon licenses are listed in the [repository README](https://github.com/fluixi/icons#icon-sets).
 

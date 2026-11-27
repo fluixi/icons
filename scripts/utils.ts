@@ -233,6 +233,12 @@ function _getIconShorthand(_name: string){
     if(name==='flags'){
         return `Fl`
     }
+    if(name==='octicons'){
+        return `Oc`
+    }
+    if(name==='radix'){
+        return `Rx`
+    }
     if(name==='iconoir'){
         return `Io`
     }

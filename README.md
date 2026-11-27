@@ -3,7 +3,7 @@
 [![npm](https://img.shields.io/npm/v/@fluixi-icons/icons?color=0f9f87&label=npm)](https://www.npmjs.com/package/@fluixi-icons/icons)
 [![MIT license](https://img.shields.io/badge/license-MIT-4d7c0f)](./LICENSE)
 
-Ten icon sets, more than 39,000 icons, packaged for the web: SVG strings with named exports, JSX components, SVG sprites and CDN bundles. Every format tree-shakes, so an app ships only the icons it imports.
+Fourteen icon sets, nearly 70,000 icons, packaged for the web: SVG strings with named exports, JSX components, SVG sprites and CDN bundles. Every format tree-shakes, so an app ships only the icons it imports.
 
 ## Packages
 
@@ -143,8 +143,15 @@ Names are the set prefix plus the icon's name in PascalCase: `activity` in Lucid
 | Phosphor Icons | `phosphor` | `Ph` | `regular`, `fill`, `bold`, `light`, `thin`, `duotone` | [MIT](https://phosphoricons.com) |
 | Bootstrap Icons | `bootstrap` | `Bi` | one | [MIT](https://icons.getbootstrap.com) |
 | Iconoir | `iconoir` | `Io` | `regular`, `solid` | [MIT](https://iconoir.com) |
+| Material Symbols | `material-symbols` | `Ms` | `outlined`, `outlined-filled`, `rounded`, `rounded-filled`, `sharp`, `sharp-filled` | [Apache-2.0](https://fonts.google.com/icons) |
+| Simple Icons | `simple-icons` | `Si` | one | [CC0-1.0](https://simpleicons.org) |
+| flag-icons | `flags` | `Fl` | `4x3`, `1x1` | [MIT](https://flagicons.lipis.dev) |
+| Octicons | `octicons` | `Oc` | `16`, `24` | [MIT](https://primer.style/octicons) |
+| Radix Icons | `radix` | `Rx` | one | [MIT](https://www.radix-ui.com/icons) |
 
 Remix Icon is pinned to v4.8.0, its last release under Apache-2.0. Later releases use the Remix Icon License, which does not allow redistributing the icons in another icon library.
+
+Simple Icons are brand logos: each brand keeps its trademark, so check the [Simple Icons disclaimer](https://github.com/simple-icons/simple-icons/blob/develop/DISCLAIMER.md) before using one. Flags keep their own colours; every other set follows the text colour.
 
 ## Development
 

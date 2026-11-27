@@ -1,6 +1,6 @@
 {
   "name": "@fluixi-icons/ui",
-  "description": "Tree-shakeable JSX icon components for ten icon sets",
+  "description": "Tree-shakeable JSX icon components for every Fluixi icon set",
   "version": "0.0.4",
   "license": "MIT",
   "type": "module",
@@ -184,6 +184,22 @@
     "./flags/1x1": {
       "types": "./dist/flags/1x1/index.d.ts",
       "default": "./dist/flags/1x1/index.jsx"
+    },
+    "./octicons": {
+      "types": "./dist/octicons/index.d.ts",
+      "default": "./dist/octicons/index.js"
+    },
+    "./octicons/16": {
+      "types": "./dist/octicons/16/index.d.ts",
+      "default": "./dist/octicons/16/index.jsx"
+    },
+    "./octicons/24": {
+      "types": "./dist/octicons/24/index.d.ts",
+      "default": "./dist/octicons/24/index.jsx"
+    },
+    "./radix": {
+      "types": "./dist/radix/index.d.ts",
+      "default": "./dist/radix/index.jsx"
     },
     "./iconoir": {
       "types": "./dist/iconoir/index.d.ts",

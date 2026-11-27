@@ -1,6 +1,6 @@
 # @fluixi-icons/ui
 
-One JSX component per icon, for 10 icon sets. Components are named exports, so bundlers keep only the ones you import.
+One JSX component per icon, for 14 icon sets. Components are named exports, so bundlers keep only the ones you import.
 
 ## Install
 

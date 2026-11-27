@@ -20,6 +20,10 @@
  *                  symbols/web/{name}/materialsymbols{style}/{name}[_fill1]_24px.svg
  *                  → icons/{style}[-filled]/{name}.svg
  *
+ * octicons         primer/octicons
+ *                  icons/{name}-{16|24}.svg
+ *                  → icons/{16|24}/{name}.svg
+ *
  * phosphor         phosphor-icons/core
  *                  assets/{weight}/{name}.svg
  *                  → icons/{weight}/{name}.svg
@@ -71,6 +75,20 @@ function copyDefault(srcRoot: string, destDir: string): number {
     copyFile(svgPath, path.join(destSubdir, path.basename(svgPath)));
   }
   return svgFiles.length;
+}
+
+/** Octicons: the 16px and 24px sizes; the few 12, 48 and 96px icons are left out. */
+function copyOcticons(repoDir: string, destDir: string): number {
+  const iconsDir = path.join(repoDir, "icons");
+  if (!fs.existsSync(iconsDir)) return 0;
+  let count = 0;
+  for (const file of fs.readdirSync(iconsDir)) {
+    const match = file.match(/^(.+)-(16|24)\.svg$/);
+    if (!match) continue;
+    copyFile(path.join(iconsDir, file), path.join(destDir, match[2], `${match[1]}.svg`));
+    count++;
+  }
+  return count;
 }
 
 /** Material Symbols: the 24px default and filled versions of each style. */
@@ -181,6 +199,8 @@ function processLib(lib: IconLib): void {
     count = copyMaterialDesign(repoDir, destDir);
   } else if (lib.handler === "material-symbols") {
     count = copyMaterialSymbols(repoDir, destDir);
+  } else if (lib.handler === "octicons") {
+    count = copyOcticons(repoDir, destDir);
   } else if (lib.handler === "phosphor") {
     count = copyPhosphor(repoDir, lib.svgFolder ?? "assets", destDir);
   } else {

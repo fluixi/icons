@@ -53,7 +53,7 @@ export function optimizeSVG(svg: string, setName: string) {
 // Flags are drawn in their own colours: they keep fills and strokes.
 const KEEPS_COLOURS = new Set(["flags"]);
 // These sets leave the root fill unset, which draws black: follow the text colour.
-const FILL_CURRENT_COLOUR = new Set(["simple-icons", "material-symbols", "material-design"]);
+const FILL_CURRENT_COLOUR = new Set(["simple-icons", "material-symbols", "material-design", "octicons"]);
 
 function optimizeUncached(svg: string, setName: string) {
     const keepsColours = KEEPS_COLOURS.has(setName);

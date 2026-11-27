@@ -128,6 +128,18 @@ const SETS: SetDef[] = [
     ],
   },
   {
+    pkg: "icon-octicons", spriteName: "octicons",
+    routes: [
+      { api: "octicons",    src: "" },
+      { api: "octicons/16", src: "16" },
+      { api: "octicons/24", src: "24" },
+    ],
+  },
+  {
+    pkg: "icon-radix", spriteName: "radix",
+    routes: [{ api: "radix", src: "__default__" }],
+  },
+  {
     pkg: "icon-iconoir", spriteName: "iconoir",
     routes: [
       { api: "iconoir",         src: "" },

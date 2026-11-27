@@ -1,6 +1,6 @@
 # @fluixi-icons/elements
 
-Every icon of the ten [Fluixi icon sets](https://github.com/fluixi/icons#icon-sets) as a native custom element, with no framework and no dependency. Use one element per icon, `<lu-activity>`, or the generic `<fx-icon name="lu-activity">`.
+Every icon of the [Fluixi icon sets](https://github.com/fluixi/icons#icon-sets) as a native custom element, with no framework and no dependency. Use one element per icon, `<lu-activity>`, or the generic `<fx-icon name="lu-activity">`.
 
 ## Install
 

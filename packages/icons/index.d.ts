@@ -9,4 +9,6 @@ import "./bootstrap/index.js";
 import "./material-symbols/index.js";
 import "./simple-icons/index.js";
 import "./flags/index.js";
+import "./octicons/index.js";
+import "./radix/index.js";
 import "./iconoir/index.js";

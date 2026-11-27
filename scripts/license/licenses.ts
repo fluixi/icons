@@ -87,6 +87,22 @@ const LICENSES = {
         variants: ["4x3", "1x1"],
         size: []
     },
+    "icon-octicons": {
+        name: "Octicons",
+        license: "MIT",
+        url: "https://primer.style/octicons",
+        copyright: "© GitHub Inc.",
+        variants: [],
+        size: ["16", "24"]
+    },
+    "icon-radix": {
+        name: "Radix Icons",
+        license: "MIT",
+        url: "https://www.radix-ui.com/icons",
+        copyright: "© WorkOS",
+        variants: [],
+        size: []
+    },
     "icon-iconoir": {
         name: "Iconoir",
         license: "MIT",

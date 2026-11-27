@@ -15,7 +15,7 @@ export function getActiveLibs(libs: IconLib[]): IconLib[] {
   return libs.filter((l) => names.has(l.name.replace("icon-", "")));
 }
 
-export type Handler = "default" | "material-design" | "material-symbols" | "phosphor";
+export type Handler = "default" | "material-design" | "material-symbols" | "octicons" | "phosphor";
 
 export interface IconLib {
   name: string;
@@ -33,6 +33,8 @@ export interface IconLib {
    * whose releases have stopped while its icons keep changing.
    */
   track?: "release" | "branch";
+  /** For a repository releasing several packages: follow the releases whose tag starts with this. */
+  releaseTag?: string;
 }
 
 export const ICON_LIBS: IconLib[] = [
@@ -118,5 +120,21 @@ export const ICON_LIBS: IconLib[] = [
     repo: "https://github.com/lipis/flag-icons.git",
     svgFolder: "flags",
     sparse: ["flags"],
+  },
+  {
+    name: "icon-octicons",
+    repo: "https://github.com/primer/octicons.git",
+    // The repository releases several packages; the icons ship as @primer/octicons.
+    releaseTag: "@primer/octicons@",
+    handler: "octicons",
+    sparse: ["icons"],
+  },
+  {
+    name: "icon-radix",
+    // The last release is from 2021; icons were added on the default branch since.
+    track: "branch",
+    repo: "https://github.com/radix-ui/icons.git",
+    svgFolder: "packages/radix-icons/icons",
+    sparse: ["packages/radix-icons/icons"],
   },
 ];

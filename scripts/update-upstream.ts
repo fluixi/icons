@@ -30,9 +30,22 @@ function branchHead(repo: string): string {
   return out.split(/\s+/)[0];
 }
 
+/** The newest non-prerelease release whose tag starts with the prefix. */
+async function latestTaggedRelease(repo: string, prefix: string): Promise<string> {
+  const slug = new URL(repo).pathname.replace(/^\//, "").replace(/\.git$/, "");
+  const headers: Record<string, string> = { accept: "application/vnd.github+json" };
+  if (process.env.GITHUB_TOKEN) headers.authorization = `Bearer ${process.env.GITHUB_TOKEN}`;
+  const res = await fetch(`https://api.github.com/repos/${slug}/releases?per_page=100`, { headers });
+  if (!res.ok) throw new Error(`releases of ${slug}: HTTP ${res.status}`);
+  const release = (await res.json()).find((r: any) => !r.prerelease && !r.draft && r.tag_name.startsWith(prefix));
+  if (!release) throw new Error(`no release of ${slug} tagged ${prefix}*`);
+  return release.tag_name;
+}
+
 async function latest(lib: IconLib): Promise<string> {
   if (lib.ref) return lib.ref;
   if (lib.track === "branch") return branchHead(lib.repo);
+  if (lib.releaseTag) return latestTaggedRelease(lib.repo, lib.releaseTag);
   return latestRelease(lib.repo);
 }
 
