@@ -4,7 +4,7 @@
  * custom elements. A definition is a plain object, so bundlers keep only the icons
  * an app imports; nothing is defined until the app calls defineIcons or register.
  *
- *   dist/index.js            the runtime (defineIcons, register, renderIcon, <fx-icon>)
+ *   dist/index.js            the runtime (defineIcons, register, renderIcon, <flx-icon>)
  *   dist/{route}/index.js    export const LuActivity = { tag: "lu-activity", svg: "..." }
  *   dist/{route}/cdn.js      module script that defines every icon of the route
  */

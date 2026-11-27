@@ -53,37 +53,37 @@ describe("defineIcons", () => {
   });
 });
 
-describe("<fx-icon>", () => {
+describe("<flx-icon>", () => {
   it("renders a registered icon by name", () => {
     const i = icon();
     register(i);
-    document.body.innerHTML = `<fx-icon name="${i.tag}" size="2rem"></fx-icon>`;
-    expect(document.querySelector("fx-icon svg").getAttribute("width")).toBe("2rem");
+    document.body.innerHTML = `<flx-icon name="${i.tag}" size="2rem"></flx-icon>`;
+    expect(document.querySelector("flx-icon svg").getAttribute("width")).toBe("2rem");
   });
 
   it("renders nothing for an unknown name, then the icon once it is registered", () => {
     const i = icon();
     register(icon());
-    document.body.innerHTML = `<fx-icon name="${i.tag}"></fx-icon>`;
-    expect(document.querySelector("fx-icon").innerHTML).toBe("");
+    document.body.innerHTML = `<flx-icon name="${i.tag}"></flx-icon>`;
+    expect(document.querySelector("flx-icon").innerHTML).toBe("");
     register(i);
-    expect(document.querySelector("fx-icon svg")).not.toBeNull();
+    expect(document.querySelector("flx-icon svg")).not.toBeNull();
   });
 
-  it("draws every waiting <fx-icon> from one register call", () => {
+  it("draws every waiting <flx-icon> from one register call", () => {
     const a = icon();
     const b = icon();
-    document.body.innerHTML = `<fx-icon name="${a.tag}"></fx-icon><fx-icon name="${b.tag}"></fx-icon><fx-icon name="${a.tag}"></fx-icon>`;
+    document.body.innerHTML = `<flx-icon name="${a.tag}"></flx-icon><flx-icon name="${b.tag}"></flx-icon><flx-icon name="${a.tag}"></flx-icon>`;
     register(a, b);
-    expect(document.querySelectorAll("fx-icon svg").length).toBe(3);
+    expect(document.querySelectorAll("flx-icon svg").length).toBe(3);
   });
 
   it("switches icon when the name changes", () => {
     const a = icon();
     const b = { tag: `ts-icon-${++n}`, svg: '<svg viewBox="0 0 16 16"><circle r="8"/></svg>' };
     register(a, b);
-    document.body.innerHTML = `<fx-icon name="${a.tag}"></fx-icon>`;
-    const host = document.querySelector("fx-icon");
+    document.body.innerHTML = `<flx-icon name="${a.tag}"></flx-icon>`;
+    const host = document.querySelector("flx-icon");
     host.setAttribute("name", b.tag);
     expect(host.querySelector("circle")).not.toBeNull();
   });
@@ -100,8 +100,8 @@ describe("renderIcon", () => {
     expect(document.body.firstElementChild.firstElementChild).toBe(before);
   });
 
-  it("renders <fx-icon> markup", () => {
+  it("renders <flx-icon> markup", () => {
     const i = icon();
-    expect(renderIcon(i, { as: "fx-icon" })).toMatch(new RegExp(`^<fx-icon name="${i.tag}"><svg`));
+    expect(renderIcon(i, { as: "flx-icon" })).toMatch(new RegExp(`^<flx-icon name="${i.tag}"><svg`));
   });
 });

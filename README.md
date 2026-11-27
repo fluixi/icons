@@ -11,7 +11,7 @@ Fourteen icon sets, nearly 70,000 icons, packaged for the web: SVG strings with 
 | --- | --- |
 | [`@fluixi-icons/icons`](packages/icons-api) | SVG strings, sprites, manifests and CDN bundles for every set. |
 | [`@fluixi-icons/jsx`](packages/icons-jsx) | One JSX component per icon. |
-| [`@fluixi-icons/elements`](packages/icons-elements) | Native custom elements: one per icon, or `<fx-icon>`. |
+| [`@fluixi-icons/elements`](packages/icons-elements) | Native custom elements: one per icon, or `<flx-icon>`. |
 | `@fluixi-icons/icon-{set}` | The raw data of one set, which the two packages above are built from. |
 
 ## Which package
@@ -20,7 +20,7 @@ Fourteen icon sets, nearly 70,000 icons, packaged for the web: SVG strings with 
 | --- | --- |
 | A Fluixi, React or Preact app | [`@fluixi-icons/jsx`](packages/icons-jsx), JSX components |
 | Plain HTML, Vue, Svelte, Lit, Angular, or several frameworks at once | [`@fluixi-icons/elements`](packages/icons-elements), custom elements |
-| An icon named by data at runtime | `<fx-icon>` from `@fluixi-icons/elements` |
+| An icon named by data at runtime | `<flx-icon>` from `@fluixi-icons/elements` |
 | Pages rendered on the server | `renderIcon` from `@fluixi-icons/elements` |
 | Raw markup: `innerHTML`, canvas, emails, `data:` URLs | [`@fluixi-icons/icons`](packages/icons-api), SVG strings |
 | One icon repeated many times | Sprites from `@fluixi-icons/icons` |
@@ -83,12 +83,12 @@ register(LuActivity, LuHouse, LuSettings); // the icons your data may name
 ```
 
 ```html
-<fx-icon name="lu-settings"></fx-icon>
+<flx-icon name="lu-settings"></flx-icon>
 ```
 
 `name` can come from a database, a CMS or a user setting. When it can be any icon of a set, load that route's `cdn.js` instead.
 
-Call `register` once at startup, like `defineIcons`. An `<fx-icon>` whose icon is not registered yet stays empty and draws as soon as it is.
+Call `register` once at startup, like `defineIcons`. An `<flx-icon>` whose icon is not registered yet stays empty and draws as soon as it is.
 
 ### Server rendering
 

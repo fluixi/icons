@@ -1,6 +1,6 @@
 {
   "name": "@fluixi-icons/elements",
-  "description": "Icons as native custom elements, one per icon or through <fx-icon>",
+  "description": "Icons as native custom elements, one per icon or through <flx-icon>",
   "version": "0.0.4",
   "license": "MIT",
   "type": "module",

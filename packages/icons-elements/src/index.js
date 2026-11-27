@@ -61,7 +61,7 @@ class IconElement extends BaseElement {
   }
 }
 
-class FxIconElement extends IconElement {
+class FlxIconElement extends IconElement {
   static observedAttributes = ["name", "size", "label"];
 
   get iconSvg() {
@@ -75,29 +75,29 @@ class FxIconElement extends IconElement {
 
 const canDefine = () => typeof customElements !== "undefined";
 
-function defineFxIcon() {
-  if (canDefine() && !customElements.get("fx-icon")) customElements.define("fx-icon", FxIconElement);
+function defineFlxIcon() {
+  if (canDefine() && !customElements.get("flx-icon")) customElements.define("flx-icon", FlxIconElement);
 }
 
 /**
- * Make icons available to `<fx-icon name="...">` without defining their own tags.
+ * Make icons available to `<flx-icon name="...">` without defining their own tags.
  * @param {...IconDefinition} icons
  */
 export function register(...icons) {
   for (const icon of icons) registry.set(icon.tag, icon.svg);
-  defineFxIcon();
+  defineFlxIcon();
   if (typeof document === "undefined") return;
-  // One pass over the page however many icons arrive: <fx-icon> elements waiting
+  // One pass over the page however many icons arrive: <flx-icon> elements waiting
   // for one of them draw it now.
   const added = new Set(icons.map((icon) => icon.tag));
-  for (const el of document.querySelectorAll("fx-icon[name]")) {
+  for (const el of document.querySelectorAll("flx-icon[name]")) {
     if (added.has(el.getAttribute("name"))) el._render?.();
   }
 }
 
 /**
  * Define each icon's own element, `<lu-activity>` for example, and register it for
- * `<fx-icon>`. Defining an icon twice is a no-op.
+ * `<flx-icon>`. Defining an icon twice is a no-op.
  * @param {...IconDefinition} icons
  */
 export function defineIcons(...icons) {
@@ -120,7 +120,7 @@ export function defineIcons(...icons) {
  * The icon as HTML, for server rendering: the element keeps this SVG when it is
  * defined in the browser, so the icon shows before any script runs.
  * @param {IconDefinition} icon
- * @param {{ size?: string | number, label?: string, as?: "tag" | "fx-icon" }} [options]
+ * @param {{ size?: string | number, label?: string, as?: "tag" | "flx-icon" }} [options]
  */
 export function renderIcon(icon, options = {}) {
   const { size, label, as = "tag" } = options;
@@ -128,7 +128,7 @@ export function renderIcon(icon, options = {}) {
     (size !== undefined ? ` size="${escapeAttribute(size)}"` : "") +
     (label !== undefined ? ` label="${escapeAttribute(label)}"` : "");
   const inner = svgMarkup(icon.svg, size, label);
-  return as === "fx-icon"
-    ? `<fx-icon name="${escapeAttribute(icon.tag)}"${attrs}>${inner}</fx-icon>`
+  return as === "flx-icon"
+    ? `<flx-icon name="${escapeAttribute(icon.tag)}"${attrs}>${inner}</flx-icon>`
     : `<${icon.tag}${attrs}>${inner}</${icon.tag}>`;
 }
