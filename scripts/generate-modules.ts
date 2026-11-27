@@ -266,7 +266,9 @@ export type IconName = '${baseName}';\n\
                 `const ${varName} = \`${withLicense}\`;`,
                 () => `declare const ${varName} = ${toTsStringLiteral(withLicense)};`,
             ).replace(/\s*$/, '\n')
-            writeFiles(fileOut, formatted_code, declaration)
+            // The JavaScript is the source without its type export.
+            const javascript = tsCode.replace(/\nexport type IconName = [^\n]*/, "").replace(/\s*$/, "\n")
+            writeFiles(fileOut, formatted_code, declaration, undefined, javascript)
             const template = await generateIconComponent(setName!, baseName!, parents!, withLicense)
             writeTemplate(template, setName!, templates as any)
             templates.files.push(template.file_path)
@@ -826,7 +828,7 @@ const flushWrites = async () => {
     await Promise.all(writes)
 }
 
-const writeFiles = (file: string, code: string, types: string | boolean = true, replace: {matcher: string, value: string} = {matcher: 'src/', value: 'dist/src/'})=>{
+const writeFiles = (file: string, code: string, types: string | boolean = true, replace: {matcher: string, value: string} = {matcher: 'src/', value: 'dist/src/'}, javascript?: string)=>{
     ensureDir(path.dirname(file));
     queueWrite(file, code);
     const {dts_path, js_path} = getPathMatcher(file, replace)
@@ -834,7 +836,9 @@ const writeFiles = (file: string, code: string, types: string | boolean = true, 
     if(typeof types === 'string'){
         data_types = types
     }
-    const {js, types: _types} = compile(code, file, {...replace, compileTypes: typeof types === 'string' ? false : types})
+    const {js, types: _types} = javascript !== undefined && typeof types === 'string'
+        ? {js: javascript, types: ''}
+        : compile(code, file, {...replace, compileTypes: typeof types === 'string' ? false : types})
     if(data_types.length===0){
         data_types = _types
     }
