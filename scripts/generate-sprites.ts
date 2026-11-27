@@ -91,7 +91,6 @@ function processIconSet(setDir: string, setName: string): void {
   const spritePath = path.join(OUT_DIR, `${setName}-sprite.svg`);
   fs.writeFileSync(spritePath, buildSprite(icons));
 
-  // Write manifest JSON (id → viewBox lookup)
   const manifestPath = path.join(OUT_DIR, `${setName}-manifest.json`);
   const manifest: Record<string, string> = {};
   for (const { id, viewBox } of icons) manifest[id] = viewBox;

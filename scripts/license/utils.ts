@@ -81,16 +81,13 @@ export const getIconLicense = (iconName: string) => {
         'plus': 'ccBy4',
       // Add more mappings as needed
     };
-    
+
     return SVGRepoLicenses[licenseMap[iconName] || 'cc0'];
 };
 
 export function insertLicense(svg: string, licenseText: string) {
     const cleanLicense = licenseText.replace(/--/g, "–"); // prevent comment break
     return svg.replace(/>/, `>\n<!-- ${cleanLicense} -->\n`)
-      // ? `<!-- ${cleanLicense} -->\n${svg}`
-      // : svg.replace(/^<svg/, `<!-- ${cleanLicense} -->\n<svg`);
-      // : svg.replace(/^>/, `>\n<!-- ${cleanLicense} -->\n`);
 }
 
 export function getLicense(pkgName: string) {

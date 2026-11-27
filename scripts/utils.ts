@@ -6,16 +6,13 @@ type Fn = (...args)=> any;
 const state = {cache: new Map<string, any>()}
 
 export const clearState = ()=>{
-    // state.cache.clear()
     return;
 }
 export const memoizeFn = <T extends Fn>(fn: T)=>{
   const cache: Map<string, any> = state.cache
   return (...args)=> {
     const key = fn.name + JSON.stringify(args)
-    // const n = args[0];
     if (cache.has(key)) {
-      // console.log('Fetching from cache', {name: fn.name});
       const result = cache.get(key);
       if(result!==undefined && result!==null){
         if(typeof result === "object"){
@@ -28,18 +25,14 @@ export const memoizeFn = <T extends Fn>(fn: T)=>{
       }
       return result as ReturnType<T>;
     }else {
-      // console.log('Calculating result');
       let result = (fn as any)(...args);
         if(result!==undefined && result!==null && typeof result === "object"){
           if(Array.isArray(result)){
             cache.set(key, result.slice())
           }else{
-            // cache.set(key, {...result})
           }
       }else{
-        // cache.set(key, result)
       }
-      // cache[key as any] = result;
       return result as ReturnType<T>;
     }
   }
@@ -50,7 +43,6 @@ function _sanitizeName(name: string) {
 }
 
 export const sanitizeName = memoizeFn(_sanitizeName)
-
 
 function _toPascalCase(str: string) {
     return str
@@ -105,14 +97,14 @@ export function construcPkgExport(basePath: string, filename: string, options: {
 
 export const _deduplicateByValue = <T>(arr: T[]): T[] => {
     if (arr.length === 0) return arr;
-    
+
     // Check if it's an array of primitives
     const isPrimitive = typeof arr[0] !== 'object' || arr[0] === null;
-    
+
     if (isPrimitive) {
         return [...new Set(arr)];
     }
-    
+
     // For objects, use JSON.stringify for comparison
     const seen = new Set();
     const values: any[] = []
@@ -125,10 +117,6 @@ export const _deduplicateByValue = <T>(arr: T[]): T[] => {
     }
     }
     return values
-    // return arr.filter(item => {
-    //     const serialized = JSON.stringify(item);
-    //     return seen.has(serialized) ? false : seen.add(serialized);
-    // });
 };
 export const deduplicateByValue = <T>(arr: T[]): T[] => {
     const values = _deduplicateByValue(arr);
@@ -156,12 +144,7 @@ export const deduplicateByValue = <T>(arr: T[]): T[] => {
         }
     }
     return results
-    // return arr.filter(item => {
-    //     const serialized = JSON.stringify(item);
-    //     return seen.has(serialized) ? false : seen.add(serialized);
-    // });
 };
-
 
 const _safePath = (_path: string)=>{
     const parts = _path.split('.');
@@ -172,7 +155,7 @@ const _safePath = (_path: string)=>{
     }
     let base = parts.join('.').split(path.sep).map(p=>sanitizeName(p).toLowerCase()).join(path.sep);
     if(extension.length>0){
-        base+=`.${extension}` 
+        base+=`.${extension}`
     }
     return base
 }
@@ -228,8 +211,6 @@ function _getIconShorthand(_name: string){
 
 export const getIconShorthand = memoizeFn(_getIconShorthand)
 
-
-
 export function updatePackageJson(pkgDir: string, pkgExported: PkgExport[], test: boolean = false) {
     const pkgJsonPath = path.join(pkgDir, "package.json");
     const pkgJson = JSON.parse(fs.readFileSync(pkgJsonPath, "utf-8"));
@@ -239,7 +220,6 @@ export function updatePackageJson(pkgDir: string, pkgExported: PkgExport[], test
             pkgJson.exports[key] = value;
         }
     }
-    // pkgJson.exports = deduplicateByValue(pkgJson.exports)
     if(!test){
         fs.writeFileSync(pkgJsonPath, JSON.stringify(pkgJson, null, 2));
     }else{
@@ -261,7 +241,6 @@ export function updateBuildConfigJson(pkgDir: string, pkgExported: any[], test: 
             pkgJson.rollup.entries[key] = value;
         }
     }
-    // pkgJson.exports = deduplicateByValue(pkgJson.exports)
     if(!test){
         fs.writeFileSync(pkgJsonPath, JSON.stringify(pkgJson, null, 2));
     }else{
@@ -269,27 +248,8 @@ export function updateBuildConfigJson(pkgDir: string, pkgExported: any[], test: 
     }
 }
 
-
 export function mergeNames(name1: string, name2: string){
     return name1 + "-" + name2
-    // const s1 = name1.split('-')
-    // const s2 = name2.split('-')
-    // const result: string[] = [...s1];
-    // let index = 0
-    // for(const s of s2){
-    //     if(!result.some(ss=>ss===s)){
-    //         result.push(s)
-    //     }else{
-    //         if(index>0){
-    //             result.push(s)
-    //         }
-    //     }
-    //     index+=1
-    // }
-    // if(name1.includes('zoom-in')){
-    //     console.log('mergin', {name1, name2, result})
-    // }
-    // return result.join('-')
 
 }
 export const uniqBy = <T>(arr: T[], key: keyof T) => {
@@ -302,25 +262,15 @@ export const uniqBy = <T>(arr: T[], key: keyof T) => {
 
 export const ensureDir = (dir: string) => fs.existsSync(dir) || fs.mkdirSync(dir, { recursive: true });
 
-// export const ensureDir = memoizeFn(_ensureDir)
 export const pick = (object: any, keys: string[]) => {
     if(keys.length===0) return object
     const obj = structuredClone(object)
-    // const object_keys = Object.keys(obj)
-    // const object_keys = new Map(Object.entries(obj))
     const result = {}
     for(const key of keys){
         if(result[key] === "undefined") continue
         result[key] = obj[key]
-        // if(object_keys.keys().some(k=>k.toString()===key.toString())){
-        // }
-        // delete obj[key]
     }
     return result
-    // return keys.reduce((acc, key) => {
-    //     acc[key] = object[key]
-    //     return acc
-    // }, {})
 }
 export const omit = (object: any, keys: string[]) => {
     if(keys.length===0) return object
@@ -335,10 +285,6 @@ export const omit = (object: any, keys: string[]) => {
         // delete obj[key]
     }
     return result
-    // return keys.reduce((acc, key) => {
-    //     acc[key] = object[key]
-    //     return acc
-    // }, {})
 }
 
 export const getValueDeep = (obj: any, keys: string[], init=false) =>{
@@ -349,7 +295,7 @@ export function toJSONString(value: any, space = 0, matcher?: {fn: (key: string)
     const seen = new WeakSet();
     const gap = (n: number) => (space ? ' '.repeat(n) : '');
     const nl = (n: number) => (space ? `\n${' '.repeat(n)}` : '');
-  
+
     const _transform = (value: any)=>{
         if(matcher){
             if(matcher.fn(value)){
@@ -373,7 +319,7 @@ export function toJSONString(value: any, space = 0, matcher?: {fn: (key: string)
             return `\\u${code}`;
         }
       });
-  
+
     const ser = (v: any, indent: number): string => {
       if (v === null) return 'null';
       const t = typeof v;
@@ -384,7 +330,7 @@ export function toJSONString(value: any, space = 0, matcher?: {fn: (key: string)
       };
       if (t === 'bigint') return `"${String(v)}"`;
       if (t === 'function' || t === 'undefined' || t === 'symbol') return undefined as any;
-  
+
       if (Array.isArray(v)) {
         if (seen.has(v)) throw new TypeError('Converting circular structure to JSON');
         seen.add(v);
@@ -397,7 +343,7 @@ export function toJSONString(value: any, space = 0, matcher?: {fn: (key: string)
         if (!space) return `[${parts.join(',')}]`;
         return `[${nl(next)}${parts.join(`,${nl(next)}`)}${nl(indent)}]`;
       }
-  
+
       if (t === 'object') {
         if (seen.has(v)) throw new TypeError('Converting circular structure to JSON');
         seen.add(v);
@@ -415,10 +361,9 @@ export function toJSONString(value: any, space = 0, matcher?: {fn: (key: string)
         if (!space) return `{${parts.join(',')}}`;
         return `{\n${parts.join(',\n')}\n${gap(indent)}}`;
       }
-    //   console.log('t', t)
       return undefined as any;
     };
-  
+
     const out = ser(value, 0);
     return out === undefined ? undefined : out;
 }
@@ -426,23 +371,14 @@ export function toJSONString(value: any, space = 0, matcher?: {fn: (key: string)
 export function objectFromArrayKeys(object: any, keys: string[], default_value = {} as any, debug = false){
     let i = 0;
     let data_map = object;
-    // if(debug){
-    //     console.log('before', object)
 
-    // }
     if(keys.length===0){
-        // console.log('keys null map', object, default_value)
         if(typeof object === 'object' && object!==null){
             if(typeof default_value === 'object' && !Array.isArray(default_value)){
                 const keys = new Map(Object.entries(default_value))
-                // console.log('keys', Object.keys())
                 for(const [k, value] of keys){
                     object[k] = default_value[k]
                 }
-                // Object.keys(default_value).forEach(k=>{
-                //     object[k] = default_value[k]
-                // })
-                // object = {...object, ...default_value}
             }
         }else{
             if(typeof default_value === 'string'){
@@ -453,17 +389,15 @@ export function objectFromArrayKeys(object: any, keys: string[], default_value =
                 }
             }else{
                 object = default_value
-    
+
             }
         }
-        // object = {...object,...data_map}
         return object
     }
     while(i<keys.length){
         const key = keys[i]
         if(debug){
 
-            // console.log('key', key, data_map, default_value)
         }
         if(!data_map){
             data_map = {}
@@ -496,14 +430,11 @@ export function objectFromArrayKeys(object: any, keys: string[], default_value =
 
 export const addOption = <T>(option: T, options: T[])=>{
     const set = new Set(options.slice())
-    // const opts = options.slice()
     if(!set.has(option)){
         options.push(option)
     }else{
         console.log('option already exist')
     }
-    // options.splice(0)
-    // options.push(...deduplicateByValue(opts))
 }
 export const addOptions = <T>(values: T[], options: T[])=>{
     const opts = options.slice()
@@ -511,23 +442,9 @@ export const addOptions = <T>(values: T[], options: T[])=>{
         addOption(v, opts)
     }
     options.splice(0)
-    // options.push(...deduplicateByValue(opts))
     options.push(...deduplicateByValue(opts))
-    // console.log('option added', options.length, deduplicateByValue(options).length)
-    // console.log('option added', options.length)
 }
 
-// export const addOption = <T>(option: T, options: T[])=>{
-//     const set = new Set(options)
-//     if(!set.has(option)){
-//         options.push(option)
-//     }
-// }
-// export const addOptions = <T>(values: T[], options: T[])=>{
-//     for(const v of values){
-//         addOption(v, options)
-//     }
-// }
 export const removeUrlParts = (url: string, index: number)=>{
     let parts = url.split(path.sep)
     if(index < 0){

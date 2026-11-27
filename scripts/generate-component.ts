@@ -11,28 +11,17 @@ const SIZE_MAP = {
     "24": "1.5em",
 }
 
-// const xml = `<svg><circle cx="50" cy="50" r="40" /></svg>`;
-// const doc = new DOMParser().parseFromString(xml, "image/svg+xml");
-
-// console.log(doc.getElementsByTagName("circle")[0].getAttribute("r")); // → "40"
-
 const updateChildAtrs = (data: HTMLElement) => {
-    // console.log('children', data.childNodes[0])
     const setValues = (child: HTMLElement)=>{
         let have_modifier = false;
         if(child.getAttribute && typeof child.getAttribute === 'function'){
             const use_stroke = child.getAttribute('stroke-width')
-            // console.log('use stroke', use_stroke)
             if(use_stroke){
                 child.setAttribute('stroke', `var(--flx-svg-color)`)
                 child.setAttribute('stroke-width', `var(--flx-svg-stroke-width)`)
-                // console.log('update stroke', child)
                 if(!child.getAttribute('fill')) child.setAttribute('fill', 'none')
                 have_modifier = true;
             }else{
-                // if(child.getAttribute('fill') === 'none') return
-                // if(child.getAttribute('fill') === 'transparent') return
-                // console.log('fill', child.getAttribute('fill'))
                 have_modifier = (child.getAttribute('fill') || '').length>0
                 if(child.getAttribute('fill') === 'currentColor'){
                     child.setAttribute('fill', `var(--flx-svg-color)`);
@@ -48,7 +37,6 @@ const updateChildAtrs = (data: HTMLElement) => {
     for(let i=0; i<len; i++){
         const _child = data.childNodes[i]
         const child = _child as HTMLElement
-        // console.log('child', child)
         modifiers.push(setValues(child))
         if(child.childNodes && child.childNodes.length>0){
             const update  = updateChildAtrs(child)
@@ -62,7 +50,6 @@ const _applyAttributesToSvg = (svgText: string, setName: string)=> {
     try {
         const parser = new DOMParser();
         const dom = parser.parseFromString(svgText, 'image/svg+xml');
-        // const doc = dom.documentElement
         const svgEl = dom.getElementsByTagName('svg')[0];
         if (!svgEl) return svgText?.replace(/currentColor/g, `var(--flx-svg-color)`);
         const modifiers = updateChildAtrs(svgEl as any)
@@ -141,7 +128,6 @@ declare global {\n\
         "flx-${libShort.toLocaleLowerCase()}-icon": Flx${libShort}Icon;\n\
     }\n\
 }\n`
-    // const code = await formatCode(template, {parser: 'typescript'})
     return template
 }
 
@@ -167,17 +153,6 @@ const tagNameShortcutTransform = (name: string) =>{
         }
     }
     return name
-    // return name.replace('hi-16-solid', 'hi')
-    //         .replace('hi-20-solid', 'hi20')
-    //         .replace('hi-24-solid', 'hi24')
-    //         .replace('hi-24-outline', 'hi24o')
-    //         .replace('md-filled', 'md')
-    //         .replace('md-outlined', 'mdo')
-    //         .replace('md-round', 'mdr')
-    //         .replace('md-sharp', 'mds')
-    //         .replace('md-two-tone', 'mdtt')
-    //         .replace('tlr-filled', 'tlr')
-    //         .replace('tlr-outline', 'tlro')
 
 }
 
@@ -196,13 +171,8 @@ const getComponentUtil = (setName: string, name: string, variants: string[], bul
     }
     return {libShort, names, component_name, component_tag_name, file_path, pkgs, vPath}
 }
-// this.icon = \`${_applyAttributesToSvg(content)}\`;\n\
 export const generateIconComponent = async (setName: string, name: string, variants: string[], content: string)=>{
-    // const _name = capitalize(getIconShorthand(name))
-    // const names = variants.map(v=>[libShort.toLowerCase(), ...v.split('.'), name]).flat()
     const {libShort, names, component_name, component_tag_name, file_path, vPath} = getComponentUtil(setName, name, variants)
-    // const license = LICENSES[`icon-${setName}`]
-    // console.log('component_name', component_name)
     const _variants = variants.map(v=>v.split('.')).flat()
     const size = _variants.find(p=>(SIZE_MAP as any)[p]!==undefined) || "24"
     const sizeValue = (SIZE_MAP as any)[size]
@@ -224,11 +194,11 @@ const IconMixin = _IconMixin<typeof LitElement, PropertyDeclarations, "${setName
  * ## \`${component_name}\` web component \`class\`
  * Represents an SVG icon for ${name} in ${setName} icons collection.
  * Use \`size\`, \`color\`, \`stroke\`, \`strokeWidth\` attributes to set the icon properties.\
- * 
  *
  *
- * ## 🔧 Usage                                                       
- *    
+ *
+ * ## 🔧 Usage
+ *
  *
  * - **ES Module**
  * \`\`\`js
@@ -247,16 +217,16 @@ const IconMixin = _IconMixin<typeof LitElement, PropertyDeclarations, "${setName
  *
  * <flx-icon icon="SVG_CONTENT_STRING"></flx-icon>
  * \`\`\`
- * 
+ *
  * \-------------------------------------------------------------------------------------------------------
- * 
- * &copy;  2025 FLUIXI
+ *
+ * &copy; 2025 Ibrahima Touré
  *
  * @summary Displays an SVG icon.
  * @author Ibrahima Touré
  * @version 1.0.0
- * @copyright &copy;  2025 FlUIXI
- * @license Proprietary
+ * @copyright &copy; 2025 Ibrahima Touré
+ * @license MIT
  * @name flx-icon
  * @property {string} name - Icon name
  * @property {string} lib - Icon Library Name
@@ -321,10 +291,8 @@ declare global {\n\
     const web_component_type = generateWebComponentTemplateType(setName, name, variants)
     const react_component_type = generateReactTemplateType(setName, name, variants)
     const index = `export { ${component_name} } from "./${component_name}.js"\n`
-    // const code = await formatCode(template, {parser: 'typescript'})
     return {template, file_path, filename: `${component_name}.ts`, definition, definitionFileName: `${name}.register.ts`, index, component_name, component_tag_name, setName, libShort, react_component, name, react_pkgs: pkgs, web_component_type, react_component_type}
 }
-
 
 export const generateIconComponentDefinition = (setName: string, name: string, variants: string[])=>{
     const {libShort, names, component_name, component_tag_name} = getComponentUtil(setName, name, variants)
@@ -336,7 +304,6 @@ if(typeof window !== 'undefined' && !window.customElements.get("${component_tag_
 }\n`
     return template
 }
-
 
 export const generateReactComponent = (setName: string, name: string, variants: string[])=>{
     const {libShort, names, component_name, component_tag_name, file_path, pkgs} = getComponentUtil(setName, name, variants, true)
@@ -354,7 +321,6 @@ export const ${component_name} = createComponent({\n\
 export default ${component_name}`
     return {template, pkgs}
 }
-
 
 export const generateWebComponentTemplateType = (setName: string, name: string, variants: string[])=>{
     const {libShort, names, component_name, component_tag_name, vPath} = getComponentUtil(setName, name, variants)
@@ -377,11 +343,11 @@ declare const IconMixin: typeof LitElement & import("@fluixi/flx-base/mixins/typ
  * ## \`${component_name}\` web component \`class\`
  * Represents an SVG icon for \`${name}\` in \`${setName}\` icons collection.
  * Use \`size\`, \`color\`, \`stroke\`, \`strokeWidth\` attributes to set the icon properties.\
- * 
  *
  *
- * ## 🔧 Usage                                                       
- *    
+ *
+ * ## 🔧 Usage
+ *
  *
  * - **ES Module**
  * \`\`\`js
@@ -400,16 +366,16 @@ declare const IconMixin: typeof LitElement & import("@fluixi/flx-base/mixins/typ
  *
  * <flx-icon icon="SVG_CONTENT_STRING"></flx-icon>
  * \`\`\`
- * 
+ *
  * \--------------------------------------------------------------------------------------------------------
- * 
- * &copy;  2025 FLUIXI
+ *
+ * &copy; 2025 Ibrahima Touré
  *
  * @summary Displays an SVG icon.
  * @author Ibrahima Touré
  * @version 1.0.0
- * @copyright &copy;  2025 FLUIXI INC
- * @license Proprietary
+ * @copyright &copy; 2025 Ibrahima Touré
+ * @license MIT
  * @name flx-icon
  * @property {string} lib - Icon Library \`${setName}\`
  * @property {string} icon - Icon svg code

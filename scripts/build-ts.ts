@@ -4,8 +4,8 @@
  * respecting the ICON_SETS env var filter.
  *
  * Usage:
- *   pnpm build:ts                          — build all
- *   ICON_SETS=lucide,bootstrap pnpm build:ts — build only those two
+ *   pnpm build:ts                         , build all
+ *   ICON_SETS=lucide,bootstrap pnpm build:ts, build only those two
  */
 import { execSync } from "node:child_process";
 import fs from "node:fs";
@@ -28,7 +28,7 @@ const pkgs = fs
   .filter((e) => !filter || filter.has(e.name.replace(/^icon-/, "")));
 
 // Note: empty/missing icon modules are healed by `scripts/repair-missing-icons.ts`
-// (run as part of `pnpm generate`), not deleted here — deleting them would break
+// (run as part of `pnpm generate`), not deleted here: deleting them would break
 // the index.ts that imports them.
 
 let failed = 0;

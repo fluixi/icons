@@ -1,5 +1,5 @@
 /**
- * Shared icon library registry — imported by both fetch-icons.ts and copy-icons.ts
+ * Shared icon library registry: imported by both fetch-icons.ts and copy-icons.ts
  * with no side effects.
  *
  * Filter: set ICON_SETS=lucide,bootstrap (comma-separated) to only process

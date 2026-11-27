@@ -2,12 +2,11 @@
  * fetch-icons.ts
  *
  * Clones or updates upstream icon repositories into tmp-icons/.
- * Does NOT copy anything to packages/ — run `pnpm copy-icons` after this.
+ * Does not copy anything to packages/; run `pnpm copy-icons` after this.
  *
  * Usage:  pnpm fetch           (or: tsx scripts/fetch-icons.ts)
  *
  * Libraries fetched
- * ─────────────────────────────────────────────────────────────────────────────
  *  icon-lucide           Lucide Icons       (ISC)
  *  icon-heroicons        Heroicons          (MIT)
  *  icon-tabler           Tabler Icons       (Apache-2.0)
@@ -17,7 +16,6 @@
  *  icon-phosphor         Phosphor Icons     (MIT)  9 000+ icons, 6 weights
  *  icon-bootstrap        Bootstrap Icons    (MIT)  2 000+ icons
  *  icon-iconoir          Iconoir            (MIT)  1 600+ icons, regular/solid
- * ─────────────────────────────────────────────────────────────────────────────
  */
 
 import { execSync } from "node:child_process";
@@ -29,8 +27,6 @@ import { ICON_LIBS, getActiveLibs } from "./icon-libs.js";
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT      = path.resolve(__dirname, "..");
 const TMP_DIR   = path.join(ROOT, "tmp-icons");
-
-// ─── Git helpers ─────────────────────────────────────────────────────────────
 
 function exec(cmd: string, cwd?: string): void {
   execSync(cmd, { stdio: "inherit", cwd });
@@ -58,8 +54,6 @@ function cloneOrUpdate(lib: IconLib): void {
     exec(`git clone --depth 1 "${lib.repo}" "${repoDir}"`);
   }
 }
-
-// ─── Main ────────────────────────────────────────────────────────────────────
 
 fs.mkdirSync(TMP_DIR, { recursive: true });
 

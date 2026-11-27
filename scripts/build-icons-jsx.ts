@@ -1,11 +1,11 @@
 /**
  * build-icons-jsx.ts
  *
- * Builds @fluixi-icons/ui — pure JSX, no React import, no TypeScript syntax.
+ * Builds @fluixi-icons/ui: pure JSX, no React import, no TypeScript syntax.
  * Works with any JSX runtime (Fluixi, React 17+, Preact, Solid).
  *
  * One bundled module per route (all its icons as named exports), not a file per
- * icon — npm rejects tarballs with too many files, and bundlers tree-shake named
+ * icon: npm rejects tarballs with too many files, and bundlers tree-shake named
  * exports from a single ESM module just as well (the react-icons/solid-icons shape).
  *
  * Output per icon set:
@@ -22,7 +22,7 @@
  *     )
  *   }
  *
- * No `import React` — the consumer's bundler applies its own JSX transform. In a
+ * No `import React`: the consumer's bundler applies its own JSX transform. In a
  * Fluixi app, @fluixi/vite-plugin sets esbuild `jsxImportSource: @fluixi/jsx`, so
  * these compile to Fluixi DOM automatically (incl. node_modules pre-bundling).
  */
@@ -39,8 +39,6 @@ const JSX_DIST  = path.join(ROOT, "packages", "icons-jsx", "dist");
 const FILTER = process.env.ICON_SETS
   ? new Set(process.env.ICON_SETS.split(",").map((s) => s.trim()))
   : null;
-
-// ─── SVG attribute → JSX camelCase map ───────────────────────────────────────
 
 const ATTR_MAP: Record<string, string> = {
   "class":               "className",
@@ -83,10 +81,8 @@ function convertAttrs(s: string): string {
   return s;
 }
 
-// ─── SVG string → JSX function component (plain JS, no types) ────────────────
-
 /**
- * One icon as a NAMED function export (no default). All of a route's icons live in
+ * One icon as a named function export (no default). All of a route's icons live in
  * one bundled module; `export function X` lets bundlers tree-shake unused ones.
  */
 function svgToJsxNamed(svg: string, name: string): string {
@@ -95,8 +91,8 @@ function svgToJsxNamed(svg: string, name: string): string {
   if (!outerMatch) return "";
 
   const rawAttrs = outerMatch[1]
-    .replace(/\s+width="[^"]*"/g, "")   // drop width — use size prop instead
-    .replace(/\s+height="[^"]*"/g, "")  // drop height — use size prop instead
+    .replace(/\s+width="[^"]*"/g, "")   // drop width: use size prop instead
+    .replace(/\s+height="[^"]*"/g, "")  // drop height: use size prop instead
     .replace(/\s*xmlns="[^"]*"/g, "")   // not needed in inline JSX
     .trim();
 
@@ -113,8 +109,6 @@ function svgToJsxNamed(svg: string, name: string): string {
     `}`,
   ].join("\n");
 }
-
-// ─── Collect icons from generated source files ────────────────────────────────
 
 interface IconEntry {
   name: string;   // PascalCase component name e.g. BiAlarm
@@ -140,18 +134,15 @@ function collectIcons(dir: string): IconEntry[] {
   return results;
 }
 
-// ─── Write one file per icon + barrel index ───────────────────────────────────
-
 function writeJsxSet(outDir: string, route: string, icons: IconEntry[]): void {
   fs.mkdirSync(outDir, { recursive: true });
 
-  // depth = how many directories deep this route sits under dist/
   const depth = route.split("/").length;
   const up = "../".repeat(depth);
 
-  // All of a route's icons live in ONE bundled module (named exports), not a file
+  // All of a route's icons live in one bundled module (named exports), not a file
   // per icon. Bundlers tree-shake the unused named functions, so consumers still
-  // pay only for what they import — but the package ships ~2 files per route
+  // pay only for what they import: but the package ships ~2 files per route
   // instead of thousands (npm rejects tarballs with too many files). This is the
   // react-icons / solid-icons distribution shape.
   const components: string[] = [];
@@ -173,8 +164,6 @@ function writeJsxSet(outDir: string, route: string, icons: IconEntry[]): void {
   fs.writeFileSync(path.join(outDir, "index.d.ts"), dtsLines.join("\n")     + "\n");
 }
 
-// ─── Set definitions ─────────────────────────────────────────────────────────
-
 interface Route { api: string; src: string }
 interface SetDef { pkg: string; routes: Route[] }
 
@@ -194,8 +183,6 @@ const SETS: SetDef[] = [
 const activeSets = FILTER
   ? SETS.filter((s) => FILTER.has(s.pkg.replace("icon-", "")))
   : SETS;
-
-// ─── Main ─────────────────────────────────────────────────────────────────────
 
 fs.mkdirSync(JSX_DIST, { recursive: true });
 if (FILTER) console.log(`[ICON_SETS] filtering to: ${[...FILTER].join(", ")}\n`);
@@ -247,7 +234,7 @@ for (const set of activeSets) {
     if (set.routes.indexOf(route) === 0) totalIcons += icons.length;
   }
 
-  // Combined barrel for multi-variant sets (tabler, heroicons, …) whose top-level
+  // Combined barrel for multi-variant sets (tabler, heroicons, ...) whose top-level
   // route is empty, so `@fluixi-icons/ui/tabler` re-exports every variant module.
   if (!builtRoutes.includes(topApi) && builtRoutes.length > 0) {
     const rel = (r: string) => "./" + path.relative(topApi, r).split(path.sep).join("/");
@@ -260,7 +247,7 @@ for (const set of activeSets) {
   }
 }
 
-// Root entry — exposes shared types only. Components are imported per set
+// Root entry: exposes shared types only. Components are imported per set
 // (e.g. '@fluixi-icons/ui/lucide') to keep bundles tree-shakeable.
 fs.writeFileSync(path.join(JSX_DIST, "index.js"), "export {}\n");
 fs.writeFileSync(
@@ -270,7 +257,7 @@ fs.writeFileSync(
 
 // Regenerate the package's exports map from the full SET definitions (not from what
 // this run built) so the committed map is complete and correct even from a filtered
-// local build — the routes are static. A multi-route set's top route is a `combined`
+// local build: the routes are static. A multi-route set's top route is a `combined`
 // barrel (index.js re-exporting variants); every other route is a bundled `.jsx` leaf.
 writeExportsMap();
 
@@ -295,7 +282,7 @@ function writeExportsMap(): void {
     }
   }
   pkg.exports = exports;
-  pkg.sideEffects = false; // pure named exports — let bundlers drop unused icons
+  pkg.sideEffects = false; // pure named exports: let bundlers drop unused icons
   fs.writeFileSync(pkgPath, JSON.stringify(pkg, null, 2) + "\n");
   console.log(`  ✓ exports: ${Object.keys(exports).length - 2} route subpaths`);
 }

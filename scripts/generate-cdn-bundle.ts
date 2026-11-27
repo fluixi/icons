@@ -123,7 +123,7 @@ export async function generateAllCdnBundles() {
 
   if (!builtBundles.length) return;
 
-  // Super bundle — aggregates all icon sets
+  // Super bundle: aggregates all icon sets
   const superFile = path.join(CDN_DIST_DIR, "fluixi-icons-all.js");
   console.log(pc.cyan("\n🔧 Super bundle: fluixi-icons-all.js"));
 

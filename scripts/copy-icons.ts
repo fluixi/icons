@@ -8,7 +8,6 @@
  * Usage:  pnpm copy-icons      (or: tsx scripts/copy-icons.ts)
  *
  * Handler   Library              tmp-icons layout → packages layout
- * ────────────────────────────────────────────────────────────────────────────
  * default          lucide, heroicons, tabler, remix, font-awesome, bootstrap,
  *                  iconoir
  *                  → copy preserving variant/size subdirs that match known names
@@ -36,8 +35,6 @@ const PACKAGES_DIR = path.join(ROOT, "packages", "icons");
 const knownVariants = new Set(
   LICENCES_VARIANTS.map((v: string) => v.toLowerCase()),
 );
-
-// ─── Helpers ─────────────────────────────────────────────────────────────────
 
 function findSvgs(dir: string): string[] {
   const results: string[] = [];
@@ -71,8 +68,6 @@ function copyDefault(srcRoot: string, destDir: string): number {
   }
   return svgFiles.length;
 }
-
-// ─── Custom handlers ─────────────────────────────────────────────────────────
 
 /**
  * Material Design Icons (Google)
@@ -139,8 +134,6 @@ function copyPhosphor(repoDir: string, assetsFolder: string, destDir: string): n
   return count;
 }
 
-// ─── Per-library dispatch ─────────────────────────────────────────────────────
-
 function processLib(lib: IconLib): void {
   const repoDir = path.join(TMP_DIR, lib.name);
   if (!fs.existsSync(repoDir)) {
@@ -168,8 +161,6 @@ function processLib(lib: IconLib): void {
 
   console.log(`    ✓ ${count} SVGs → packages/icons/${lib.name}/icons/`);
 }
-
-// ─── Main ────────────────────────────────────────────────────────────────────
 
 const libs = getActiveLibs(ICON_LIBS);
 if (libs.length < ICON_LIBS.length)

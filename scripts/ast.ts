@@ -7,8 +7,8 @@ type Iparams = {file: string, path: string,  text: string, isDefault?: boolean, 
 export interface AstExportOption{
     exportType?: ExportType
     exportParams?: Iparams[]
-    exportFrom?: string   
-    isType?: boolean     
+    exportFrom?: string
+    isType?: boolean
 }
 
 export interface AstImportOptions{
@@ -16,7 +16,7 @@ export interface AstImportOptions{
     importParams?: Iparams[]
     importFrom?: string,
     isType?: boolean,
-    isDefault?: boolean 
+    isDefault?: boolean
 }
 
 export interface ExportResult{
@@ -30,23 +30,23 @@ export interface ImportResult{
     type: ImportType;
 }
 export interface AstCode{
-    key: string, 
-    value: string, 
-    from: string, 
-    lib: string, 
-    path: string, 
-    name: string, 
+    key: string,
+    value: string,
+    from: string,
+    lib: string,
+    path: string,
+    name: string,
     types: string[],
     exportOptions: AstExportOption[],
     importOptions: AstImportOptions[]
 }
 
 interface ConstructOption {
-    from?: string, 
-    key?: string, 
-    selector?: string, 
-    default?: boolean, 
-    file: string | null, 
+    from?: string,
+    key?: string,
+    selector?: string,
+    default?: boolean,
+    file: string | null,
     path: string | null,
     registry?: string[]
     parents?: string[]
@@ -64,15 +64,7 @@ export const exportOption = (value: any, type: ExportType, opt: ConstructOption 
     }else{
         data = value
     }
-    // const hash = JSON.stringify(data)
-    // if(exports_cache.includes(hash)) return null;
-    // exports_cache.push(hash)
-    // if(registry && registry.length>0){
-    //     const tf = `${type}${selector}${registry.join('')}`
-    //     if(exports_cache.includes(tf)) return null;
-    //     exports_cache.push(tf)
 
-    // }
     return {
         exportParams: data,
         exportType: type,
@@ -92,16 +84,12 @@ export const importOption = (value: any, type: ImportType, opt: ConstructOption 
     }else{
         data = value
     }
-    // const hash = JSON.stringify(data)
-    // if(imports_cache.includes(hash)) return null;
-    // imports_cache.push(hash)
     return {
         importParams: data,
         importType: type,
         importFrom: from
     } as AstImportOptions
 }
-
 
 export interface CodeResult {
     code: string;
@@ -113,7 +101,6 @@ export interface CodeResult {
     path: string,
     registry: string[]
 }
-
 
 export const handleExport = (entry: AstExportOption): CodeResult[] => {
     const data: CodeResult[] = []
@@ -138,25 +125,13 @@ export const handleExport = (entry: AstExportOption): CodeResult[] => {
             for(let i=0; i<entry.exportParams.length; i++){
                 const p = entry.exportParams[i]
                 const code = `${p.key}: ${p.text}`
-                // const fullCode = `export const ${p.selector} = {${code}}`
                 const fullCode = `const ${p.selector} = {${code}}`
                 const value: CodeResult = {...(pick(p, ['selector', 'file', 'path', 'registry'])), code, type: 'map', fullCode}
                 if(p.selector){
                     value.fullCode = `const ${p.selector} = {${code}}`
-                    // value.fullCode = `export const ${p.selector} = {${code}}`
                 }
                 data.push(value);
             }
-            // const codes = entry.exportParams.map(p=>{
-            //     const code = `${p.key}: ${p.text}`
-            //     const fullCode = `export const ${p.selector} = {${code}}`
-            //     const value: CodeResult = {...(pick(p, ['selector', 'file', 'path', 'registry'])), code, type: 'map', fullCode}
-            //     if(p.selector){
-            //         value.fullCode = `export const ${p.selector} = {${code}}`
-            //     }
-            //     return value;
-            // })
-            // data.push(...codes)
             break;
         case 'default':
             for(let i=0; i<entry.exportParams.length; i++){
@@ -167,10 +142,6 @@ export const handleExport = (entry: AstExportOption): CodeResult[] => {
                 const value: CodeResult = {...(pick(p, ['selector', 'file', 'path', 'registry'])), code, type: 'default', fullCode, from: getFrom(p)}
                 data.push(value);
             }
-            // const codes_default = entry.exportParams.map(p=>{
-            //     return value;
-            // }).filter(f=>f!==null)
-            // data.push(...codes_default)
             break;
         case 'named':
             for(let i=0; i<entry.exportParams.length; i++){
@@ -181,10 +152,6 @@ export const handleExport = (entry: AstExportOption): CodeResult[] => {
                 const value: CodeResult = {...(pick(p, [entry.isType ? 'selector':'', 'file', 'path', 'registry'])), code, type: entry.isType ? 'types' : 'named', fullCode, from: getFrom(p)}
                 data.push(value);
             }
-            // const codes_named = entry.exportParams.map(p=>{
-            //     return value;
-            // }).filter(f=>f!==null)
-            // data.push(...codes_named)
             break;
         case 'variable':
             for(let i=0; i<entry.exportParams.length; i++){
@@ -194,17 +161,11 @@ export const handleExport = (entry: AstExportOption): CodeResult[] => {
                 const value: CodeResult = {...(pick(p, ['selector', 'file', 'path', 'registry'])), code, type: 'variable', fullCode: code, selector: {...p}.selector}
                 if(p.selector){
                     value.fullCode = `const ${p.selector} = {${code}}`
-                    // value.fullCode = `export const ${p.selector} = {${code}}`
                 }
                 data.push(value);
             }
-            // const codes_variable = entry.exportParams.map(p=>{
-            //     return value;
-            // }).filter(f=>f!==null)
-            // data.push(...codes_variable)
             break;
         case 'const':
-            // console.log('handle const', entry.e)
             for(let i=0; i<entry.exportParams.length; i++){
                 const p = entry.exportParams[i]
                 if(!isDefined(p.text) || !isDefined(p.selector)) continue
@@ -214,20 +175,13 @@ export const handleExport = (entry: AstExportOption): CodeResult[] => {
                     const _fullCode = `export default ${p.selector ?? p.text};`
                     const def: CodeResult = {...extra, code: _code, fullCode: _fullCode, type: 'const'}
                     data.push(def)
-                    // continue
                 }
                 const code = `export {${p.text}}`
                 const fullCode = `export {${p.text}}`
-                // const code = `export const ${p.selector} = ${p.text}`
-                // const fullCode = `export const ${p.selector} = ${p.text}`
                 const value: CodeResult = {...extra, code, type: 'const', fullCode, selector: {...p}.selector}
                 data.push(value);
 
             }
-            // const codes_const = entry.exportParams.map(p=>{
-            //     return value
-            // }).filter(f=>f!==null).flat()
-            // data.push(...codes_const)
             break;
         case 'types':
             for(let i=0; i<entry.exportParams.length; i++){
@@ -243,13 +197,9 @@ export const handleExport = (entry: AstExportOption): CodeResult[] => {
                     const code = `${p.text}`
                     const fullCode = `export type {${code}} from "${getFrom(p)}"`
                     const value: CodeResult = {...(pick(p, ['file', 'path', 'registry'])), code, type: 'types', fullCode, from: getFrom(p)}
-                    // return value;
                     data.push(value);
                 }
             }
-            // const codes_types = entry.exportParams.slice().map(p=>{
-            // }).filter(f=>f!==null)
-            // data.push(...codes_types)
 
             break;
         default:
@@ -257,7 +207,6 @@ export const handleExport = (entry: AstExportOption): CodeResult[] => {
     }
     return data
 }
-
 
 export const handleImport = (entry: AstImportOptions): CodeResult[] => {
     const data: CodeResult[] = []
@@ -286,10 +235,6 @@ export const handleImport = (entry: AstImportOptions): CodeResult[] => {
                 const value: CodeResult = {...(pick(p, ['file', 'path', 'registry'])), code, type: 'named', fullCode: fullCode, from: getFrom(p)}
                 data.push(value)
             }
-            // const named_codes = entry.importParams.map(p=>{
-            //     return value;
-            // }).filter(f=>f!==null)
-            // data.push(...named_codes)
             break;
         case 'default':
             for(let i=0; i<entry.importParams.length; i++){
@@ -300,10 +245,6 @@ export const handleImport = (entry: AstImportOptions): CodeResult[] => {
                 const value: CodeResult = {...(pick(p, ['file', 'path', 'registry'])), code, type: 'default', fullCode: fullCode, from: getFrom(p)}
                 data.push(value)
             }
-            // const default_codes = entry.importParams.map(p=>{
-            //     return value;
-            // }).filter(f=>f!==null)
-            // data.push(...default_codes)
             break;
         case 'types':
             for(let i=0; i<entry.importParams.length; i++){
@@ -314,10 +255,6 @@ export const handleImport = (entry: AstImportOptions): CodeResult[] => {
                 const value: CodeResult = {...(pick(p, ['file', 'path', 'registry'])), code, type: 'types', fullCode: fullCode, from: getFrom(p)}
                 data.push(value)
             }
-            // const types_codes = entry.importParams.map(p=>{
-            //     return value;
-            // }).filter(f=>f!==null)
-            // data.push(...types_codes)
             break;
         default:
             break
@@ -337,7 +274,6 @@ const makeUniqueItems = <T extends {code: string}, K extends keyof T>(values: T[
     return merged_named
 }
 
-
 // Add this to your utils.ts file
 const toFilePath = (value: CodeResult)=>{
     return path.join(value.path, value.file)
@@ -347,23 +283,21 @@ const uniqueFiles = (files: CodeResult[])=>{
 }
 
 export const groupExports = (_exports_data: CodeResult[])=>{
-    // console.time('groupExports')
     const exports_data = deduplicateByValue(_exports_data.slice())
     const  result: ExportResult[] = []
     const _consts = exports_data.slice().filter(e=>e.type === 'const')
     const _types = exports_data.slice().filter(e=>e.type === 'types' && ((e.from && e.from.length>0) || (e.selector && e.selector.length>0)))
     const normal_types = exports_data.slice().filter(t=>t.type === 'types' && !t.from && !t.selector)
-    
+
     const _named = exports_data.slice().filter(e=>e.type.startsWith('named') && e.from && e.from.length>0)
     const normal_named = exports_data.slice().filter(e=>e.type.startsWith('named') && !e.from)
-    
+
     const _map = exports_data.slice().filter(e=>e.type.startsWith('map') && e.selector && e.selector.length>0)
     const normal_map = exports_data.slice().filter(e=>e.type.startsWith('map') && !e.selector)
 
-    
     const _default = exports_data.slice().filter(e=>e.type === 'default' && e.from && e.from.length>0)
     const normal_default = exports_data.slice().filter(e=>e.type === 'default' && !e.from)
-    
+
     const _variables = exports_data.slice().filter(e=>e.type === 'variable' && ((e.from && e.from.length>0) || (e.selector && e.selector.length>0)))
     const normal_variables = exports_data.slice().filter(e=>e.type === 'variable' && !e.from && !e.selector)
 
@@ -371,7 +305,6 @@ export const groupExports = (_exports_data: CodeResult[])=>{
         const files = uniqueFiles(_consts)
         for(const file of files){
             const same_file = deduplicateByValue(_consts.slice().filter(f=>toFilePath(f)===file));
-            // console.log('const is', same_file)
             if(same_file.length===0) continue
             result.push({
                 code: Array.from(new Set(same_file.slice().map(f=>f.fullCode))).join('\n'),
@@ -392,13 +325,12 @@ export const groupExports = (_exports_data: CodeResult[])=>{
             })
         }
         if(types_with_from.length>0){
-            // console.log('types', types_with_from)
             types_with_from.forEach(t=>{
                 result.push({
                     code: `export type {${t.values.join(', ')}} from "${t.from}"`,
                     type: 'types',
                 })
-                
+
             })
         }
     }
@@ -427,7 +359,6 @@ export const groupExports = (_exports_data: CodeResult[])=>{
             })
         }
         if(merged_variables_with_selector.length>0){
-            // console.log('vars', merged_variables_with_selector)
             result.push({
                 code: merged_variables_with_selector.map(f=>(`const ${f.selector} =  {${f.values.join(', ')}}`)).join('\n'),
                 type: 'variable',
@@ -443,10 +374,8 @@ export const groupExports = (_exports_data: CodeResult[])=>{
             })
         }
     }
-    // console.timeEnd('groupExports')
 
     return {values: result, named: normal_named, default: normal_default, variables: normal_variables, types: normal_types, map: normal_map}
-
 
 }
 
@@ -455,10 +384,10 @@ export const groupImports = (_imports_data: CodeResult[])=>{
     const  result: ImportResult[] = []
     const _types = imports_data.slice().filter(e=>e.type === 'types' && e.from && e.from.length>0)
     const normal_types = imports_data.slice().filter(t=>t.type === 'types' && !t.from)
-    
+
     const _named = imports_data.slice().filter(e=>e.type.startsWith('named') && e.from && e.from.length>0)
     const normal_named = imports_data.slice().filter(e=>e.type.startsWith('named') && !e.from)
-    
+
     const _default = imports_data.slice().filter(e=>e.type === 'default' && e.from && e.from.length>0)
     const normal_default = imports_data.slice().filter(e=>e.type === 'default' && !e.from)
 
@@ -494,23 +423,20 @@ export const transformAstCode = (entry: AstCode)=>{
         console.time(`handle export ${entry.exportOptions.length}`)
         for(let i=0; i<entry.exportOptions.length; i++){
             const export_option = entry.exportOptions[i]
-            // if(!export_option) continue
             const data_export = handleExport(export_option)
             exports_results.push(...data_export)
         }
         console.timeEnd(`handle export ${entry.exportOptions.length}`)
     }
-    
+
     if(entry.importOptions.length>0){
-        // console.time(`handle import ${entry.importOptions.length}`)
         for(let i=0; i<entry.importOptions.length; i++){
             const import_option = entry.importOptions[i]
             const data_import = handleImport(import_option)
             imports_results.push(...data_import)
         }
-        // console.timeEnd(`handle import ${entry.importOptions.length}`)
     }
-    
+
     console.timeEnd('transform ast code')
     return {
         imports_results,
@@ -519,9 +445,6 @@ export const transformAstCode = (entry: AstCode)=>{
 }
 
 export const transformAstNodes = (ast: AstCode[])=>{
-    // let export_values: {file: string, data: ExportResult[]}[] = [];
-    // let import_values: {file: string, data: ImportResult[]}[] = [];
-    // const ast = deduplicateByValue(_ast)
     const exports_results: CodeResult[] = []
     const imports_results: CodeResult[] = []
     console.log(`prpepare transform ${ast.length} ast nodes`)
@@ -530,15 +453,8 @@ export const transformAstNodes = (ast: AstCode[])=>{
         const data = transformAstCode(entry)
         exports_results.push(...data.exports_results.slice())
         imports_results.push(...data.imports_results.slice())
-        // console.log(`entry transformaed`)
     }
     console.timeEnd(`${ast.length} ast nodes transformed`)
-    // console.log('code tranformed')
-    // const m = exports_results.slice().filter(e=>e.type==='const')
-    // if(m.length>0){
-    //     console.log('const', m)
-    // }
-    // console.log('m', m)
     console.time(`exported files: ${exports_results.length} imported files: ${imports_results.length}`)
     const uniqueExportedFiles = Array.from(new Set(exports_results.slice().map(e=>`${path.join(e.path, e.file)}`)))
     const export_values = uniqueExportedFiles.map(file=>{
@@ -554,11 +470,6 @@ export const transformAstNodes = (ast: AstCode[])=>{
     })
     console.timeEnd(`exported files: ${exports_results.length} imported files: ${imports_results.length}`)
 
-    // const {values: exports_result} = groupExports(exports_results)
-    // export_values.push(...exports_result)
-    // const {values: imports_result} = groupImports(imports_results)
-    // import_values.push(...imports_result)
-    // console.log('er', exports_results)
     return {
         export_values,
         import_values,
@@ -576,20 +487,15 @@ export const importToString = (import_values: ImportResult[])=>{
     }
     if(other_imports.length>0){
         code += `\n${other_imports.map(i=>i.code).join('\n')}`
-    } 
-    return code 
+    }
+    return code
 }
 
 export const exportToString = (export_values: ExportResult[], file?: string)=>{
-    // let code: string = export_values.map(i=>i.code).join('\n');
     let code: string = '';
     const top_exports = export_values.slice().filter(i=>!i.code.startsWith('export default'))
     const other_exports = export_values.slice().filter(i=>i.code.startsWith('export default'))
     const registry = Array.from(new Set(export_values.slice().map(e=>({registry: e.registry ?? [], selector: e.selector!})))).filter(e=>e.registry.length>0 && e.selector.length>0)
-    // console.log('registry file', file)
-    // if(registry.length>0){
-    //     console.log('export registry', registry)
-    // }
     if(top_exports.length>0){
         code+=top_exports.map(i=>i.code).join('\n')
     }
@@ -628,7 +534,6 @@ export {}\n\
 }
 export const createRegistyWindowMap = (_registry: string[], varName: string, libraries: string[], variants: string[])=>{
    const registry = deduplicateByValue(_registry)
-    // console.log('registry map', registry)
     const first = `window.FLUIXI_ICONS`
     const str1 = `${first} = ${first} || ({} as any);\n`
     let prefixMap = `${first}`
@@ -652,7 +557,6 @@ export const createRegistyWindowMap = (_registry: string[], varName: string, lib
     regisry_copy.shift()
     let type_obj = {}
     objectFromArrayKeys(type_obj, regisry_copy, {[`[k: string]`]: `keyof typeof ${varName}`})
-    // console.log({type_obj, re})
 
     let str = `\
 if(typeof window !== 'undefined'){\n\
@@ -664,13 +568,3 @@ if(typeof window !== 'undefined'){\n\
     `.trim()
     return str
 }
-// export const exportToString = (export_values: ExportResult[])=>{
-    // let code: string = '';
-    // const map_exports = export_values.slice().filter(i=>i.type === 'map').map(i=>(i.code)).join(',\n')
-    // const variables_exports = export_values.slice().filter(i=>i.type==='variable')
-    // const normal_exports = export_values.slice().filter(i=>i.type !== 'map' && i.type!=='variable')
-    // if(normal_exports_data.length>0){
-    //     code = normal_exports_data.map(i=>i.code).join('\n')
-    // } 
-    // return {code, map_exports, variables_exports}
-// }

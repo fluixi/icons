@@ -1,95 +1,10 @@
 import ts from "typescript";
 import path from "path";
 
-// export const generateTypes = (code: string, file: string)=>{
-//     const lines = code
-//     .split("\n")
-//     .map(line => {
-//       line = line.trim();
-//       if (!line) return "";
-//       // Add `declare` if not already present
-//       if (!line.startsWith("declare") && !line.startsWith("export declare")) {
-//         if (line.startsWith("export ")) {
-//           return line.replace(/^export /, "export declare ");
-//         } else {
-//           return `declare ${line}`;
-//         }
-//       }
-//       return line;
-//     })
-//     .join("\n");
-
-//     // console.log('filename', path.basename(file))
-//     const sourceFile = ts.createSourceFile(
-//         path.basename(file),
-//         lines,
-//         ts.ScriptTarget.ESNext,
-//         false,
-//         ts.ScriptKind.TS
-//       );
-    
-//       const printer = ts.createPrinter({ newLine: ts.NewLineKind.LineFeed });
-//       const dtsContent = printer.printFile(sourceFile);
-//       return dtsContent
-// }
-
-
-
 /**
  * Generate a .d.ts declaration string from a single TypeScript source string.
  * Uses the same background as tsc (full type inference, JSX, libs, etc.).
  */
-// export function generateDtsFromSingleFile(
-//   fileName: string,
-//   source: string,
-//   options?: ts.CompilerOptions
-// ): string {
-//   const compilerOptions: ts.CompilerOptions = {
-//     declaration: true,
-//     emitDeclarationOnly: true,
-//     module: ts.ModuleKind.ESNext,
-//     target: ts.ScriptTarget.ESNext,
-//     jsx: ts.JsxEmit.ReactJSX,
-//     esModuleInterop: true,
-//     skipLibCheck: true,
-//     strict: true,
-//     ...options,
-//   };
-
-//   const output: Record<string, string> = {};
-
-//   const host = ts.createCompilerHost(compilerOptions);
-
-//   // Provide our single in-memory source file
-//   host.getSourceFile = (name, lang) => {
-//     if (name === fileName) {
-//       return ts.createSourceFile(name, source, lang);
-//     }
-
-//     // Fallback to built-in lib definitions (like lib.esnext.d.ts)
-//     const libPath = ts.getDefaultLibFilePath(compilerOptions);
-//     const base = libPath.substring(0, libPath.lastIndexOf("/"));
-//     try {
-//       const fs = require("fs");
-//       if (name.startsWith("lib.") && fs.existsSync(`${base}/${name}`)) {
-//         const text = fs.readFileSync(`${base}/${name}`, "utf8");
-//         return ts.createSourceFile(name, text, lang);
-//       }
-//     } catch {}
-//     return undefined;
-//   };
-
-//   host.writeFile = (fileName, text) => {
-//     output[fileName] = text;
-//   };
-
-//   const program = ts.createProgram([fileName], compilerOptions, host);
-//   program.emit();
-
-//   const result = Object.entries(output).find(([n]) => n.endsWith(".d.ts"));
-//   if (!result) throw new Error("No .d.ts output generated");
-//   return result[1];
-// }
 
 /**
  * Generate .d.ts content from a TypeScript string using the same logic as `tsc`
@@ -122,7 +37,6 @@ export function generateTypes(source: string, file: string, options?: any): stri
       return ts.createSourceFile(name, source, lang);
     }
 
-    // Fallback to built-in lib definitions (like lib.esnext.d.ts)
     const libPath = ts.getDefaultLibFilePath(compilerOptions);
     const base = libPath.substring(0, libPath.lastIndexOf("/"));
     try {
@@ -145,49 +59,7 @@ export function generateTypes(source: string, file: string, options?: any): stri
   const result = Object.entries(output).find(([n]) => n.endsWith(".d.ts"));
   if (!result) throw new Error("No .d.ts output generated");
   return result[1];
-//   const compilerOptions: ts.CompilerOptions = {
-//     noImplicitAny: true,
-//     declaration: true,
-//     emitDeclarationOnly: true,
-//     module: ts.ModuleKind.ESNext,
-//     target: ts.ScriptTarget.ESNext,
-//     skipLibCheck: true,
-//     strict: true,
-//     esModuleInterop: true,
-//   };
 
-//   const sourceFiles = new Map<string, string>([[fileName, source]]);
-//   const outputFiles = new Map<string, string>();
-
-//   const host: ts.CompilerHost = {
-//     getSourceFile: (f, lang) => {
-//       const text = sourceFiles.get(f);
-//       if (text === undefined) return undefined;
-//       return ts.createSourceFile(f, text, lang);
-//     },
-//     writeFile: (name, text) => outputFiles.set(name, text),
-//     getDefaultLibFileName: ts.getDefaultLibFilePath,
-//     getCurrentDirectory: () => "",
-//     getDirectories: () => [],
-//     fileExists: (f) => sourceFiles.has(f),
-//     readFile: (f) => sourceFiles.get(f),
-//     getCanonicalFileName: (f) => f,
-//     useCaseSensitiveFileNames: () => true,
-//     getNewLine: () => "\n",
-//   };
-
-//   // Create program like tsc does
-//   const program = ts.createProgram([fileName], compilerOptions, host);
-//   program.emit();
-
-//   // Find and return the generated .d.ts content
-//   for (const [file, text] of outputFiles) {
-//     if (file.endsWith(".d.ts")) {
-//       return text;
-//     }
-//   }
-
-//   throw new Error("No .d.ts output generated");
 }
 
 /**
@@ -270,7 +142,6 @@ export function _generateTypes(code: string, file: string): string {
   return printer.printFile(dtsSource);
 }
 
-
 /**
  * Compile TypeScript code (string) into JavaScript (string)
  * @param tsCode TypeScript code as string
@@ -317,9 +188,6 @@ export const getPathMatcher = (file: string, options: {matcher: string, value: s
 export const compile = (code: string, file: string, replace: {matcher: string, value: string, compileTypes: boolean} = {matcher: 'src/', value: 'dist/src/', compileTypes: true})=>{
     const {dts_path, js_path} = getPathMatcher(file, replace)
     const {compileTypes} = replace
-    // if(!file.includes('src/index.ts')){
-    //     console.log({js_path, dts_path})
-    // }
     const js = compileTsToJs(code)
     const types = compileTypes ? generateTypes(code, file) : ''
     return {js, types, dts_path, js_path}

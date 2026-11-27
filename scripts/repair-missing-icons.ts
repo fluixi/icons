@@ -27,7 +27,7 @@ function normalizeSvg(svg: string): string {
     .trim();
 }
 
-/** Pull the `/** … *​/` license header + comment from a sibling generated file. */
+/** Pull the `/** ... *​/` license header + comment from a sibling generated file. */
 function siblingHeader(dir: string, excludeSlug: string): { header: string; comment: string } {
   for (const f of fs.readdirSync(dir)) {
     if (!f.endsWith(".ts") || f === "index.ts" || f === `${excludeSlug}.ts`) continue;
@@ -75,7 +75,7 @@ export function repairMissingIcons(): { repaired: number; failed: number } {
     while ((m = re.exec(content))) {
       const [, varName, slug] = m;
       if (slug === "index") continue;
-      // Repair if the referenced file is missing OR empty (0 bytes) — the
+      // Repair if the referenced file is missing or empty (0 bytes), the
       // generator occasionally writes an empty module when SVG conversion fails.
       const tsPath = path.join(dir, `${slug}.ts`);
       if (fs.existsSync(tsPath) && fs.statSync(tsPath).size > 0) continue;

@@ -1,7 +1,7 @@
 /**
  * dedup-indexes.ts
  *
- * Removes duplicate type-alias exports from generated index files — a safety
+ * Removes duplicate type-alias exports from generated index files, a safety
  * net for generator edge cases (e.g. heroicons' size+variant nesting that can
  * emit `X as Hi24OutlineName, X as Hi24SolidName` from the same module).
  *

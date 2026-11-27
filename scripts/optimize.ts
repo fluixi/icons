@@ -1,13 +1,6 @@
 import {optimize} from "svgo";
-// const SIZE_MAP = {
-//     "16": "1em",
-//     "20": "1.25em",
-//     "24": "1.5em",
-// }
 
 export function optimizeSVG(svg: string, setName: string) {
-    // const size = parents.find(p=>SIZE_MAP[p]!==undefined) || "24"
-    // const sizeValue = SIZE_MAP[size]
     const result = optimize(svg, {
         multipass: true,
         plugins: [
@@ -55,7 +48,7 @@ export function optimizeSVG(svg: string, setName: string) {
             "removeMetadata",
             "removeEditorsNSData",
             "removeComments",
-            "removeTitle", 
+            "removeTitle",
             "removeDesc",
             "removeDimensions",
             "removeXMLNS",
@@ -102,21 +95,6 @@ export function optimizeSVG(svg: string, setName: string) {
                 }
             },
 
-            // {
-            //     name: "addAttributes",
-            //     fn: () => {
-            //         return {
-            //             element: {
-            //                 enter: (node) => {
-            //                     if (node.attributes) {
-            //                         node.attributes.width = sizeValue;
-            //                         node.attributes.height = sizeValue;
-            //                     }
-            //                 }
-            //             }
-            //         };
-            //     }
-            // }
         ]
     });
     return result.data;

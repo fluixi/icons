@@ -16,12 +16,10 @@ const COMMON_TARGETS: string[] = [
   "src/template.ts",
   "src/index.ts",
   "dist",
-  // "src/registry.d.ts",
 ];
 
 // Optional per-package extra targets (keys are package directory names)
 const PER_PACKAGE_TARGETS: Record<string, string[]> = {
-  // "icon-lucide": ["some/extra/path"],
 };
 
 type CliOptions = {
@@ -77,7 +75,7 @@ function getPackages(root: string): string[] {
  * - Can use dry run: --dry-run
  * - Only specific packages: --packages=icon-lucide,icon-heroicons
  * - Can add extra target: --targets=src/tmp,icons-cach
- * @returns 
+ * @returns
  */
 async function cleanModules() {
   const { dryRun, targets, packages } = parseArgs(process.argv);

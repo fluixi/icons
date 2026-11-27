@@ -4,17 +4,17 @@
  * Assembles the @fluixi-icons/icons umbrella package from the individual
  * @fluixi-icons/icon-* packages. For each library it produces:
  *
- *   dist/{lib}/index.js      — named SVG string exports (tree-shakeable)
- *   dist/{lib}/index.d.ts    — TypeScript declarations
- *   dist/{lib}/sprite.svg    — SVG sprite sheet
- *   dist/{lib}/manifest.json — icon-id → viewBox map
- *   dist/{lib}/registry.js   — standalone CDN/IIFE bundle for this set
+ *   dist/{lib}/index.js     : named SVG string exports (tree-shakeable)
+ *   dist/{lib}/index.d.ts   : TypeScript declarations
+ *   dist/{lib}/sprite.svg   : SVG sprite sheet
+ *   dist/{lib}/manifest.json: icon-id → viewBox map
+ *   dist/{lib}/registry.js  : standalone CDN/IIFE bundle for this set
  *                              (the ./{lib}/cdn export aliases this same file)
  *
  * Plus combined "all" outputs:
- *   dist/index.js            — all icons from every set (very large)
- *   dist/all/sprite.svg      — all sets merged into one sprite
- *   dist/all/registry.js     — the full fluixi-icons-all.js CDN blob
+ *   dist/index.js           : all icons from every set (very large)
+ *   dist/all/sprite.svg     : all sets merged into one sprite
+ *   dist/all/registry.js    : the full fluixi-icons-all.js CDN blob
  *                              (the ./all/cdn export aliases this same file)
  *
  * Usage:
@@ -34,8 +34,6 @@ const ICONS_DIR  = path.join(ROOT, "packages", "icons");
 const SPRITES    = path.join(ROOT, "sprites");
 const CDN        = path.join(ROOT, "cdn");
 const API_DIST   = path.join(ROOT, "packages", "icons-api", "dist");
-
-// ─── Set definitions ─────────────────────────────────────────────────────────
 
 interface Route { api: string; src: string }
 interface SetDef {
@@ -117,7 +115,7 @@ const SETS: SetDef[] = [
     ],
   },
   {
-    // Our own internal icon set — SVGs committed to the repo, not fetched.
+    // Our own internal icon set: SVGs committed to the repo, not fetched.
     pkg: "icon-internal", cdnName: "fluixi_icon-internal", spriteName: "internal",
     routes: [
       { api: "internal",         src: "" },
@@ -134,8 +132,6 @@ const FILTER = process.env.ICON_SETS
 const activeSets = FILTER
   ? SETS.filter((s) => FILTER.has(s.pkg.replace("icon-", "")))
   : SETS;
-
-// ─── Helpers ─────────────────────────────────────────────────────────────────
 
 function write(filePath: string, content: string): void {
   fs.mkdirSync(path.dirname(filePath), { recursive: true });
@@ -181,13 +177,13 @@ function collectExports(iconsDir: string, subDir: string): IconEntry[] {
 }
 
 /**
- * Write ONE bundled module per route — all of a route's icons as named string
+ * Write one bundled module per route, all of a route's icons as named string
  * exports in a single `index.js`, plus its `.d.ts`. Bundlers tree-shake unused
  * `export const`s (the package sets `sideEffects: false`), so consumers still pay
  * only for what they import, but the package ships ~2 files per route instead of
  * thousands (npm rejects tarballs with too many files).
- *   {apiDir}/index.js    → export const Name = "<svg…>"; …
- *   {apiDir}/index.d.ts  → export declare const Name: string; …
+ *   {apiDir}/index.js    → export const Name = "<svg...>"; ...
+ *   {apiDir}/index.d.ts  → export declare const Name: string; ...
  */
 function writeIconFiles(apiDir: string, icons: IconEntry[]): void {
   fs.mkdirSync(apiDir, { recursive: true });
@@ -207,8 +203,6 @@ function writeIconFiles(apiDir: string, icons: IconEntry[]): void {
   write(path.join(apiDir, "index.d.ts"), dts.join("\n") + "\n");
 }
 
-// ─── Main ────────────────────────────────────────────────────────────────────
-
 fs.mkdirSync(API_DIST, { recursive: true });
 if (FILTER) console.log(`Filtering to: ${[...FILTER].join(", ")}\n`);
 
@@ -222,7 +216,6 @@ for (const set of activeSets) {
   const topApi = set.routes[0].api;       // e.g. "tabler", "lucide"
   const builtRoutes: string[] = [];       // routes that actually produced icons
 
-  // ── SVG string subpath routes ──────────────────────────────────────────────
   for (const route of set.routes) {
     const icons = collectExports(iconsDir, route.src);
     if (icons.length === 0) {
@@ -234,8 +227,7 @@ for (const set of activeSets) {
     builtRoutes.push(route.api);
   }
 
-  // ── Top-level barrel ───────────────────────────────────────────────────────
-  // For multi-variant sets (tabler, heroicons, …) the top-level route is empty,
+  // For multi-variant sets (tabler, heroicons, ...) the top-level route is empty,
   // so synthesize a barrel that re-exports every built variant barrel. This
   // makes `import { TrAccessible } from '@fluixi-icons/icons/tabler'` work.
   const topDirHasOwnIcons = builtRoutes.includes(topApi);
@@ -248,7 +240,6 @@ for (const set of activeSets) {
   }
   rootBarrelRoutes.push(topApi);
 
-  // ── Sprite + manifest ──────────────────────────────────────────────────────
   const spriteApi  = set.routes[0].api; // top-level api subpath for this set
   const spriteSrc  = path.join(SPRITES, `${set.spriteName}-sprite.svg`);
   const manifestSrc = path.join(SPRITES, `${set.spriteName}-manifest.json`);
@@ -264,7 +255,6 @@ for (const set of activeSets) {
     console.log(`  ✓ sprite.svg + manifest.json`);
   }
 
-  // ── CDN / registry per set ────────────────────────────────────────────────
   // One physical file (registry.js). The `./{set}/cdn` and `./{set}/registry`
   // package exports both point at it, so there is no duplicated content.
   const cdnSrc = path.join(CDN, `${set.cdnName}.js`);
@@ -272,10 +262,9 @@ for (const set of activeSets) {
   if (fs.existsSync(cdnSrc)) console.log(`  ✓ registry.js`);
 }
 
-// ── Combined "all" outputs ────────────────────────────────────────────────────
 console.log("\n▸ all (combined)");
 
-// Root barrel — thin re-export of every set's barrel (tree-shakeable; icon
+// Root barrel: thin re-export of every set's barrel (tree-shakeable; icon
 // content lives in the per-icon files, not inlined here).
 const rootJs  = rootBarrelRoutes.map((r) => `export * from './${r}/index.js'`).join("\n");
 write(path.join(API_DIST, "index.js"),   rootJs + "\n");
