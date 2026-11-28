@@ -48,3 +48,6 @@ generate-history.json
 docs/dist/
 docs/public/data/
 docs/src/generated/
+# Written beside the icon packages by the generator; nothing imports them
+packages/icons/*.ts
+packages/icons/*.js
