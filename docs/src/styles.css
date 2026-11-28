@@ -421,3 +421,147 @@ body {
     opacity: 1;
   }
 }
+
+/* Icon browser */
+.fi-browser {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  align-items: flex-start;
+  padding-block: 24px 64px;
+}
+
+.fi-filters {
+  flex: 1 1 220px;
+  max-width: 260px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.fi-filter-title {
+  margin: 12px 0 0;
+  font-family: var(--fi-mono);
+  font-size: 12px;
+  color: var(--fi-muted);
+}
+
+.fi-results {
+  flex: 999 1 520px;
+  min-width: 0;
+}
+
+.fi-results-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+  color: var(--fi-muted);
+  font-size: 14px;
+}
+
+.fi-results-head h1 {
+  margin: 0;
+  font-family: var(--fi-display);
+  font-size: 28px;
+  color: var(--fi-ink);
+}
+
+.fi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
+  gap: 10px;
+}
+
+.fi-grid-cell {
+  block-size: 112px;
+  inline-size: 100%;
+  border-radius: 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 8px;
+  transition: transform 0.15s ease;
+}
+
+.fi-grid-cell:hover {
+  transform: translateY(-2px);
+}
+
+.fi-grid-cell[aria-pressed='true'] {
+  background: var(--fi-tint);
+}
+
+.fi-grid-cell span {
+  font-size: 12px;
+  color: var(--fi-muted);
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.fi-detail {
+  flex: 1 1 320px;
+  max-width: 380px;
+  position: sticky;
+  top: 24px;
+  background: #ffffff;
+  border: 1px solid #dbe5e1;
+  border-radius: 20px;
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.fi-detail h2 {
+  margin: 0;
+  font-family: var(--fi-display);
+  font-size: 24px;
+}
+
+.fi-detail-meta {
+  margin: -8px 0 0;
+  font-size: 14px;
+  color: var(--fi-muted);
+}
+
+.fi-detail-preview {
+  block-size: 180px;
+  border-radius: 16px;
+  background: radial-gradient(circle at 50% 40%, var(--fi-tint), var(--fi-paper));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 28px;
+}
+
+.fi-detail-sizes {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  color: var(--fi-a1);
+}
+
+.fi-detail-code {
+  font-size: 13px;
+  padding: 16px;
+  word-break: break-all;
+}
+
+.fi-empty {
+  color: var(--fi-muted);
+  text-align: center;
+  margin: 40px 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fi-grid-cell {
+    transition: none;
+  }
+}

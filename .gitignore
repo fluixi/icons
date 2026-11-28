@@ -46,3 +46,4 @@ generate-history.json
 
 # The docs site build output
 docs/dist/
+docs/public/data/

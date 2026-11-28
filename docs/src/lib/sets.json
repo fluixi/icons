@@ -1,0 +1,16 @@
+[
+  { "id": "lucide", "name": "Lucide", "license": "ISC", "url": "https://lucide.dev", "styles": "one style" },
+  { "id": "material-symbols", "name": "Material Symbols", "license": "Apache-2.0", "url": "https://fonts.google.com/icons", "styles": "6 styles" },
+  { "id": "tabler", "name": "Tabler Icons", "license": "MIT", "url": "https://tabler.io/icons", "styles": "outline, filled" },
+  { "id": "phosphor", "name": "Phosphor", "license": "MIT", "url": "https://phosphoricons.com", "styles": "6 weights" },
+  { "id": "heroicons", "name": "Heroicons", "license": "MIT", "url": "https://heroicons.com", "styles": "4 sizes" },
+  { "id": "font-awesome", "name": "Font Awesome Free", "license": "CC BY 4.0", "url": "https://fontawesome.com", "styles": "solid, regular, brands" },
+  { "id": "bootstrap", "name": "Bootstrap Icons", "license": "MIT", "url": "https://icons.getbootstrap.com", "styles": "one style" },
+  { "id": "remix", "name": "Remix Icon", "license": "Apache-2.0", "url": "https://remixicon.com", "styles": "v4.8.0" },
+  { "id": "iconoir", "name": "Iconoir", "license": "MIT", "url": "https://iconoir.com", "styles": "regular, solid" },
+  { "id": "material-design", "name": "Material Design", "license": "Apache-2.0", "url": "https://fonts.google.com/icons", "styles": "5 styles" },
+  { "id": "octicons", "name": "Octicons", "license": "MIT", "url": "https://primer.style/octicons", "styles": "16px, 24px" },
+  { "id": "radix", "name": "Radix Icons", "license": "MIT", "url": "https://www.radix-ui.com/icons", "styles": "15px grid" },
+  { "id": "simple-icons", "name": "Simple Icons", "license": "CC0-1.0", "url": "https://simpleicons.org", "styles": "3,472 brands" },
+  { "id": "flags", "name": "flag-icons", "license": "MIT", "url": "https://flagicons.lipis.dev", "styles": "271 flags, 4:3 and 1:1" }
+]
