@@ -1,34 +1,42 @@
-import { onMount } from '@fluixi/core';
-import { useSearchParams } from '@fluixi/start/router';
-import { seo } from '@fluixi/start/head';
-import { Button } from '@fluixi-ui/button';
-import { Input } from '@fluixi-ui/input';
-import { ToggleGroup, ToggleGroupItem } from '@fluixi-ui/toggle-group';
-import { useAppearance } from '@fluixi-ui/theme';
-import { register } from '@fluixi-icons/elements';
-import { LuSearch } from '@fluixi-icons/jsx/lucide';
-import { SiteHeader } from '../site-header.js';
-import { loadIndex, loadRoute, type IconEntry, type IconIndex } from '../lib/icon-data.js';
-import { snippets, SNIPPET_KINDS, type SnippetKind } from '../lib/snippets.js';
+import { onMount } from "@fluixi/core";
+import { useSearchParams } from "@fluixi/start/router";
+import { seo } from "@fluixi/start/head";
+import { Button } from "@fluixi-ui/button";
+import { Input } from "@fluixi-ui/input";
+import { ToggleGroup, ToggleGroupItem } from "@fluixi-ui/toggle-group";
+import { useAppearance } from "@fluixi-ui/theme";
+import { register } from "@fluixi-icons/elements";
+import { LuSearch } from "@fluixi-icons/jsx/lucide";
+import { SiteHeader } from "../site-header.js";
+import {
+  loadIndex,
+  loadRoute,
+  type IconEntry,
+  type IconIndex,
+} from "../lib/icon-data.js";
+import { snippets, SNIPPET_KINDS, type SnippetKind } from "../lib/snippets.js";
 
 const PAGE = 240;
-const SIZES = ['20', '24', '32'] as const;
+const SIZES = ["20", "24", "32"] as const;
 
 export default function IconsPage() {
-  seo({ title: 'Icons · Fluixi Icons', description: 'Search 69,653 open-source icons from fourteen sets.' });
+  seo({
+    title: "Icons · Fluixi Icons",
+    description: "Search 69,653 open-source icons from fourteen sets.",
+  });
   const appearance = useAppearance();
   const accent = () => appearance.accent.value();
   const [params, setParams] = useSearchParams();
-  const query = $memo(() => params().q ?? '');
-  const set = $memo(() => params().set ?? '');
+  const query = $memo(() => params().q ?? "");
+  const set = $memo(() => params().set ?? "");
 
   const index = $signal<IconIndex | null>(null);
   const svgs = $signal<Record<string, string>>({});
   const loaded = $signal<ReadonlySet<number>>(new Set());
   const limit = $signal(PAGE);
-  const size = $signal<string>('24');
+  const size = $signal<string>("24");
   const selected = $signal<IconEntry | null>(null);
-  const kind = $signal<SnippetKind>('JSX');
+  const kind = $signal<SnippetKind>("JSX");
 
   onMount(() => {
     loadIndex().then((data) => index.set(data));
@@ -40,7 +48,10 @@ export default function IconsPage() {
     const words = query().toLowerCase().split(/\s+/).filter(Boolean);
     return data.icons.filter((icon) => {
       if (set() && icon.set !== set()) return false;
-      return words.every((word) => icon.tag.includes(word) || icon.name.toLowerCase().includes(word));
+      return words.every(
+        (word) =>
+          icon.tag.includes(word) || icon.name.toLowerCase().includes(word),
+      );
     });
   });
   const visible = $memo(() => results().slice(0, limit()));
@@ -66,10 +77,12 @@ export default function IconsPage() {
   };
   const pickSet = (value: string) => {
     limit.set(PAGE);
-    setParams({ set: value && value !== 'all' ? value : null });
+    setParams({ set: value && value !== "all" ? value : null });
   };
 
-  const setName = $memo(() => index()?.sets.find((s) => s.id === set())?.name ?? 'All icons');
+  const setName = $memo(
+    () => index()?.sets.find((s) => s.id === set())?.name ?? "All icons",
+  );
   const info = $memo(() => {
     const icon = selected();
     const data = index();
@@ -77,7 +90,7 @@ export default function IconsPage() {
   });
   const code = $memo(() => {
     const icon = selected();
-    return icon ? snippets(icon, svgs()[icon.tag] ?? '')[kind()] : '';
+    return icon ? snippets(icon, svgs()[icon.tag] ?? "")[kind()] : "";
   });
 
   const copy = () => navigator.clipboard?.writeText(code());
@@ -85,8 +98,8 @@ export default function IconsPage() {
     const icon = selected();
     const svg = icon && svgs()[icon.tag];
     if (!icon || !svg) return;
-    const url = URL.createObjectURL(new Blob([svg], { type: 'image/svg+xml' }));
-    const link = document.createElement('a');
+    const url = URL.createObjectURL(new Blob([svg], { type: "image/svg+xml" }));
+    const link = document.createElement("a");
     link.href = url;
     link.download = `${icon.tag}.svg`;
     link.click();
@@ -94,7 +107,7 @@ export default function IconsPage() {
   };
 
   return (
-    <div data-theme="light" data-accent={accent()}>
+    <div class="fi-browser-page" data-theme="light" data-accent={accent()}>
       <SiteHeader />
       <div class="fi-browser fi-wrap">
         <aside class="fi-filters" aria-label="Filters">
@@ -103,53 +116,90 @@ export default function IconsPage() {
             aria-label="Search icons"
             placeholder="Search 69,653 icons"
             value={query()}
-            onInput={(event: InputEvent) => search((event.currentTarget as HTMLInputElement).value)}
+            onInput={(event: InputEvent) =>
+              search((event.currentTarget as HTMLInputElement).value)
+            }
             leading={<LuSearch size={18} aria-hidden="true" />}
           />
           <p class="fi-filter-title">SET</p>
-          <ToggleGroup type="single" orientation="vertical" aria-label="Icon set" value={set() || 'all'} onChange={pickSet}>
+          <ToggleGroup
+            type="single"
+            orientation="vertical"
+            aria-label="Icon set"
+            value={set() || "all"}
+            onChange={pickSet}
+          >
             <ToggleGroupItem value="all">All sets</ToggleGroupItem>
-            <For each={index()?.sets ?? []}>{(s) => <ToggleGroupItem value={s.id}>{s.name}</ToggleGroupItem>}</For>
+            <For each={index()?.sets ?? []}>
+              {(s) => <ToggleGroupItem value={s.id}>{s.name}</ToggleGroupItem>}
+            </For>
           </ToggleGroup>
           <p class="fi-filter-title">PREVIEW</p>
-          <ToggleGroup type="single" aria-label="Preview size" value={size()} onChange={(value: string) => value && size.set(value)}>
-            <For each={SIZES}>{(value) => <ToggleGroupItem value={value}>{value}</ToggleGroupItem>}</For>
+          <ToggleGroup
+            type="single"
+            aria-label="Preview size"
+            value={size()}
+            onChange={(value: string) => value && size.set(value)}
+          >
+            <For each={SIZES}>
+              {(value) => (
+                <ToggleGroupItem value={value}>{value}</ToggleGroupItem>
+              )}
+            </For>
           </ToggleGroup>
         </aside>
 
         <main class="fi-results">
           <div class="fi-results-head">
             <h1>{setName()}</h1>
-            <span>{index() ? `${results().length.toLocaleString('en-US')} icons` : 'Loading icons'}</span>
+            <span>
+              {index()
+                ? `${results().length.toLocaleString("en-US")} icons`
+                : "Loading icons"}
+            </span>
           </div>
-          <div class="fi-grid">
-            <For each={visible()} by={(icon) => icon.tag}>
-              {(icon) => (
+          <div class="fi-results-scroll">
+            <div class="fi-grid">
+              <For each={visible()} by={(icon) => icon.tag}>
+                {(icon) => (
+                  <Button
+                    variant="outline"
+                    class="fi-grid-cell"
+                    aria-label={icon().name}
+                    aria-pressed={selected()?.tag === icon().tag}
+                    onPress={() => selected.set(icon())}
+                  >
+                    <flx-icon name={icon().tag} size={size()} />
+                    <span>{icon().tag}</span>
+                  </Button>
+                )}
+              </For>
+            </div>
+            <Show when={index() && results().length === 0}>
+              <p class="fi-empty">
+                No icon matches “{query()}”. Try another word, or another set.
+              </p>
+            </Show>
+            <Show when={results().length > limit()}>
+              <div style="display:flex;justify-content:center;margin-top:24px">
                 <Button
                   variant="outline"
-                  class="fi-grid-cell"
-                  aria-label={icon().name}
-                  aria-pressed={selected()?.tag === icon().tag}
-                  onPress={() => selected.set(icon())}
+                  onPress={() => limit.set(limit() + PAGE)}
                 >
-                  <flx-icon name={icon().tag} size={size()} />
-                  <span>{icon().tag}</span>
+                  Show more
                 </Button>
-              )}
-            </For>
+              </div>
+            </Show>
           </div>
-          <Show when={index() && results().length === 0}>
-            <p class="fi-empty">No icon matches “{query()}”. Try another word, or another set.</p>
-          </Show>
-          <Show when={results().length > limit()}>
-            <div style="display:flex;justify-content:center;margin-top:24px">
-              <Button variant="outline" onPress={() => limit.set(limit() + PAGE)}>Show more</Button>
-            </div>
-          </Show>
         </main>
 
         <aside class="fi-detail" aria-label="Selected icon">
-          <Show when={selected()} fallback={<p class="fi-empty">Pick an icon to see how to use it.</p>}>
+          <Show
+            when={selected()}
+            fallback={
+              <p class="fi-empty">Pick an icon to see how to use it.</p>
+            }
+          >
             {(icon) => (
               <>
                 <div class="fi-detail-preview">
@@ -163,13 +213,26 @@ export default function IconsPage() {
                 <p class="fi-detail-meta">
                   {info()?.name} · {info()?.license}
                 </p>
-                <ToggleGroup type="single" aria-label="Copy as" value={kind()} onChange={(value: string) => value && kind.set(value as SnippetKind)}>
-                  <For each={SNIPPET_KINDS}>{(value) => <ToggleGroupItem value={value}>{value}</ToggleGroupItem>}</For>
+                <ToggleGroup
+                  type="single"
+                  aria-label="Copy as"
+                  value={kind()}
+                  onChange={(value: string) =>
+                    value && kind.set(value as SnippetKind)
+                  }
+                >
+                  <For each={SNIPPET_KINDS}>
+                    {(value) => (
+                      <ToggleGroupItem value={value}>{value}</ToggleGroupItem>
+                    )}
+                  </For>
                 </ToggleGroup>
                 <pre class="fi-code fi-detail-code">{code()}</pre>
                 <div style="display:flex;gap:8px">
                   <Button onPress={copy}>Copy</Button>
-                  <Button variant="outline" onPress={download}>Download SVG</Button>
+                  <Button variant="outline" onPress={download}>
+                    Download SVG
+                  </Button>
                 </div>
               </>
             )}
