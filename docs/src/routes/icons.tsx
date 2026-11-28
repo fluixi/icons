@@ -193,7 +193,7 @@ export default function IconsPage() {
           </div>
         </main>
 
-        <aside class="fi-detail" aria-label="Selected icon">
+        <aside class="fi-detail" aria-label="Selected icon" data-open={selected() ? '' : undefined}>
           <Show
             when={selected()}
             fallback={
@@ -209,7 +209,10 @@ export default function IconsPage() {
                     <flx-icon name={icon.tag} size="20" />
                   </div>
                 </div>
-                <h2>{icon.name}</h2>
+                <div class="fi-detail-head">
+                  <h2>{icon.name}</h2>
+                  <Button variant="ghost" size="sm" class="fi-detail-close" aria-label="Close" onPress={() => selected.set(null)}>×</Button>
+                </div>
                 <p class="fi-detail-meta">
                   {info()?.name} · {info()?.license}
                 </p>
