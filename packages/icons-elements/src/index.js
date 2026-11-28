@@ -48,6 +48,15 @@ class IconElement extends BaseElement {
   }
 
   connectedCallback() {
+    // A property set before the element was defined is an own property hiding the accessor:
+    // apply it through the accessor, so it reaches the attribute.
+    for (const key of ["name", "size", "label"]) {
+      if (Object.prototype.hasOwnProperty.call(this, key)) {
+        const value = this[key];
+        delete this[key];
+        this[key] = value;
+      }
+    }
     // Markup from renderIcon is already drawn: keep it until an attribute changes.
     if (this.firstElementChild instanceof SVGElement && this._key === undefined) {
       this._key = this._renderKey();

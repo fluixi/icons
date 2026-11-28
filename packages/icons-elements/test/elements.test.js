@@ -107,6 +107,19 @@ describe("properties", () => {
   });
 });
 
+describe("defined after use", () => {
+  it("applies properties set before the element was defined", () => {
+    const i = icon();
+    const host = document.createElement(i.tag);
+    host.size = 40;
+    host.label = "Late";
+    document.body.append(host);
+    defineIcons(i);
+    expect(host.querySelector("svg").getAttribute("width")).toBe("40");
+    expect(host.querySelector("svg").getAttribute("aria-label")).toBe("Late");
+  });
+});
+
 describe("renderIcon", () => {
   it("returns markup the element keeps when it is defined", () => {
     const i = icon();
