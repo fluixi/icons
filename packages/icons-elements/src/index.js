@@ -27,6 +27,26 @@ function svgMarkup(svg, size = "1em", label) {
 class IconElement extends BaseElement {
   static observedAttributes = ["size", "label"];
 
+  // Each option is a property mirroring its attribute: frameworks that set properties on custom
+  // elements (Fluixi JSX, Lit) reach the attribute the element reads.
+  get size() {
+    return this.getAttribute("size");
+  }
+  set size(value) {
+    this._reflect("size", value);
+  }
+  get label() {
+    return this.getAttribute("label");
+  }
+  set label(value) {
+    this._reflect("label", value);
+  }
+
+  _reflect(name, value) {
+    if (value == null || value === false) this.removeAttribute(name);
+    else this.setAttribute(name, String(value));
+  }
+
   connectedCallback() {
     // Markup from renderIcon is already drawn: keep it until an attribute changes.
     if (this.firstElementChild instanceof SVGElement && this._key === undefined) {
@@ -63,6 +83,13 @@ class IconElement extends BaseElement {
 
 class FlxIconElement extends IconElement {
   static observedAttributes = ["name", "size", "label"];
+
+  get name() {
+    return this.getAttribute("name");
+  }
+  set name(value) {
+    this._reflect("name", value);
+  }
 
   get iconSvg() {
     return registry.get(this.getAttribute("name") ?? "");

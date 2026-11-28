@@ -89,6 +89,24 @@ describe("<flx-icon>", () => {
   });
 });
 
+describe("properties", () => {
+  it("mirrors name, size and label to the attributes the element reads", () => {
+    const a = icon();
+    register(a);
+    const host = document.createElement("flx-icon");
+    host.name = a.tag;
+    host.size = 32;
+    host.label = "Home";
+    document.body.append(host);
+    expect(host.getAttribute("name")).toBe(a.tag);
+    expect(host.querySelector("svg").getAttribute("width")).toBe("32");
+    expect(host.querySelector("svg").getAttribute("aria-label")).toBe("Home");
+    host.label = null;
+    expect(host.hasAttribute("label")).toBe(false);
+    expect(host.querySelector("svg").getAttribute("aria-hidden")).toBe("true");
+  });
+});
+
 describe("renderIcon", () => {
   it("returns markup the element keeps when it is defined", () => {
     const i = icon();
