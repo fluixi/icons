@@ -6,8 +6,9 @@ import { Input } from '@fluixi-ui/input';
 import { ToggleGroup, ToggleGroupItem } from '@fluixi-ui/toggle-group';
 import { useAppearance } from '@fluixi-ui/theme';
 import { SiteHeader } from '../site-header.js';
+import { SetTiles } from '../set-tiles.js';
 import { paths } from '../lib/paths.js';
-import { DEMO, DEMO_SETS, MARQUEE, SETS, VOICES, type DemoSet, LuSearch, LuStar, LuZap, LuHeart, LuCloud } from '../home/icons.js';
+import { DEMO, DEMO_SETS, MARQUEE, VOICES, type DemoSet, LuSearch, LuStar, LuZap, LuHeart, LuCloud } from '../home/icons.js';
 
 const TOTAL = '69,653';
 const NAV_LABELS = ['Home', 'Projects', 'Calendar', 'Messages', 'Media', 'Settings'];
@@ -201,19 +202,7 @@ export default function Home() {
       <section class="fi-wrap" style="padding-block:104px">
         <p class="fi-eyebrow">FOURTEEN SETS</p>
         <h2 class="fi-h2">Open source, licensed per set.</h2>
-        <div class="fi-sets">
-          <For each={SETS}>
-            {(set) => (
-              <Link href={paths.set(set.id)} class="fi-set" style={`background:${set.tint}`}>
-                <div class="fi-set-icons" style={`color:${set.ink}`}>
-                  <Dynamic component={set.Icon} size={30} aria-hidden="true" />
-                </div>
-                <h3>{set.name}</h3>
-                <p>{set.meta}</p>
-              </Link>
-            )}
-          </For>
-        </div>
+        <SetTiles />
       </section>
 
       <section class="fi-wrap" style="padding-bottom:112px">

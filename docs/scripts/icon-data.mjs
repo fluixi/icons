@@ -1,6 +1,8 @@
 // Writes the icon browser's data into public/data, read by the page in the browser:
 //   icons.json           every icon: export name, tag, set and variant, without its SVG
 //   svg/<route>.json     the SVGs of one route by tag, fetched when the route is first shown
+//   samples/<set>.json   48 icons of a set for its page
+// and src/generated/set-stats.json, the icon count of each set and variant.
 // Built from @fluixi-icons/elements, whose route modules hold each icon's tag and SVG.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -51,4 +53,23 @@ const index = {
   icons,
 };
 fs.writeFileSync(path.join(out, 'icons.json'), JSON.stringify(index));
+
+// Per set, for its page: icons per variant, and a first screen of icons with their SVGs.
+const stats = {};
+fs.mkdirSync(path.join(out, 'samples'), { recursive: true });
+for (const { id } of sets) {
+  const own = index.routes.map((route, r) => ({ ...route, r })).filter((route) => route.set === id);
+  const counts = own.map((route) => ({ variant: route.variant, count: icons.filter((icon) => icon[2] === route.r).length }));
+  stats[id] = { total: counts.reduce((sum, { count }) => sum + count, 0), variants: counts };
+  const first = own[0];
+  if (!first) continue;
+  const svgs = JSON.parse(fs.readFileSync(path.join(out, 'svg', first.file), 'utf8'));
+  // Spread across the alphabet: the first icons of a set are often all digits or arrows.
+  const all = Object.entries(svgs);
+  const step = Math.max(1, Math.floor(all.length / 48));
+  const sample = Object.fromEntries(all.filter((_, i) => i % step === 0).slice(0, 48));
+  fs.writeFileSync(path.join(out, 'samples', `${id}.json`), JSON.stringify(sample));
+}
+fs.mkdirSync(path.join(here, '..', 'src', 'generated'), { recursive: true });
+fs.writeFileSync(path.join(here, '..', 'src', 'generated', 'set-stats.json'), JSON.stringify(stats, null, 2) + '\n');
 console.log(`icon data: ${icons.length} icons in ${routes.length} routes`);

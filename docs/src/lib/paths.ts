@@ -4,6 +4,7 @@ export const paths = {
   icons: (query?: string) => (query ? `/icons?q=${encodeURIComponent(query)}` : '/icons'),
   guides: () => '/guides',
   sets: () => '/sets',
+  setIcons: (id: string) => `/icons?set=${encodeURIComponent(id)}`,
   set: (id: string) => `/sets/${id}`,
   github: 'https://github.com/fluixi/icons',
   fluixi: 'https://fluixi.com',
