@@ -1,7 +1,7 @@
 {
   "name": "@fluixi-icons/icon-octicons",
   "description": "GitHub Octicons as SVG data, 16px and 24px",
-  "version": "0.0.4",
+  "version": "0.0.5",
   "license": "MIT",
   "private": false,
   "publishConfig": {

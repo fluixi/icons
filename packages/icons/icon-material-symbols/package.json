@@ -1,7 +1,7 @@
 {
   "name": "@fluixi-icons/icon-material-symbols",
   "description": "Material Symbols SVG data, outlined, rounded and sharp, default and filled",
-  "version": "0.0.4",
+  "version": "0.0.5",
   "license": "MIT",
   "private": false,
   "publishConfig": {
