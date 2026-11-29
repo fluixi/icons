@@ -764,6 +764,17 @@ body {
     flex: none;
     inline-size: 100%;
   }
+  /* The header scrolls away; the filters then hold at the top while the icons scroll under. */
+  .fi-filters {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    gap: 8px;
+    margin-inline: -16px;
+    padding: 12px 16px;
+    background: var(--fi-paper);
+    border-bottom: 1px solid color-mix(in oklab, var(--fi-ink) 10%, transparent);
+  }
   .fi-filters [role='group'][data-orientation='vertical'] {
     flex-direction: row;
     flex-wrap: nowrap;
