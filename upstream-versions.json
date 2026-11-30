@@ -4,13 +4,13 @@
   "icon-font-awesome": "7.3.1",
   "icon-heroicons": "v2.2.0",
   "icon-iconoir": "v7.12.2",
-  "icon-lucide": "1.82.0",
+  "icon-lucide": "1.84.0",
   "icon-material-design": "10ecc14790612ca8fd164e3f4ffe9c16fc50d5b7",
   "icon-material-symbols": "10ecc14790612ca8fd164e3f4ffe9c16fc50d5b7",
   "icon-octicons": "@primer/octicons@19.43.0",
   "icon-phosphor": "v2.0.8",
   "icon-radix": "112af91ad275a63c3a29b0da2588342af74ef9bf",
   "icon-remix": "v4.8.0",
-  "icon-simple-icons": "16.38.1",
-  "icon-tabler": "v3.53.0"
+  "icon-simple-icons": "16.39.0",
+  "icon-tabler": "v3.54.0"
 }
