@@ -31,7 +31,8 @@ const ROOT       = path.resolve(__dirname, "..");
 const ICONS_DIR  = path.join(ROOT, "packages", "icons");
 const SPRITES    = path.join(ROOT, "sprites");
 const CDN        = path.join(ROOT, "cdn");
-const API_DIST   = path.join(ROOT, "packages", "icons-api", "dist");
+const API_DIR    = path.join(ROOT, "packages", "icons-api");
+const API_DIST   = path.join(API_DIR, "dist");
 
 interface Route { api: string; src: string }
 interface SetDef {
@@ -302,4 +303,27 @@ console.log(`  ✓ index.js: root barrel re-exporting ${rootBarrelRoutes.length}
 write(path.join(API_DIST, "all", "manifest.json"), JSON.stringify(allManifest, null, 2) + "\n");
 console.log(`  ✓ all/manifest.json (${Object.keys(allManifest).length} sets)`);
 
+writeExportsMap();
 console.log(`\n✅ @fluixi-icons/icons built — output: ${path.relative(ROOT, API_DIST)}/`);
+
+// From the full set list, not from what a filtered build wrote: the routes are static.
+function writeExportsMap(): void {
+  const pkgPath = path.join(API_DIR, "package.json");
+  const pkg = JSON.parse(fs.readFileSync(pkgPath, "utf8"));
+  const exports: Record<string, unknown> = {
+    ".": { types: "./dist/index.d.ts", import: "./dist/index.js" },
+    "./all/manifest.json": "./dist/all/manifest.json",
+  };
+  for (const { routes } of SETS) {
+    const top = routes[0].api;
+    exports[`./${top}/sprite.svg`] = `./dist/${top}/sprite.svg`;
+    exports[`./${top}/manifest.json`] = `./dist/${top}/manifest.json`;
+    exports[`./${top}/registry`] = `./dist/${top}/registry.js`;
+    exports[`./${top}/cdn`] = `./dist/${top}/registry.js`;
+    for (const { api } of routes) {
+      exports[`./${api}`] = { types: `./dist/${api}/index.d.ts`, import: `./dist/${api}/index.js` };
+    }
+  }
+  pkg.exports = exports;
+  fs.writeFileSync(pkgPath, JSON.stringify(pkg, null, 2) + "\n");
+}

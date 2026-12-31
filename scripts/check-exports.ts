@@ -3,6 +3,8 @@
  * publish the export and consumers would get a module-not-found at import time.
  * With ICON_SETS set, only the routes of those sets (and the shared root entries)
  * are checked, matching what a partial build produces.
+ *
+ * Also fails when an umbrella package holds a set that no export leads to.
  */
 import fs from "node:fs";
 import path from "node:path";
@@ -25,11 +27,30 @@ function targets(value: unknown): string[] {
   return [];
 }
 
+/** The folders under `dir` with a module, such as `flags` and `flags/4x3`. */
+function builtRoutes(dir: string, route = ""): string[] {
+  const here = path.join(dir, route);
+  if (!fs.existsSync(here)) return [];
+  return fs.readdirSync(here, { withFileTypes: true })
+    .filter((e) => e.isDirectory())
+    .flatMap(({ name }) => {
+      const inner = route ? `${route}/${name}` : name;
+      return [...(fs.existsSync(path.join(dir, inner, "index.js")) ? [inner] : []), ...builtRoutes(dir, inner)];
+    });
+}
+
 let missing = 0;
 for (const dir of [...UMBRELLAS, ...DATA]) {
   const pkg = JSON.parse(fs.readFileSync(path.join(ROOT, dir, "package.json"), "utf8"));
   const entries: [string, unknown][] = Object.entries<unknown>(pkg.exports ?? {});
   for (const field of ["main", "module", "types"]) if (pkg[field]) entries.push([field, pkg[field]]);
+  if (UMBRELLAS.includes(dir)) {
+    for (const route of builtRoutes(path.join(ROOT, dir, "dist"))) {
+      if (pkg.exports?.[`./${route}`]) continue;
+      console.error(`  ${pkg.name} has no export for "./${route}"`);
+      missing++;
+    }
+  }
   for (const [key, value] of entries) {
     const route = key.replace(/^\.\/?/, "").split("/")[0];
     const umbrella = UMBRELLAS.includes(dir);
@@ -44,7 +65,7 @@ for (const dir of [...UMBRELLAS, ...DATA]) {
 }
 
 if (missing) {
-  console.error(`\n${missing} export target(s) missing`);
+  console.error(`\n${missing} export(s) missing`);
   process.exit(1);
 }
 console.log("All export targets exist.");
