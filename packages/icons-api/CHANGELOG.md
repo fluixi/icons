@@ -1,5 +1,16 @@
 # @fluixi/icons
 
+## 0.0.6
+
+### Patch Changes
+
+- c69c98c: `@fluixi-icons/icons` now supports subpath imports for flags, material-symbols, octicons, radix, simple-icons, and their variants, such as `@fluixi-icons/icons/flags/4x3`.
+- d02cbc9: - Update Lucide Icons from 1.82.0 to 1.97.0.
+  - Update Tabler Icons from v3.53.0 to v3.65.0.
+  - Update Simple Icons from 16.38.1 to 16.42.0.
+  - Update flag-icons from v7.6.0 to v7.10.0.
+  - Update Octicons from @primer/octicons@19.43.0 to @primer/octicons@19.44.0.
+
 ## 0.0.5
 
 ### Patch Changes
