@@ -5,6 +5,8 @@ on:
     branches: [main]
   pull_request:
     branches: [main]
+  # Started by upstream.yml for the pull request it opens.
+  workflow_dispatch:
 
 permissions:
   contents: read
