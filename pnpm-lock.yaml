@@ -10,22 +10,22 @@ importers:
     devDependencies:
       '@changesets/cli':
         specifier: ^2.31.0
-        version: 2.31.0(@types/node@24.7.0)
+        version: 2.31.1(@types/node@24.7.0)
       '@rollup/plugin-commonjs':
         specifier: ^28.0.6
-        version: 28.0.6(rollup@4.52.4)
+        version: 28.0.6(rollup@4.71.1)
       '@rollup/plugin-json':
         specifier: ^6.1.0
-        version: 6.1.0(rollup@4.52.4)
+        version: 6.1.0(rollup@4.71.1)
       '@rollup/plugin-node-resolve':
         specifier: ^16.0.2
-        version: 16.0.2(rollup@4.52.4)
+        version: 16.0.2(rollup@4.71.1)
       '@rollup/plugin-terser':
-        specifier: ^0.4.4
-        version: 0.4.4(rollup@4.52.4)
+        specifier: ^1.1.0
+        version: 1.1.0(rollup@4.71.1)
       '@rollup/plugin-typescript':
         specifier: ^12.1.4
-        version: 12.1.4(rollup@4.52.4)(tslib@2.8.1)(typescript@5.9.3)
+        version: 12.1.4(rollup@4.71.1)(tslib@2.8.1)(typescript@5.9.3)
       '@types/node':
         specifier: ^24.7.0
         version: 24.7.0
@@ -33,14 +33,14 @@ importers:
         specifier: ^19.0.0
         version: 19.2.16
       '@xmldom/xmldom':
-        specifier: ^0.8.11
-        version: 0.8.11
+        specifier: ^0.8.15
+        version: 0.8.15
       fast-glob:
         specifier: ^3.3.3
         version: 3.3.3
       jsdom:
-        specifier: ^26.1.0
-        version: 26.1.0
+        specifier: ^29.1.1
+        version: 29.1.1
       picocolors:
         specifier: ^1.1.1
         version: 1.1.1
@@ -48,14 +48,14 @@ importers:
         specifier: ^3.6.2
         version: 3.6.2
       rollup:
-        specifier: ^4.52.4
-        version: 4.52.4
+        specifier: ^4.71.1
+        version: 4.71.1
       rollup-plugin-dts:
         specifier: ^6.2.3
-        version: 6.2.3(rollup@4.52.4)(typescript@5.9.3)
+        version: 6.2.3(rollup@4.71.1)(typescript@5.9.3)
       svgo:
-        specifier: ^3.1.0
-        version: 3.3.2
+        specifier: ^3.3.5
+        version: 3.3.5
       tsx:
         specifier: ^4.20.6
         version: 4.20.6
@@ -63,8 +63,8 @@ importers:
         specifier: ^5.9.3
         version: 5.9.3
       vitest:
-        specifier: ^3.2.7
-        version: 3.2.7(@types/node@24.7.0)(jsdom@26.1.0)(lightningcss@1.33.0)(terser@5.44.0)(tsx@4.20.6)
+        specifier: ^5.1.2
+        version: 5.1.2(@types/node@24.7.0)(jsdom@29.1.1)(vite@8.4.0(@types/node@24.7.0)(esbuild@0.28.2)(terser@5.51.4)(tsx@4.20.6))
 
   docs:
     dependencies:
@@ -79,31 +79,31 @@ importers:
         version: link:../packages/icons-jsx
       '@fluixi-ui/appearance':
         specifier: alpha
-        version: 0.1.0-alpha.10(@babel/parser@7.29.15)(@fluixi/core@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/head@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/jsx@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114)(@fluixi/router@1.0.0-alpha.114)(@fluixi/server@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/head@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/storage@1.0.0-alpha.114))(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114)(vite@8.4.0(@types/node@24.7.0)(esbuild@0.28.2)(terser@5.44.0)(tsx@4.20.6))
+        version: 0.1.0-alpha.10(@babel/parser@7.29.15)(@fluixi/core@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/head@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/jsx@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114)(@fluixi/router@1.0.0-alpha.114)(@fluixi/server@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/head@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/storage@1.0.0-alpha.114))(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114)(vite@8.4.0(@types/node@24.7.0)(esbuild@0.28.2)(terser@5.51.4)(tsx@4.20.6))
       '@fluixi-ui/button':
         specifier: alpha
-        version: 0.2.0-alpha.26(@babel/parser@7.29.15)(@fluixi/core@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/head@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/jsx@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114)(@fluixi/router@1.0.0-alpha.114)(@fluixi/server@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/head@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/storage@1.0.0-alpha.114))(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114)(vite@8.4.0(@types/node@24.7.0)(esbuild@0.28.2)(terser@5.44.0)(tsx@4.20.6))
+        version: 0.2.0-alpha.26(@babel/parser@7.29.15)(@fluixi/core@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/head@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/jsx@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114)(@fluixi/router@1.0.0-alpha.114)(@fluixi/server@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/head@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/storage@1.0.0-alpha.114))(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114)(vite@8.4.0(@types/node@24.7.0)(esbuild@0.28.2)(terser@5.51.4)(tsx@4.20.6))
       '@fluixi-ui/input':
         specifier: alpha
-        version: 0.2.0-alpha.26(@babel/parser@7.29.15)(@fluixi/core@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/head@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/jsx@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114)(@fluixi/router@1.0.0-alpha.114)(@fluixi/server@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/head@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/storage@1.0.0-alpha.114))(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114)(vite@8.4.0(@types/node@24.7.0)(esbuild@0.28.2)(terser@5.44.0)(tsx@4.20.6))
+        version: 0.2.0-alpha.26(@babel/parser@7.29.15)(@fluixi/core@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/head@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/jsx@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114)(@fluixi/router@1.0.0-alpha.114)(@fluixi/server@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/head@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/storage@1.0.0-alpha.114))(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114)(vite@8.4.0(@types/node@24.7.0)(esbuild@0.28.2)(terser@5.51.4)(tsx@4.20.6))
       '@fluixi-ui/layout':
         specifier: alpha
-        version: 0.1.0-alpha.18(@babel/parser@7.29.15)(@fluixi/core@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/head@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/jsx@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114)(@fluixi/router@1.0.0-alpha.114)(@fluixi/server@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/head@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/storage@1.0.0-alpha.114))(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114)(vite@8.4.0(@types/node@24.7.0)(esbuild@0.28.2)(terser@5.44.0)(tsx@4.20.6))
+        version: 0.1.0-alpha.18(@babel/parser@7.29.15)(@fluixi/core@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/head@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/jsx@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114)(@fluixi/router@1.0.0-alpha.114)(@fluixi/server@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/head@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/storage@1.0.0-alpha.114))(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114)(vite@8.4.0(@types/node@24.7.0)(esbuild@0.28.2)(terser@5.51.4)(tsx@4.20.6))
       '@fluixi-ui/styles':
         specifier: alpha
-        version: 0.1.0-alpha.9(@babel/parser@7.29.15)(@fluixi/core@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/head@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/jsx@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114)(@fluixi/router@1.0.0-alpha.114)(@fluixi/server@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/head@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/storage@1.0.0-alpha.114))(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114)(vite@8.4.0(@types/node@24.7.0)(esbuild@0.28.2)(terser@5.44.0)(tsx@4.20.6))
+        version: 0.1.0-alpha.9(@babel/parser@7.29.15)(@fluixi/core@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/head@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/jsx@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114)(@fluixi/router@1.0.0-alpha.114)(@fluixi/server@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/head@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/storage@1.0.0-alpha.114))(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114)(vite@8.4.0(@types/node@24.7.0)(esbuild@0.28.2)(terser@5.51.4)(tsx@4.20.6))
       '@fluixi-ui/theme':
         specifier: alpha
         version: 0.1.0-alpha.20(@fluixi/core@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/head@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/jsx@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114)(@fluixi/router@1.0.0-alpha.114)(@fluixi/server@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/head@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/storage@1.0.0-alpha.114))(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114)
       '@fluixi-ui/toggle-group':
         specifier: alpha
-        version: 0.2.0-alpha.26(@babel/parser@7.29.15)(@fluixi/core@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/head@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/jsx@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114)(@fluixi/router@1.0.0-alpha.114)(@fluixi/server@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/head@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/storage@1.0.0-alpha.114))(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114)(vite@8.4.0(@types/node@24.7.0)(esbuild@0.28.2)(terser@5.44.0)(tsx@4.20.6))
+        version: 0.2.0-alpha.26(@babel/parser@7.29.15)(@fluixi/core@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/head@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/jsx@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114)(@fluixi/router@1.0.0-alpha.114)(@fluixi/server@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/head@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/storage@1.0.0-alpha.114))(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114)(vite@8.4.0(@types/node@24.7.0)(esbuild@0.28.2)(terser@5.51.4)(tsx@4.20.6))
       '@fluixi-ui/tokens':
         specifier: alpha
         version: 0.4.0-alpha.25(@fluixi/core@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/head@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/jsx@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114)(@fluixi/router@1.0.0-alpha.114)(@fluixi/server@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/head@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/storage@1.0.0-alpha.114))(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114)
       '@fluixi/cli':
         specifier: alpha
-        version: 1.0.0-alpha.114(f1e7f476552626e880f623d3ef29b10b)
+        version: 1.0.0-alpha.114(28b01e30eab81d2333b785cd2858b755)
       '@fluixi/core':
         specifier: alpha
         version: 1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/head@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/jsx@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114)(@fluixi/router@1.0.0-alpha.114)(@fluixi/server@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/head@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/storage@1.0.0-alpha.114)
@@ -121,10 +121,10 @@ importers:
         version: 1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/head@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114)
       '@fluixi/start':
         specifier: alpha
-        version: 1.0.0-alpha.114(3d4b5f651d0c0586d4824e925148bd3b)
+        version: 1.0.0-alpha.114(82b07a628f228783a806645e59e9052d)
       vite:
         specifier: ^8.3.2
-        version: 8.4.0(@types/node@24.7.0)(esbuild@0.28.2)(terser@5.44.0)(tsx@4.20.6)
+        version: 8.4.0(@types/node@24.7.0)(esbuild@0.28.2)(terser@5.51.4)(tsx@4.20.6)
 
   packages/icons-api:
     devDependencies:
@@ -194,8 +194,20 @@ importers:
 
 packages:
 
-  '@asamuzakjp/css-color@3.2.0':
-    resolution: {integrity: sha512-K1A6z8tS3XsmCMM86xoWdn7Fkdn9m6RSVtocUrJYIwZnFVkng/PvkEoWtOWmP+Scc6saYWHWZYbndEEXxl24jw==}
+  '@asamuzakjp/css-color@5.1.11':
+    resolution: {integrity: sha512-KVw6qIiCTUQhByfTd78h2yD1/00waTmm9uy/R7Ck/ctUyAPj+AEDLkQIdJW0T8+qGgj3j5bpNKK7Q3G+LedJWg==}
+    engines: {node: ^20.19.0 || ^22.12.0 || >=24.0.0}
+
+  '@asamuzakjp/dom-selector@7.1.1':
+    resolution: {integrity: sha512-67RZDnYRc8H/8MLDgQCDE//zoqVFwajkepHZgmXrbwybzXOEwOWGPYGmALYl9J2DOLfFPPs6kKCqmbzV895hTQ==}
+    engines: {node: ^20.19.0 || ^22.12.0 || >=24.0.0}
+
+  '@asamuzakjp/generational-cache@1.0.1':
+    resolution: {integrity: sha512-wajfB8KqzMCN2KGNFdLkReeHncd0AslUSrvHVvvYWuU8ghncRJoA50kT3zP9MVL0+9g4/67H+cdvBskj9THPzg==}
+    engines: {node: ^20.19.0 || ^22.12.0 || >=24.0.0}
+
+  '@asamuzakjp/nwsapi@2.3.9':
+    resolution: {integrity: sha512-n8GuYSrI9bF7FFZ/SjhwevlHc8xaVlb/7HmHelnc/PZXBD2ZR49NnN9sMMuDdEGPeeRQ5d0hqlSlEpgCX3Wl0Q==}
 
   '@babel/code-frame@7.27.1':
     resolution: {integrity: sha512-cjQ7ZlQ0Mv3b47hABuTevyTuYN4i+loJKGeV9flcCgIK37cCXRh+L1bd3iBHlynerhQ7BhCkn2BPbQUL+rGqFg==}
@@ -226,6 +238,10 @@ packages:
     resolution: {integrity: sha512-/XKpKDakL//LZ66bq1XsZOswuqeI5MZqPLDu18o3XdkU1fNJ7bdPtzgnc4ZNS+bBGHV0FJG8jjb8SwcC3nNVQQ==}
     engines: {node: '>=6.9.0'}
 
+  '@bramus/specificity@2.4.7':
+    resolution: {integrity: sha512-W0doWyFTlTqNUJffTNHIO7BP4e8rEDDGCvmjJOcFMl4yQH31PQ1O+01wxKwm+FEcb1ToUdtW14F4ffycrpV2kg==}
+    hasBin: true
+
   '@changesets/apply-release-plan@7.1.1':
     resolution: {integrity: sha512-9qPCm/rLx/xoOFXIHGB229+4GOL76S4MC+7tyOuTsR6+1jYlfFDQORdvwR5hDA6y4FL2BPt3qpbcQIS+dW85LA==}
 
@@ -235,8 +251,8 @@ packages:
   '@changesets/changelog-git@0.2.1':
     resolution: {integrity: sha512-x/xEleCFLH28c3bQeQIyeZf8lFXyDFVn1SgcBiR2Tw/r4IAWlk1fzxCEZ6NxQAjF2Nwtczoen3OA2qR+UawQ8Q==}
 
-  '@changesets/cli@2.31.0':
-    resolution: {integrity: sha512-AhI4enNTgHu2IZr6K4WZyf0EPch4XVMn1yOMFmCD9gsfBGqMYaHXls5HyDv6/CL5axVQABz68eG30eCtbr2wFg==}
+  '@changesets/cli@2.31.1':
+    resolution: {integrity: sha512-uO05WTcRBwuVOJVSW8Cmpqw6q0WDL53ajGCMyszutvOe5toOnunbpM4jZzf+qxBOz7i0AzopZ8diBuewjmF40w==}
     hasBin: true
 
   '@changesets/config@3.1.4':
@@ -281,33 +297,41 @@ packages:
   '@changesets/write@0.4.0':
     resolution: {integrity: sha512-CdTLvIOPiCNuH71pyDu3rA+Q0n65cmAbXnwWH84rKGiFumFzkmHNT8KHTMEchcxN+Kl8I54xGUhJ7l3E7X396Q==}
 
-  '@csstools/color-helpers@5.1.0':
-    resolution: {integrity: sha512-S11EXWJyy0Mz5SYvRmY8nJYTFFd1LCNV+7cXyAgQtOOuzb4EsgfqDufL+9esx72/eLhsRdGZwaldu/h+E4t4BA==}
-    engines: {node: '>=18'}
+  '@csstools/color-helpers@6.1.3':
+    resolution: {integrity: sha512-c6CpX5G1pvuOKTXiRFJ54Lzc8zQrZ3qUjp44QC5DJNt1OmA1vmfUxOMCcKdDqsvffVDG0/MHnY63J+Mn0nmdUg==}
+    engines: {node: '>=20.19.0'}
 
-  '@csstools/css-calc@2.1.4':
-    resolution: {integrity: sha512-3N8oaj+0juUw/1H3YwmDDJXCgTB1gKU6Hc/bB502u9zR0q2vd786XJH9QfrKIEgFlZmhZiq6epXl4rHqhzsIgQ==}
-    engines: {node: '>=18'}
+  '@csstools/css-calc@3.4.4':
+    resolution: {integrity: sha512-Jwo1Z8DUsZ8xVOLBdLMfhjJFvWD6pqaUTlBNQZ+qIB2i9g7yG8kd/UBJj2c9J9Twr+u87cjy9BjkmfvMbyOk3Q==}
+    engines: {node: '>=20.19.0'}
     peerDependencies:
-      '@csstools/css-parser-algorithms': ^3.0.5
-      '@csstools/css-tokenizer': ^3.0.4
+      '@csstools/css-parser-algorithms': ^4.0.3
+      '@csstools/css-tokenizer': ^4.0.3
 
-  '@csstools/css-color-parser@3.1.0':
-    resolution: {integrity: sha512-nbtKwh3a6xNVIp/VRuXV64yTKnb1IjTAEEh3irzS+HkKjAOYLTGNb9pmVNntZ8iVBHcWDA2Dof0QtPgFI1BaTA==}
-    engines: {node: '>=18'}
+  '@csstools/css-color-parser@4.2.8':
+    resolution: {integrity: sha512-JLsKBee9dmnA3L+H+vYK4lQ6n5CoY3yEnh33zdlMutRfrTxtqt+hFeoZ1maHRt5vLw67huDLpOkDb3rl9A51MQ==}
+    engines: {node: '>=20.19.0'}
     peerDependencies:
-      '@csstools/css-parser-algorithms': ^3.0.5
-      '@csstools/css-tokenizer': ^3.0.4
+      '@csstools/css-parser-algorithms': ^4.0.3
+      '@csstools/css-tokenizer': ^4.0.3
 
-  '@csstools/css-parser-algorithms@3.0.5':
-    resolution: {integrity: sha512-DaDeUkXZKjdGhgYaHNJTV9pV7Y9B3b644jCLs9Upc3VeNGg6LWARAT6O+Q+/COo+2gg/bM5rhpMAtf70WqfBdQ==}
-    engines: {node: '>=18'}
+  '@csstools/css-parser-algorithms@4.0.3':
+    resolution: {integrity: sha512-EpCfUDaJtwohPHC7egoXxPGT/R1/WyyAhw87MKB/7BPPZvZU+IcEqo4er5FpLnby2Gvwt9Lpxy+WNEDyFjoXtA==}
+    engines: {node: '>=20.19.0'}
     peerDependencies:
-      '@csstools/css-tokenizer': ^3.0.4
+      '@csstools/css-tokenizer': ^4.0.3
 
-  '@csstools/css-tokenizer@3.0.4':
-    resolution: {integrity: sha512-Vd/9EVDiu6PPJt9yAh6roZP6El1xHrdvIVGjyBsHR0RYwNHgL7FJPyIIW4fANJNG6FtyZfvlRPpFI4ZM/lubvw==}
-    engines: {node: '>=18'}
+  '@csstools/css-syntax-patches-for-csstree@1.1.17':
+    resolution: {integrity: sha512-IPx9W33+t0Yt5TVb+Y7oICrThOIry0TY6GuXfSHOatxA0uiHqbzi98Gai905lpBAX1m/LH7iI96e9jcI7Dkvxw==}
+    peerDependencies:
+      css-tree: ^3.2.1
+    peerDependenciesMeta:
+      css-tree:
+        optional: true
+
+  '@csstools/css-tokenizer@4.0.3':
+    resolution: {integrity: sha512-gdkFe/Z4KU1q8Y5S3GYScXGcOnO56dgWwIs5+97Ij1VIKISItOIUlCXUq4VLbdnRclF+SSQ49sLsn3KeV111AA==}
+    engines: {node: '>=20.19.0'}
 
   '@esbuild/aix-ppc64@0.25.10':
     resolution: {integrity: sha512-0NFWnA+7l41irNuaSVlLfgNT12caWJVLzp5eAVhZ0z1qpxbockccEt3s+149rE64VUI3Ml2zt8Nv5JVc4QXTsw==}
@@ -777,6 +801,15 @@ packages:
     cpu: [x64]
     os: [win32]
 
+  '@exodus/bytes@1.16.0':
+    resolution: {integrity: sha512-IcpW84uEn3N7ETtNZMlxKhfl6Pec8rUNGOTBtWbK1FKhJxIFAptZyVrvVRVBimAJxJCgc3PxepxkdWWG4DVzfA==}
+    engines: {node: ^20.19.0 || ^22.12.0 || >=24.0.0}
+    peerDependencies:
+      '@noble/hashes': ^1.8.0 || ^2.0.0
+    peerDependenciesMeta:
+      '@noble/hashes':
+        optional: true
+
   '@floating-ui/core@1.8.0':
     resolution: {integrity: sha512-0CIZ5itps/8x7BG8dEIhs53BvCUH2PCoogtakwRTut+Arm58sJooJ0AuZhLw2HJYIR5cMLNPBSS728sPho2khQ==}
 
@@ -1015,8 +1048,8 @@ packages:
   '@jridgewell/gen-mapping@0.3.13':
     resolution: {integrity: sha512-2kkt/7niJ6MgEPxF0bYdQ6etZaA+fQvDcLKckhy1yIQOzaoKjBBjSj63/aLVjYE3qhRt5dvM+uUyfCg6UKCBbA==}
 
-  '@jridgewell/resolve-uri@3.1.2':
-    resolution: {integrity: sha512-bRISgCIjP20/tbWSPWMEi54QVPRZExkuD9lJL+UIxUKtwVJA8wW1Trb1jMs1RFXo1CBTNZ/5hpC9QvmKWdopKw==}
+  '@jridgewell/resolve-uri@3.1.3':
+    resolution: {integrity: sha512-lhTtjtoEArWBjismtfS761S9Hlyn+nIZqOZVYoZ1Xn82PMNMVnk+jj/NhC4fAXGTs7ydONcJiR5vyQBTMDu27g==}
     engines: {node: '>=6.0.0'}
 
   '@jridgewell/source-map@0.3.11':
@@ -1024,6 +1057,9 @@ packages:
 
   '@jridgewell/sourcemap-codec@1.5.5':
     resolution: {integrity: sha512-cYQ9310grqxueWbl+WuIUIaiUaDcj7WOq5fVhEljNVgRfOUhY9fy2zTvfoqWsnebh8Sl70VScFbICvJnLKB0Og==}
+
+  '@jridgewell/sourcemap-codec@1.6.0':
+    resolution: {integrity: sha512-T7jf+5zgsZHwNJ4lvQ7/aezbyk0nNX+zJVWpmHA7VYsEx7a7qr5Rg5IbtJFqkgze5Y2sruq1RUY8Q837Od7iFw==}
 
   '@jridgewell/trace-mapping@0.3.31':
     resolution: {integrity: sha512-zzNR+SdQSDJzc8joaeP8QQoCQr8NuYx2dIIytl1QeBEZHJ9uW6hebsrYgbz8hJwUQao3TWCMtmfV8Nu1twOLAw==}
@@ -1183,11 +1219,11 @@ packages:
       rollup:
         optional: true
 
-  '@rollup/plugin-terser@0.4.4':
-    resolution: {integrity: sha512-XHeJC5Bgvs8LfukDwWZp7yeqin6ns8RTl2B9avbejt6tZqsqvVoWI7ZTQrcNsfKEDWBTnTxM8nMDkO2IFFbd0A==}
-    engines: {node: '>=14.0.0'}
+  '@rollup/plugin-terser@1.1.0':
+    resolution: {integrity: sha512-b6C6M5XyeKyMe+gmoquyRmrKEmaBfgHO1A/Z5NHDV060ECJEfmi4XV/7UuPm2UcT9IHmB65l0Hmi7ZZYSPRAtA==}
+    engines: {node: '>=20.0.0'}
     peerDependencies:
-      rollup: ^2.0.0||^3.0.0||^4.0.0
+      rollup: ^2.0.0||^3.0.0||^4.0.0||^5.0.0
     peerDependenciesMeta:
       rollup:
         optional: true
@@ -1214,125 +1250,144 @@ packages:
       rollup:
         optional: true
 
-  '@rollup/rollup-android-arm-eabi@4.52.4':
-    resolution: {integrity: sha512-BTm2qKNnWIQ5auf4deoetINJm2JzvihvGb9R6K/ETwKLql/Bb3Eg2H1FBp1gUb4YGbydMA3jcmQTR73q7J+GAA==}
+  '@rollup/rollup-android-arm-eabi@4.71.1':
+    resolution: {integrity: sha512-fjrqCsxCK3mDnavo+hryrEbNpQFq2OzxPdYRPbJMnZ6462VKyv2Y+z8fWh/CZq+ET/vFmluDCRn8qkxt3ZpPUQ==}
     cpu: [arm]
     os: [android]
 
-  '@rollup/rollup-android-arm64@4.52.4':
-    resolution: {integrity: sha512-P9LDQiC5vpgGFgz7GSM6dKPCiqR3XYN1WwJKA4/BUVDjHpYsf3iBEmVz62uyq20NGYbiGPR5cNHI7T1HqxNs2w==}
+  '@rollup/rollup-android-arm64@4.71.1':
+    resolution: {integrity: sha512-iKhyIycmVFTY0brmT7Ht/LzO4yUQQdKowWI7CXpjGXX4RmD7NpifO158LbEneDuOKVnjXCxbBahuNV/CG+oAdg==}
     cpu: [arm64]
     os: [android]
 
-  '@rollup/rollup-darwin-arm64@4.52.4':
-    resolution: {integrity: sha512-QRWSW+bVccAvZF6cbNZBJwAehmvG9NwfWHwMy4GbWi/BQIA/laTIktebT2ipVjNncqE6GLPxOok5hsECgAxGZg==}
+  '@rollup/rollup-android-x64@4.71.1':
+    resolution: {integrity: sha512-73+KsBIRg5Q7C8G88LV4kyj5ZNKBa7iUim2/GwcsH3rCUIlDQSORU9DfPvjx2NZhVB1fQBoTxrVOUigS3jcjiQ==}
+    cpu: [x64]
+    os: [android]
+
+  '@rollup/rollup-darwin-arm64@4.71.1':
+    resolution: {integrity: sha512-FHyAoBKingANmbD/b0Wjq9MxK4oy3x2j/0ewMthgyG06A44gb7h+BZIVw34hmSvlJdmjxYUWgHfqYSSzw6fqRQ==}
     cpu: [arm64]
     os: [darwin]
 
-  '@rollup/rollup-darwin-x64@4.52.4':
-    resolution: {integrity: sha512-hZgP05pResAkRJxL1b+7yxCnXPGsXU0fG9Yfd6dUaoGk+FhdPKCJ5L1Sumyxn8kvw8Qi5PvQ8ulenUbRjzeCTw==}
+  '@rollup/rollup-darwin-x64@4.71.1':
+    resolution: {integrity: sha512-wliuy7lnWh/x108qibnsa/5uRLKSFUhglV9AKMl8yHCzTpINbj95QjfJXSzsWhrTQQj8mA82lBRukQazRxv3mA==}
     cpu: [x64]
     os: [darwin]
 
-  '@rollup/rollup-freebsd-arm64@4.52.4':
-    resolution: {integrity: sha512-xmc30VshuBNUd58Xk4TKAEcRZHaXlV+tCxIXELiE9sQuK3kG8ZFgSPi57UBJt8/ogfhAF5Oz4ZSUBN77weM+mQ==}
+  '@rollup/rollup-freebsd-arm64@4.71.1':
+    resolution: {integrity: sha512-/xJZcBAzP+H60LJ4OjZDvsGUoPsDvGgLsabetXTxyiE7uyPSFEM58A0wCQVIWCBL3093xqQ3WQ+m0tVl4PvdrA==}
     cpu: [arm64]
     os: [freebsd]
 
-  '@rollup/rollup-freebsd-x64@4.52.4':
-    resolution: {integrity: sha512-WdSLpZFjOEqNZGmHflxyifolwAiZmDQzuOzIq9L27ButpCVpD7KzTRtEG1I0wMPFyiyUdOO+4t8GvrnBLQSwpw==}
+  '@rollup/rollup-freebsd-x64@4.71.1':
+    resolution: {integrity: sha512-NteDe2ZJQTNr9zGYnHn/RleLshjjlMp0/aaz9T7PTAl3KnDRx42iSXWqRZrDwJds05y9W3XnaqDii8sox/GAVQ==}
     cpu: [x64]
     os: [freebsd]
 
-  '@rollup/rollup-linux-arm-gnueabihf@4.52.4':
-    resolution: {integrity: sha512-xRiOu9Of1FZ4SxVbB0iEDXc4ddIcjCv2aj03dmW8UrZIW7aIQ9jVJdLBIhxBI+MaTnGAKyvMwPwQnoOEvP7FgQ==}
+  '@rollup/rollup-linux-arm-gnueabihf@4.71.1':
+    resolution: {integrity: sha512-b3Ac6ceH7MONNLygO0hFACEfm+t4hfquu3Qo9i+Bq34l0Gg1zffBdcut639wx4UhISLnzr+wAN3BmmsWSJcYXw==}
     cpu: [arm]
     os: [linux]
 
-  '@rollup/rollup-linux-arm-musleabihf@4.52.4':
-    resolution: {integrity: sha512-FbhM2p9TJAmEIEhIgzR4soUcsW49e9veAQCziwbR+XWB2zqJ12b4i/+hel9yLiD8pLncDH4fKIPIbt5238341Q==}
+  '@rollup/rollup-linux-arm-musleabihf@4.71.1':
+    resolution: {integrity: sha512-ehe7bdOI3lF+t0A1MBfKmfJeB1MsA/+iu7NIGwijFRxfXHD018sfnpTSczhlejfeD5gor40jmgxveBdoaXxL4w==}
     cpu: [arm]
     os: [linux]
 
-  '@rollup/rollup-linux-arm64-gnu@4.52.4':
-    resolution: {integrity: sha512-4n4gVwhPHR9q/g8lKCyz0yuaD0MvDf7dV4f9tHt0C73Mp8h38UCtSCSE6R9iBlTbXlmA8CjpsZoujhszefqueg==}
+  '@rollup/rollup-linux-arm64-gnu@4.71.1':
+    resolution: {integrity: sha512-6Iwen4xKerrzWHUwwyxIERx8YiPce3KXD0buLNrhyx+ErEFBXS7B/c3sMA5q6C2LBy+Qh3G7SgN7wbWgN5QiOQ==}
     cpu: [arm64]
     os: [linux]
 
-  '@rollup/rollup-linux-arm64-musl@4.52.4':
-    resolution: {integrity: sha512-u0n17nGA0nvi/11gcZKsjkLj1QIpAuPFQbR48Subo7SmZJnGxDpspyw2kbpuoQnyK+9pwf3pAoEXerJs/8Mi9g==}
+  '@rollup/rollup-linux-arm64-musl@4.71.1':
+    resolution: {integrity: sha512-NA+pAfbiFwYlME7qE/BHKWht7/y3wCxpkwSmiJ5OW2+Ofux2hY0smWbSye42Dby8CggXHIDzghUfcI3cvjtSbg==}
     cpu: [arm64]
     os: [linux]
 
-  '@rollup/rollup-linux-loong64-gnu@4.52.4':
-    resolution: {integrity: sha512-0G2c2lpYtbTuXo8KEJkDkClE/+/2AFPdPAbmaHoE870foRFs4pBrDehilMcrSScrN/fB/1HTaWO4bqw+ewBzMQ==}
+  '@rollup/rollup-linux-loong64-gnu@4.71.1':
+    resolution: {integrity: sha512-uJxkfNn9TprNzxdvn1E/0oaYzpAkeu9EfIGK6wsAiZj13Xc0neV3/pyBfGkXfF/Ay+le7qBjfhSMVk/V15X9Xw==}
     cpu: [loong64]
     os: [linux]
 
-  '@rollup/rollup-linux-ppc64-gnu@4.52.4':
-    resolution: {integrity: sha512-teSACug1GyZHmPDv14VNbvZFX779UqWTsd7KtTM9JIZRDI5NUwYSIS30kzI8m06gOPB//jtpqlhmraQ68b5X2g==}
+  '@rollup/rollup-linux-loong64-musl@4.71.1':
+    resolution: {integrity: sha512-Tzs+MKtKCwKcHLw1Sd3iRJxK3Lb2dqjbkhA2BPvTjph/UvRBhUwqOjo3hzLxT7j2gh87f1G72JGP0kD6x4KH6w==}
+    cpu: [loong64]
+    os: [linux]
+
+  '@rollup/rollup-linux-ppc64-gnu@4.71.1':
+    resolution: {integrity: sha512-b8RrQWKF917qd6tiViqEiIJcEEKHKEoHhaErAwgCdyifYRmAZLG/FWyYGyTas0h6Q1lrU1OuSXqQLL1AzY544g==}
     cpu: [ppc64]
     os: [linux]
 
-  '@rollup/rollup-linux-riscv64-gnu@4.52.4':
-    resolution: {integrity: sha512-/MOEW3aHjjs1p4Pw1Xk4+3egRevx8Ji9N6HUIA1Ifh8Q+cg9dremvFCUbOX2Zebz80BwJIgCBUemjqhU5XI5Eg==}
+  '@rollup/rollup-linux-ppc64-musl@4.71.1':
+    resolution: {integrity: sha512-VVndaQZhb1ZSOuh/GeHqyRVJJ+ThYkLfY+drKgOuN6cMo1HTBcbLp5o5QiOXcIA87OpcHqqSLJjhOwKXaDSPVw==}
+    cpu: [ppc64]
+    os: [linux]
+
+  '@rollup/rollup-linux-riscv64-gnu@4.71.1':
+    resolution: {integrity: sha512-LehnrnI6x2L3afZPZltECU5TBDLR8SDqJ9HcgC2C9dsdDUZsaQUhcMiihSt0c13NLSmhStgA7ENT/jn1nMG8Kw==}
     cpu: [riscv64]
     os: [linux]
 
-  '@rollup/rollup-linux-riscv64-musl@4.52.4':
-    resolution: {integrity: sha512-1HHmsRyh845QDpEWzOFtMCph5Ts+9+yllCrREuBR/vg2RogAQGGBRC8lDPrPOMnrdOJ+mt1WLMOC2Kao/UwcvA==}
+  '@rollup/rollup-linux-riscv64-musl@4.71.1':
+    resolution: {integrity: sha512-20fj2AMKQkY20lD4aS12UndiHHAoruJLRPzeGWAOjXWC7OAMNpXkC3Q1bX9vc2KaoHY7z9URHY0lahp5PEGBTg==}
     cpu: [riscv64]
     os: [linux]
 
-  '@rollup/rollup-linux-s390x-gnu@4.52.4':
-    resolution: {integrity: sha512-seoeZp4L/6D1MUyjWkOMRU6/iLmCU2EjbMTyAG4oIOs1/I82Y5lTeaxW0KBfkUdHAWN7j25bpkt0rjnOgAcQcA==}
+  '@rollup/rollup-linux-s390x-gnu@4.71.1':
+    resolution: {integrity: sha512-HyuWTKxamkXkIsl3tubGd+lrxr3popiJ3v96hYBCHLPTbwGymjVD4d/TC5I6K61R9nxX74L92heFu0lub0s6uA==}
     cpu: [s390x]
     os: [linux]
 
-  '@rollup/rollup-linux-x64-gnu@4.52.4':
-    resolution: {integrity: sha512-Wi6AXf0k0L7E2gteNsNHUs7UMwCIhsCTs6+tqQ5GPwVRWMaflqGec4Sd8n6+FNFDw9vGcReqk2KzBDhCa1DLYg==}
+  '@rollup/rollup-linux-x64-gnu@4.71.1':
+    resolution: {integrity: sha512-fY3Xg/5OXMbBVGsVkXfHE5qrVeKOFX02+VXhrU0mYXO2583c4cXYaXYpFLuhNFmuXt2xjff074Vwptb3SrojVg==}
     cpu: [x64]
     os: [linux]
 
-  '@rollup/rollup-linux-x64-musl@4.52.4':
-    resolution: {integrity: sha512-dtBZYjDmCQ9hW+WgEkaffvRRCKm767wWhxsFW3Lw86VXz/uJRuD438/XvbZT//B96Vs8oTA8Q4A0AfHbrxP9zw==}
+  '@rollup/rollup-linux-x64-musl@4.71.1':
+    resolution: {integrity: sha512-XnU6zgMUGg/Wz17ByU7nvBv2ZZ+ckf4dbjlNHf6VoQGOq/B3/w27KOCE9tAHNdnmV79YnfNpxQc1f8bq34k3Ow==}
     cpu: [x64]
     os: [linux]
 
-  '@rollup/rollup-openharmony-arm64@4.52.4':
-    resolution: {integrity: sha512-1ox+GqgRWqaB1RnyZXL8PD6E5f7YyRUJYnCqKpNzxzP0TkaUh112NDrR9Tt+C8rJ4x5G9Mk8PQR3o7Ku2RKqKA==}
+  '@rollup/rollup-openbsd-x64@4.71.1':
+    resolution: {integrity: sha512-zXNu7ZFZpjvGblDH2urAm9Ued6wgY7lULgJ6iQQXljIuT96MkR7aouORtKhq873VWoNwzEMfIA3l2aD9fKSJPQ==}
+    cpu: [x64]
+    os: [openbsd]
+
+  '@rollup/rollup-openharmony-arm64@4.71.1':
+    resolution: {integrity: sha512-qOCv9tnXy1SMLkojF1h4hLTZB02CorS3mKzN+a7/q5g7iqZBdVTXzlDk/6yPzvJdaMmamRGLnc+O5kx9ulmcPQ==}
     cpu: [arm64]
     os: [openharmony]
 
-  '@rollup/rollup-win32-arm64-msvc@4.52.4':
-    resolution: {integrity: sha512-8GKr640PdFNXwzIE0IrkMWUNUomILLkfeHjXBi/nUvFlpZP+FA8BKGKpacjW6OUUHaNI6sUURxR2U2g78FOHWQ==}
+  '@rollup/rollup-win32-arm64-msvc@4.71.1':
+    resolution: {integrity: sha512-VDXSfAHbFtFCVAUSxktlj5fjQEjoEfyp4+waR1t/AGV71hJrm/EFT2q2GwExhS7MZ7nFljMPZnld/WBTKBXePQ==}
     cpu: [arm64]
     os: [win32]
 
-  '@rollup/rollup-win32-ia32-msvc@4.52.4':
-    resolution: {integrity: sha512-AIy/jdJ7WtJ/F6EcfOb2GjR9UweO0n43jNObQMb6oGxkYTfLcnN7vYYpG+CN3lLxrQkzWnMOoNSHTW54pgbVxw==}
+  '@rollup/rollup-win32-ia32-msvc@4.71.1':
+    resolution: {integrity: sha512-auU34+gvKT+xKM3Z82q3wpBgQwVsD+XGKt7A66tuLZ126vcmrEDHEKK8ml3OOTGai9bnuqcg8z2jngv9e9nSHw==}
     cpu: [ia32]
     os: [win32]
 
-  '@rollup/rollup-win32-x64-gnu@4.52.4':
-    resolution: {integrity: sha512-UF9KfsH9yEam0UjTwAgdK0anlQ7c8/pWPU2yVjyWcF1I1thABt6WXE47cI71pGiZ8wGvxohBoLnxM04L/wj8mQ==}
+  '@rollup/rollup-win32-x64-gnu@4.71.1':
+    resolution: {integrity: sha512-1/uH2o6WnCEvlNDy58H1bxR6MCFECfBxKPTenBgnVoG5EhC15xjsRYiDri+lnZXdxLMNJ2pSEDH85tML5S9WAA==}
     cpu: [x64]
     os: [win32]
 
-  '@rollup/rollup-win32-x64-msvc@4.52.4':
-    resolution: {integrity: sha512-bf9PtUa0u8IXDVxzRToFQKsNCRz9qLYfR/MpECxl4mRoWYjAeFjgxj1XdZr2M/GNVpT05p+LgQOHopYDlUu6/w==}
+  '@rollup/rollup-win32-x64-msvc@4.71.1':
+    resolution: {integrity: sha512-YYcodNoko0rmfbnCZIy5m9TXIHNy1c5AxtQBANLZqvUQCVY5EmV4rZNQes15IIk/xJg9ISV0FVie4IzdWTOe8Q==}
     cpu: [x64]
     os: [win32]
-
-  '@trysound/sax@0.2.0':
-    resolution: {integrity: sha512-L7z9BgrNEcYyUYtF+HaEfiS5ebkh9jXqbszz7pC0hRBPaatV0XjSD3+eHrpqFemQfgwiFF0QPIarnIihIDn7OA==}
-    engines: {node: '>=10.13.0'}
 
   '@types/chai@5.2.3':
     resolution: {integrity: sha512-Mw558oeA9fFbv65/y4mHtXDs9bPnFMZAL/jxdPFUpOHHIXX91mcgEHbS5Lahr+pwZFR8A7GQleRWeI6cGFC2UA==}
 
   '@types/deep-eql@4.0.2':
     resolution: {integrity: sha512-c9h9dVVMigMPc4bwTvC5dxqtqJZwQPePsWjPlpSOnojbor6pGqdk541lfA7AqFQr5pB1BRdq0juY9db81BwyFw==}
+
+  '@types/estree@1.0.11':
+    resolution: {integrity: sha512-YBdNe5JcjYR0sPhJW1QIeRCmI11YhYvaRuGCs9+WCeTTb+Yhb2BE2XMe5/wAqF10FK5g3+q1PDhQABfT7aX0gg==}
 
   '@types/estree@1.0.8':
     resolution: {integrity: sha512-dWHzHa2WqEXI/O1E9OjrocMTKJl2mSrEolh1Iomrv6U+JuNwaHXsXx9bLu5gG7BUWFIN0skIQJQ/L1rIex4X6w==}
@@ -1349,48 +1404,28 @@ packages:
   '@types/resolve@1.20.2':
     resolution: {integrity: sha512-60BCwRFOZCQhDncwQdxxeOEEkbc5dIMccYLwbxsS4TUNeVECQ/pBJ0j09mrHOl/JJvpRPGwO9SvE4nR2Nb/a4Q==}
 
-  '@vitest/expect@3.2.7':
-    resolution: {integrity: sha512-E8eBXaKibuvH2pSZErOjdVb5vF4PbKYcrnluBTYxEk1l/VhhwZg1kZQsdtjq+CsF5CFydf2Rdkz7jDHKSisi3w==}
-
-  '@vitest/mocker@3.2.7':
-    resolution: {integrity: sha512-Trr0hYO9CM3Wj6ksWHRhK9IZpIY6wTMO5u/MqXurMxT57sWBaOPEtP3Oq60ihZuh5JsiagKfz95OcxdEP6dBrA==}
+  '@vitest/mocker@5.1.2':
+    resolution: {integrity: sha512-UGc97wUIy0Ji2+9GxzHEJiOhiwkaukgE7VYcUNnjpX3sWnwQ8XogmNXX4WyOukxYgKb8Nh2XFa7KId0ZjpmVhQ==}
     peerDependencies:
-      msw: ^2.4.9
-      vite: ^5.0.0 || ^6.0.0 || ^7.0.0-0
+      msw: ^2.4.9 || ^3.0.0
+      vite: ^6.0.0 || ^7.0.0 || ^8.0.0
     peerDependenciesMeta:
       msw:
         optional: true
       vite:
         optional: true
 
-  '@vitest/pretty-format@3.2.7':
-    resolution: {integrity: sha512-KUHlwqVu0sRlhCdyPdQ/wBoTfRahjUky1MubOmYw9fWfIZy1gNoHpuaaQBPAaMaVYdQYHJLurzj8ECCj5OwTqA==}
+  '@vitest/spy@5.1.2':
+    resolution: {integrity: sha512-PQl0/3+p9GaY71+MHywN6oyHfLhVDD5kcbm7oNRldA2F0ExMU3S8RQdnpteJ9gFAdK5P6KCgE6LqCpUgy57KzA==}
 
-  '@vitest/runner@3.2.7':
-    resolution: {integrity: sha512-sB9y4ovltoQP+WaUPwmSxO9WIg9Ig694Di5PalVPsYHklAdE027mehpWF2SQSVq+k6sFgaivbTjTJwZLSHbedA==}
-
-  '@vitest/snapshot@3.2.7':
-    resolution: {integrity: sha512-7C+MwShwtBSI5Buwoyg3s/iY1eHL9PKAf+O1wVh/TdnjXUtkoL/9YQtre90i4MtNXM6edP1wJ2zOBpfCyhIS7g==}
-
-  '@vitest/spy@3.2.7':
-    resolution: {integrity: sha512-Q2eQGI6d2L/hBtZ0qNuKcAGid68XK6cv1xsoaIma6PaJhHPoqcEJhYpXZ/5myCMqkNgtP6UKuBhbc0nHKnrkuQ==}
-
-  '@vitest/utils@3.2.7':
-    resolution: {integrity: sha512-x6BDOd7dyo3PFLY3I9/HJ25X/6OurhGXk2/B9gOZNPF7XDVjeBK4k01lQE5uvDpbuheErh91qYuE1E2OEjK3Rw==}
-
-  '@xmldom/xmldom@0.8.11':
-    resolution: {integrity: sha512-cQzWCtO6C8TQiYl1ruKNn2U6Ao4o4WBBcbL61yJl84x+j5sOWWFU9X7DpND8XZG3daDppSsigMdfAIl2upQBRw==}
+  '@xmldom/xmldom@0.8.15':
+    resolution: {integrity: sha512-/5NV/vDALVFDXgLmfsy9TRCBlKwO2LNBFzpzvb9iIj+jR+eSc6DLYYvVOdivT/jm7MtU6TebYuRmzEOI7w40UA==}
     engines: {node: '>=10.0.0'}
-    deprecated: this version has critical issues, please update to the latest version
 
-  acorn@8.15.0:
-    resolution: {integrity: sha512-NZyJarBfL7nWwIq+FDL6Zp/yHEhePMNnnJ0y3qfieCrmNvYct8uvtiV41UvlSe6apAfk0fY1FbWx+NwfmpvtTg==}
+  acorn@8.19.2:
+    resolution: {integrity: sha512-UlXz1bm+5jr58+6wbIbp2doUeFW8j+aQzLQjdP5o3jymYJ4GzQcYgqEKrMXG+4GSaQ3UB6pF6TmtxQwLmLq6gA==}
     engines: {node: '>=0.4.0'}
     hasBin: true
-
-  agent-base@7.1.4:
-    resolution: {integrity: sha512-MnA+YT8fwfJPgBx3m60MNqakm30XOkyIoH1y6huTQvC0PwZG7ki8NacLBcrPbNoo8vEZy7Jpuk7+jMO+CUovTQ==}
-    engines: {node: '>= 14'}
 
   ansi-colors@4.1.3:
     resolution: {integrity: sha512-/6w/C21Pm1A7aZitlI5Ni/2J6FFQN8i1Cvz3kHABAAbw93v/NlvKdVOqz7CCWz/3iv/JplRSEEZ83XION15ovw==}
@@ -1430,6 +1465,9 @@ packages:
   better-path-resolve@1.0.0:
     resolution: {integrity: sha512-pbnl5XzGBdrFU/wT4jqmJVPn2B6UHPBOhzMQkY/SPUPB6QtUXtmBHBIwCbXJol93mOpGMnQyP/+BB19q04xj7g==}
     engines: {node: '>=4'}
+
+  bidi-js@1.1.0:
+    resolution: {integrity: sha512-fX1Onk0tdVPC7obPWB5EbJ1z7NVhLq4m2xZLq2YXBkxzMXIGRpNMU88n0EPgWseKl12J7zXs7qrDxPK4sRs2fg==}
 
   bn.js@4.12.5:
     resolution: {integrity: sha512-3aRg6/JxfffFD+OlOjOFR3Vo79l39ooBTFucxx+MT3dhCtzn3EmiUPQo+6/OZuI2jbXi3YKgmiTFBgChQMwIRQ==}
@@ -1482,10 +1520,6 @@ packages:
   builtin-status-codes@3.0.0:
     resolution: {integrity: sha512-HpGFw18DgFWlncDfjTa2rcQ4W88O1mC8e8yZ2AvQY5KDaktSTwo+KRf6nHK6FRI5FyRyb/5T6+TSxfP7QyGsmQ==}
 
-  cac@6.7.14:
-    resolution: {integrity: sha512-b6Ilus+c3RrdDk+JhLKUAQfzzgLEPy6wcXqS7f/xe1EETvsDP6GORG7SFuOs6cID5YkqchW/LXZbX5bc8j7ZcQ==}
-    engines: {node: '>=8'}
-
   call-bind-apply-helpers@1.0.2:
     resolution: {integrity: sha512-Sp1ablJ0ivDkSzjcaJdxEunN5/XvksFJ2sMBFfq6x0ryhQV/2b/KwFe21cMpmHtPOSij8K99/wSfoEuTObmuMQ==}
     engines: {node: '>= 0.4'}
@@ -1498,16 +1532,12 @@ packages:
     resolution: {integrity: sha512-+ys997U96po4Kx/ABpBCqhA9EuxJaQWDQg7295H4hBphv3IZg0boBKuwYpt4YXp6MZ5AmZQnU/tyMTlRpaSejg==}
     engines: {node: '>= 0.4'}
 
-  chai@5.3.3:
-    resolution: {integrity: sha512-4zNhdJD/iOjSH0A05ea+Ke6MU5mmpQcbQsSOkgdaUMJ9zTlDTD/GYlwohmIE2u0gaxHYiVHEn1Fw9mZ/ktJWgw==}
+  chai@6.3.0:
+    resolution: {integrity: sha512-XWAtwJ6OHO+tj0EKCs0Y2UamnyOxseZWltU4x2U2wh8g4AigdjwvtUjvLP2tqkA/avxHEtzxNaqGq/YGNwckKg==}
     engines: {node: '>=18'}
 
   chardet@2.1.0:
     resolution: {integrity: sha512-bNFETTG/pM5ryzQ9Ad0lJOTa6HWD/YsScAR3EnCPZRPlQh77JocYktSHOUHelyhm8IARL+o4c4F1bP5KVOjiRA==}
-
-  check-error@2.1.3:
-    resolution: {integrity: sha512-PAJdDJusoxnwm1VwW07VWwUN1sl7smmC3OKggvndJFadxxDRyFJBX/ggnu/KE4kQAB7a3Dp8f/YXC1FlUprWmA==}
-    engines: {node: '>= 16'}
 
   cipher-base@1.0.7:
     resolution: {integrity: sha512-Mz9QMT5fJe7bKI7MH31UilT5cEK5EHHRCccw/YRFsRY47AuNgaV6HY3rscp0/I4Q+tTW/5zoqpSeRRI54TkDWA==}
@@ -1549,8 +1579,8 @@ packages:
   create-require@1.1.1:
     resolution: {integrity: sha512-dcKFX3jn0MpIaXjisoRvexIJVEKzaq7z2rZKxf+MSr9TkdmHmsU4m2lcLojrj/FHl8mk5VxMmYA+ftRkP/3oKQ==}
 
-  cross-spawn@7.0.6:
-    resolution: {integrity: sha512-uV2QOWP2nWzsy2aMp8aRibhi9dlzF5Hgh5SHaB9OiTGEyDTiJJyx0uy51QXdyWbtAHNua4XJzUKca3OzKUd3vA==}
+  cross-spawn@7.1.2:
+    resolution: {integrity: sha512-8BPK2r+sKWC8sDinRwLwrFMq2lXTBBwzYYEB9LiCznfMurOi4FOvQflq3XOLGG+HPdMSVpe+k/s96+AtDEOgPg==}
     engines: {node: '>= 8'}
 
   crypto-browserify@3.12.1:
@@ -1568,6 +1598,10 @@ packages:
     resolution: {integrity: sha512-6Fv1DV/TYw//QF5IzQdqsNDjx/wc8TrMBZsqjL9eW01tWb7R7k/mq+/VXfJCl7SoD5emsJop9cOByJZfs8hYIw==}
     engines: {node: ^10 || ^12.20.0 || ^14.13.0 || >=15.0.0}
 
+  css-tree@3.2.1:
+    resolution: {integrity: sha512-X7sjQzceUhu1u7Y/ylrRZFU2FS6LRiFVp6rKLPg23y3x3c3DOKAwuXGDp+PAGjh6CSnCjYeAul8pcT8bAl+lSA==}
+    engines: {node: ^10 || ^12.20.0 || ^14.13.0 || >=15.0.0}
+
   css-what@6.2.2:
     resolution: {integrity: sha512-u/O3vwbptzhMs3L1fQE82ZSLHQQfto5gyZzwteVIEyeaY5Fc7R4dapF/BvRoSYFeqfBk4m0V1Vafq5Pjv25wvA==}
     engines: {node: '>= 6'}
@@ -1576,32 +1610,15 @@ packages:
     resolution: {integrity: sha512-0LrrStPOdJj+SPCCrGhzryycLjwcgUSHBtxNA8aIDxf0GLsRh1cKYhB00Gd1lDOS4yGH69+SNn13+TWbVHETFQ==}
     engines: {node: ^10 || ^12.20.0 || ^14.13.0 || >=15.0.0, npm: '>=7.0.0'}
 
-  cssstyle@4.6.0:
-    resolution: {integrity: sha512-2z+rWdzbbSZv6/rhtvzvqeZQHrBaqgogqt85sqFNbabZOuFbCVFb8kPeEtZjiKkbrm395irpNKiYeFeLiQnFPg==}
-    engines: {node: '>=18'}
-
   csstype@3.2.3:
     resolution: {integrity: sha512-z1HGKcYy2xA8AGQfwrn0PAy+PB7X/GSj3UVJW9qKyn43xWa+gl5nXmU4qqLMRzWVLFC8KusUX8T/0kCiOYpAIQ==}
 
-  data-urls@5.0.0:
-    resolution: {integrity: sha512-ZYP5VBHshaDAiVZxjbRVcFJpc+4xGgT0bK3vzy1HLN8jTO975HEbuYzZJcHoQEY5K1a0z8YayJkyVETa08eNTg==}
-    engines: {node: '>=18'}
-
-  debug@4.4.3:
-    resolution: {integrity: sha512-RGwwWnwQvkVfavKVt22FGLw+xYSdzARwm0ru6DhTVA3umU5hZc28V3kO4stgYryrTlLpuvgI9GiijltAjNbcqA==}
-    engines: {node: '>=6.0'}
-    peerDependencies:
-      supports-color: '*'
-    peerDependenciesMeta:
-      supports-color:
-        optional: true
+  data-urls@7.0.0:
+    resolution: {integrity: sha512-23XHcCF+coGYevirZceTVD7NdJOqVn+49IHyxgszm+JIiHLoB2TkmPtsYkNWT1pvRSGkc35L6NHs0yHkN2SumA==}
+    engines: {node: ^20.19.0 || ^22.12.0 || >=24.0.0}
 
   decimal.js@10.6.0:
     resolution: {integrity: sha512-YpgQiITW3JXGntzdUmyUR1V812Hn8T1YVXhCu+wO3OpS4eU9l4YdD3qjyiKdV6mvV29zapkMeD390UVEf2lkUg==}
-
-  deep-eql@5.0.2:
-    resolution: {integrity: sha512-h5k/5U50IJJFpzfL6nO9jaaumfjO/f2NjK/oYB2Djzm4p9L+3T9qWpZqZ2hAbLPuuYq9wrU08WQyBTL5GbPk5Q==}
-    engines: {node: '>=6'}
 
   deepmerge@4.3.1:
     resolution: {integrity: sha512-3sUqbMEc77XqpdNO7FRyRog+eW3ph+GYCbj+rK+uYyRMuwsVy0rMiVtPn+QJlKFvWP/1PYpapqYn0Me2knFn+A==}
@@ -1665,9 +1682,9 @@ packages:
     resolution: {integrity: sha512-V0hjH4dGPh9Ao5p0MoRY6BVqtwCjhz6vI5LT8AJ55H+4g9/4vbHx1I54fS0XuclLhDHArPQCiMjDxjaL8fPxhw==}
     engines: {node: '>=0.12'}
 
-  entities@6.0.1:
-    resolution: {integrity: sha512-aN97NXWF6AWBTahfVOIrB/NShkzi5H7F9r1s9mD3cDj4Ko5f2qhhVoYMibXF7GlLveb/D2ioWay8lxI97Ven3g==}
-    engines: {node: '>=0.12'}
+  entities@9.0.0:
+    resolution: {integrity: sha512-oJFNDJg3kTPwAD1cNn2+WmUq4wFoo09npc3Ydf1D7ED4smRiWrsKnaLxykrTWgyGEcusc87P5dxlAleol9kpkg==}
+    engines: {node: '>=20.19.0'}
 
   es-define-property@1.0.1:
     resolution: {integrity: sha512-e3nRfgfUZ4rNGL232gUgX06QNyyez04KdjFrF+LTRoOXmrOgFKDg4BCdsjW8EnT69eqdYGmRpJwiPVYNrCaW3g==}
@@ -1677,8 +1694,8 @@ packages:
     resolution: {integrity: sha512-Zf5H2Kxt2xjTvbJvP2ZWLEICxA6j+hAmMzIlypy4xcBg1vKVnx89Wy0GbS+kf5cwCVFFzdCFh2XSCFNULS6csw==}
     engines: {node: '>= 0.4'}
 
-  es-module-lexer@1.7.0:
-    resolution: {integrity: sha512-jEQoCwk8hyb2AZziIOLhDqpm5+2ww5uIE6lkO/6jcOCusfk6LhMHpXXfBLXTZ7Ydyt0j4VoUQv6uGNYbdW+kBA==}
+  es-module-lexer@2.3.2:
+    resolution: {integrity: sha512-poHGpORABojJJucnV9KbOavETW8lBVnphkW77ER5/BQ5Fz7oXSoCNek7IH3vR5nRjdsEz926ibFYX8KtLQmdyw==}
 
   es-object-atoms@1.1.2:
     resolution: {integrity: sha512-HWcBoN6NileqtSydK2FqHbS/LoDd2pqrnQHLyJzBj4kOp/ky2MWMN694xOfkK8/SnUsW2DH7EfyVlydKCsm1Zw==}
@@ -1831,28 +1848,16 @@ packages:
   hmac-drbg@1.0.1:
     resolution: {integrity: sha512-Tti3gMqLdZfhOQY1Mzf/AanLiqh1WTiJgEj26ZuYQ9fbkLomzGchCws4FyrSd4VkpBfiNhaE1On+lOz894jvXg==}
 
-  html-encoding-sniffer@4.0.0:
-    resolution: {integrity: sha512-Y22oTqIU4uuPgEemfz7NDJz6OeKf12Lsu+QC+s3BVpda64lTiMYCyGwg5ki4vFxkMwQdeZDl2adZoqUgdFuTgQ==}
-    engines: {node: '>=18'}
-
-  http-proxy-agent@7.0.2:
-    resolution: {integrity: sha512-T1gkAiYYDWYx3V5Bmyu7HcfcvL7mUrTWiM6yOfa3PIphViJ/gFPbvidQ+veqSOHci/PxBcDabeUNCzpOODJZig==}
-    engines: {node: '>= 14'}
+  html-encoding-sniffer@6.0.0:
+    resolution: {integrity: sha512-CV9TW3Y3f8/wT0BRFc1/KAVQ3TUHiXmaAb6VW9vtiMFf7SLoMd1PdAc4W3KFOFETBJUb90KatHqlsZMWV+R9Gg==}
+    engines: {node: ^20.19.0 || ^22.12.0 || >=24.0.0}
 
   https-browserify@1.0.0:
     resolution: {integrity: sha512-J+FkSdyD+0mA0N+81tMotaRMfSL9SGi+xpD3T6YApKsc3bGSXJlfXri3VyFOeYkfLRQisDk1W+jIFFKBeUBbBg==}
 
-  https-proxy-agent@7.0.6:
-    resolution: {integrity: sha512-vK9P5/iUfdl95AI+JVyUuIcVtd4ofvtrOr3HNtM2yxC9bnMbEdp3x01OhQNnjb8IJYi38VlTE3mBXwcfvywuSw==}
-    engines: {node: '>= 14'}
-
   human-id@4.1.3:
     resolution: {integrity: sha512-tsYlhAYpjCKa//8rXZ9DqKEawhPoSytweBC2eNvcaDK+57RZLHGqNs3PZTQO6yekLFSuvA6AlnAfrw1uBvtb+Q==}
     hasBin: true
-
-  iconv-lite@0.6.3:
-    resolution: {integrity: sha512-4fCk79wshMdzMp2rH06qWrJE4iolqLhCUH+OiuIgU++RB0+94NlDL81atO7GX55uUKueo0txHNtvEyI6D7WdMw==}
-    engines: {node: '>=0.10.0'}
 
   iconv-lite@0.7.0:
     resolution: {integrity: sha512-cf6L2Ds3h57VVmkZe+Pn+5APsT7FpqJtEhhieDCvrE2MK5Qk9MyffgQyuxQTm6BChfeZNtcOLHp9IcWRVcIcBQ==}
@@ -1941,20 +1946,17 @@ packages:
   js-tokens@4.0.0:
     resolution: {integrity: sha512-RdJUflcE3cUzKiMqQgsCu06FPu9UdIJO0beYbPhHN4k6apgJtifcoCtT9bcxOpYBtpD2kCM6Sbzg4CausW/PKQ==}
 
-  js-tokens@9.0.1:
-    resolution: {integrity: sha512-mxa9E9ITFOt0ban3j6L5MpjwegGz6lBQmM1IJkWeBZGcMxto50+eWdjC/52xDbS2vy0k7vIMK0Fe2wfL9OQSpQ==}
-
-  js-yaml@3.14.1:
-    resolution: {integrity: sha512-okMH7OXXJ7YrN9Ok3/SXrnu4iX9yOk+25nqX4imS2npuvTYDmo/QEZoqwZkYaIDk3jVvBOTOIEgEhaLOynBS9g==}
+  js-yaml@3.15.3:
+    resolution: {integrity: sha512-QsPdBRWuIiRWy9ig+QjZEKaDTc89F1q8fvfiT2ZKPEm0iZbIxsL3zeivFQY0qyGNIartbFz2UEm8RGgMU5mVBQ==}
     hasBin: true
 
-  js-yaml@4.2.0:
-    resolution: {integrity: sha512-ePWsvanv0DWuDRsW8dnt+R4jQ31SCRCQ7hhNcPXZPsoBZiemuZNYGf7adZdqX2D86j6rvKp3RpCxVTSb8WQlOw==}
+  js-yaml@4.3.3:
+    resolution: {integrity: sha512-Ba8qCsNXxvfnGJyExbqwstn5IFwq8XC2HkzWmJasttDy0B+wDPhZ6CfwcSpSUcgjChic8VBPQG0yumFhofT0rQ==}
     hasBin: true
 
-  jsdom@26.1.0:
-    resolution: {integrity: sha512-Cvc9WUhxSMEo4McES3P7oK3QaXldCfNWp7pl2NNeiIFlCoLr3kfq9kb1fxftiwk1FLV7CvpvDfonxtzUDeSOPg==}
-    engines: {node: '>=18'}
+  jsdom@29.1.1:
+    resolution: {integrity: sha512-ECi4Fi2f7BdJtUKTflYRTiaMxIB0O6zfR1fX0GXpUrf6flp8QIYn1UT20YQqdSOfk2dfkCwS8LAFoJDEppNK5Q==}
+    engines: {node: ^20.19.0 || ^22.13.0 || >=24.0.0}
     peerDependencies:
       canvas: ^3.0.0
     peerDependenciesMeta:
@@ -2045,17 +2047,18 @@ packages:
   lodash.startcase@4.4.0:
     resolution: {integrity: sha512-+WKqsK294HMSc2jEbNgpHpd0JfIBhp7rEV4aqXWqFr6AlXov+SlcgB1Fv01y2kGe3Gc8nMW7VA0SrGuSkRfIEg==}
 
-  loupe@3.2.1:
-    resolution: {integrity: sha512-CdzqowRJCeLU72bHvWqwRBBlLcMEtIvGrlvef74kMnV2AolS9Y8xUv1I0U/MNAWMhBlKIoyuEgoJ0t/bbwHbLQ==}
-
-  lru-cache@10.4.3:
-    resolution: {integrity: sha512-JNAzZcXrCt42VGLuYz0zfAzDfAvJWW6AfYlDBQyDV5DClI2m5sAmK+OIO7s59XfsRsWHp02jAJrRadPRGTt6SQ==}
+  lru-cache@11.6.8:
+    resolution: {integrity: sha512-i5hM0ZXY5JtjWdztpdosleuUR+K6aeGoSVFH/Z7lDjIqUnnBtE/2HtDUvlunLvWM1o/iGRUmjzV6mN1iDgtCyA==}
+    engines: {node: 20 || >=22}
 
   magic-string@0.30.19:
     resolution: {integrity: sha512-2N21sPY9Ws53PZvsEpVtNuSW+ScYbQdp4b9qUaL+9QkHUrGFKo56Lg9Emg5s9V/qrtNBmiR01sYhUOwu3H+VOw==}
 
   magic-string@0.30.21:
     resolution: {integrity: sha512-vd2F4YUyEXKGcLHoq+TEyCjxueSeHnFxyyjNp80yg0XV4vUhnDer/lvvlqM/arB5bXQN5K2/3oinyCRyx8T2CQ==}
+
+  magic-string@1.5.4:
+    resolution: {integrity: sha512-h3hh94s2g376Fvz58EmyQopu6y+lwzlFt16iMSfhm8WY9NMCxbBszS/n6vrFU8HwZZOc+INayL+kqTi6wcOtPw==}
 
   math-intrinsics@1.1.0:
     resolution: {integrity: sha512-/IXtbwEk5HTPyEwyKX6hGkYXxM9nbj64B+ilVJnC/R6B0pH5G4V3b0pVbL7DBj4tkhBAppbQUlf6F6Xl9LHu1g==}
@@ -2069,6 +2072,9 @@ packages:
 
   mdn-data@2.0.30:
     resolution: {integrity: sha512-GaqWWShW4kv/G9IEucWScBx9G1/vsFZZJUO+tD26M8J8z3Kw5RDQjaoZe03YAClgeS/SWPOcb4nkFBTEi5DUEA==}
+
+  mdn-data@2.27.1:
+    resolution: {integrity: sha512-9Yubnt3e8A0OKwxYSXyhLymGW4sCufcLG6VdiDdUGVkPhpqLxlvP5vl1983gQjJl3tqbrM731mjaZaP68AgosQ==}
 
   merge2@1.4.1:
     resolution: {integrity: sha512-8q7VEgMJW4J8tcfVPy8g09NcQwZdbwFEqhe/WZkoIzjn/3TGDwtOCYtXGxA3O8tPzpczCCDgv+P2P5y00ZJOOg==}
@@ -2092,9 +2098,6 @@ packages:
     resolution: {integrity: sha512-tzzskb3bG8LvYGFF/mDTpq3jpI6Q9wc3LEmBaghu+DdCssd1FakN7Bc0hVNmEyGq1bq3RgfkCb3cmQLpNPOroA==}
     engines: {node: '>=4'}
 
-  ms@2.1.3:
-    resolution: {integrity: sha512-6FlzubTLZG3J2a/NVCAleEhjzq5oxgHyaCU9yYXvcLsvoVaHJq/s5xXI6/XXP6tz7R9xAOtHnSO/tXtF3WRTlA==}
-
   nanoid@3.3.20:
     resolution: {integrity: sha512-uKdg2G3GNCKQn9byYOpxbGqrT2fGO5KRt5J/8b3pok8rT6qxGWF6hxMyJiEYtAf+FVyYuD9hRaDqX5uPFYJ4ZQ==}
     engines: {node: ^10 || ^12 || ^13.7 || ^14 || >=15.0.1}
@@ -2113,9 +2116,6 @@ packages:
   nth-check@2.1.1:
     resolution: {integrity: sha512-lqjrjmaOoAnWfMmBPL+XNnynZh2+swxiX3WUE0s4yEHI6m+AwrK2UZOimIRl3X/4QctVqS8AiZjFqyOGrMXb/w==}
 
-  nwsapi@2.2.28:
-    resolution: {integrity: sha512-IlVB7OS7qrOsVYlpnFIkETjMwT9jwvmocJmmM+GZU/PAB3uGi9Ezd7vcWhWBUnSc0ya4ppmQITOyP1ez9gg8cg==}
-
   object-inspect@1.14.0:
     resolution: {integrity: sha512-IVgHNlp/jwQX271+Xzoq9LZNTWXxZK+cEOrGBOBxXNbn7fapnZ+Ts6TVMgNOuAezwG2wdtnMX97tTPK6VEnuOQ==}
     engines: {node: '>= 0.4'}
@@ -2131,6 +2131,10 @@ packages:
   object.assign@4.1.7:
     resolution: {integrity: sha512-nK28WOo+QIjBkDduTINE4JkF/UJJKyf2EJxvJKfblDpyg0Q+pkOHNTL0Qwy6NP6FhE/EnzV73BxxqcJaXY9anw==}
     engines: {node: '>= 0.4'}
+
+  obug@3.0.0:
+    resolution: {integrity: sha512-5vvB5+W7ePv+p3uqxi+RcW1XAzLW0/hxt3/4X4Lc4qHudzOhmBiBwOY6DRob4WnanAEGvNcLjF+KNOufrUoEQw==}
+    engines: {node: '>=12.20.0'}
 
   os-browserify@0.3.0:
     resolution: {integrity: sha512-gjcpUc3clBf9+210TRaDWbf+rZZZEshZ+DlXMRCeAjp0xhTrnQsKHypIy1J3d5hKdUzj69t708EHtU8P6bUn0A==}
@@ -2176,8 +2180,8 @@ packages:
     resolution: {integrity: sha512-gBlTKLbYnAJN9WjmawVOMfaGvVoy4lX0LH18t7ccwtEG9RgAa4ETf2eu3d2J4e/5SoCjCms0A0UF4tTw/Eyn6Q==}
     engines: {node: '>= 0.10'}
 
-  parse5@7.3.0:
-    resolution: {integrity: sha512-IInvU7fabl34qmi9gY8XOVxhYyMyuH2xUNpb2q8/Y+7552KlejkRvqvD19nMoUW/uQGGbqNpA6Tufu5FL5BZgw==}
+  parse5@8.1.1:
+    resolution: {integrity: sha512-EcR/6WDcU7b2N3vQSxKALCk9lXGtUMQxXio008OEMBE0kavu/7JLfBEeFPzi43nMqVDSbEn3QCK+BMCc9zO//w==}
 
   path-browserify@1.0.1:
     resolution: {integrity: sha512-b7uo2UCUOYZcnF/3ID0lulOJi/bafxa1xPe7ZPsammBSpjSWQkjNxlt635YGS2MiR9GjvuXCtz2emr3jbsz98g==}
@@ -2197,13 +2201,6 @@ packages:
     resolution: {integrity: sha512-gDKb8aZMDeD/tZWs9P6+q0J9Mwkdl6xMV8TjnGP3qJVJ06bdMgkbBlLU8IdfOsIsFz2BW1rNVT3XuNEl8zPAvw==}
     engines: {node: '>=8'}
 
-  pathe@2.0.3:
-    resolution: {integrity: sha512-WUjGcAqP1gQacoQe+OBJsFA7Ld4DyXuUIjZ5cc75cLHvJ7dtNsTugphxIADwspS+AraAUePCKrSVtPLFj/F88w==}
-
-  pathval@2.0.1:
-    resolution: {integrity: sha512-//nshmD55c46FuFw26xV/xFAaB5HF9Xdap7HJBBnrKdAd6/GxDBaNA1870O79+9ueg61cZLSVc+OaFlfmObYVQ==}
-    engines: {node: '>= 14.16'}
-
   pbkdf2@3.1.7:
     resolution: {integrity: sha512-nS4mvFgVwUrecPTRdpdseM2fwpdfnX0/HibA8DgBRQtihUAzHQYJFU2l+OlEtiXtpqkrMvCPDwyXMUnASDt6Qw==}
     engines: {node: '>= 0.10'}
@@ -2211,13 +2208,9 @@ packages:
   picocolors@1.1.1:
     resolution: {integrity: sha512-xceH2snhtb5M9liqDsmEw56le376mTZkEX/jEb/RxNFyegNul7eNslCXP9FDj/Lcu0X8KEyMceP2ntpaHrDEVA==}
 
-  picomatch@2.3.1:
-    resolution: {integrity: sha512-JU3teHTNjmE2VCGFzuY8EXzCDVwEqB2a8fsIvwaStHhAWJEeVd1o1QD80CU6+ZdEXXSLbSsuLwJjkCBWqRQUVA==}
+  picomatch@2.3.2:
+    resolution: {integrity: sha512-V7+vQEJ06Z+c5tSye8S+nHUfI51xoXIXjHQ99cQtKUkQqqO1kO/KCJUfZXuB47h/YBlDhah2H3hdUGXn8ie0oA==}
     engines: {node: '>=8.6'}
-
-  picomatch@4.0.3:
-    resolution: {integrity: sha512-5gTmgEY/sqK6gFXLIsQNH19lWb4ebPDLA4SdLP7dsWkIXHWlG66oPuVvXSGFPppYZz8ZDZq0dYYrbHfBCVUb1Q==}
-    engines: {node: '>=12'}
 
   picomatch@4.0.7:
     resolution: {integrity: sha512-qcJu88Q2IWqJsDD529JKMdwGm/dvInW4HvQnRwiH9JtihJvzGOscDtHE3x1pBKeUOTysQ8kVmLnJ2kJu7yhcGA==}
@@ -2301,6 +2294,10 @@ packages:
     resolution: {integrity: sha512-9u/sniCrY3D5WdsERHzHE4G2YCXqoG5FTHUiCC4SIbr6XcLZBY05ya9EKjYek9O5xOAwjGq+1JdGBAS7Q9ScoA==}
     engines: {node: '>= 6'}
 
+  require-from-string@2.0.2:
+    resolution: {integrity: sha512-Xf0nWe6RseziFMu+Ap9biiUbmplq6S9/p+7w7YXP/JBHhrUDDUhwa+vANyubuqfZWTveU//DYVGsDG7RKL/vEw==}
+    engines: {node: '>=0.10.0'}
+
   resolve-from@5.0.0:
     resolution: {integrity: sha512-qYg9KP24dD5qka9J47d0aVky0N+b4fTU89LN9iDnjB5waksiC49rvMB0PrUJQGoTmH50XPiqOvAjDfaijGxYZw==}
     engines: {node: '>=8'}
@@ -2333,13 +2330,10 @@ packages:
       rollup: ^3.29.4 || ^4
       typescript: ^4.5 || ^5.0
 
-  rollup@4.52.4:
-    resolution: {integrity: sha512-CLEVl+MnPAiKh5pl4dEWSyMTpuflgNQiLGhMv8ezD5W/qP8AKvmYpCOKRRNOh7oRKnauBZ4SyeYkMS+1VSyKwQ==}
+  rollup@4.71.1:
+    resolution: {integrity: sha512-5Wu/klxqKQmw8Nm0fihfD8bLQjvHMxaqp1sfJlfWg1mMkKpHcvxeBte2r3Jl1H9Dedm+BheVRtF6Arfsy0+0AQ==}
     engines: {node: '>=18.0.0', npm: '>=8.0.0'}
     hasBin: true
-
-  rrweb-cssom@0.8.0:
-    resolution: {integrity: sha512-guoltQEx+9aMf2gDZ0s62EcV8lsXR+0w8915TC3ITdn2YueuNjdAYh/levpU9nFaoChh9RUS5ZdQMrKfVEN9tw==}
 
   run-parallel@1.2.0:
     resolution: {integrity: sha512-5l4VyZR86LZ/lDxZTR6jqL8AFE2S0IFLMP26AbjsLVADxHdhB/c0GUsH+y39UfCi3dzz8OlQuPmnaJOMoDHQBA==}
@@ -2357,17 +2351,22 @@ packages:
   safer-buffer@2.1.2:
     resolution: {integrity: sha512-YZo3K82SD7Riyi0E1EQPojLz7kpepnSQI9IyPbHHg1XXXevb5dJI7tpyN2ADxGcQbHG7vcyRHk0cbwqcQriUtg==}
 
+  sax@1.8.1:
+    resolution: {integrity: sha512-eeTfYeNqx5qwVmnVcjreqzKR0tI7o/eTIKSEUjD3Wwje1jnjM0tJSvt4uCgn3HuXbBe7gC58sGhMklF6uCSOpQ==}
+    engines: {node: '>=11.0.0'}
+
   saxes@6.0.0:
     resolution: {integrity: sha512-xAg7SOnEhrm5zI3puOOKyy1OMcMlIJZYNJY7xLBwSze0UjhPLnWfj2GF2EpT0jmzaJKIWKHLsaSSajf35bcYnA==}
     engines: {node: '>=v12.22.7'}
 
-  semver@7.7.2:
-    resolution: {integrity: sha512-RF0Fw+rO5AMf9MAyaRXI4AV0Ulj5lMHqVxxdSgiVbixSCXoEmmX/jk0CuJw4+3SqroYO9VoUh+HcuJivvtJemA==}
+  semver@7.8.6:
+    resolution: {integrity: sha512-9lpSSU4Mly3mrtruwLs1eLK6+gzbzqeBFwRNjIjE+9LuDpWdYctrQlQ3ej1Ilgi7gknpsTRnPoLP8DpCHqHIJw==}
     engines: {node: '>=10'}
     hasBin: true
 
-  serialize-javascript@6.0.2:
-    resolution: {integrity: sha512-Saa1xPByTTq2gdeFZYLLo+RFE35NHZkAbqZeWNd3BpzppeVisAqpDjcp8dyf6uIvEqJRd46jemmyA4iFIeVk8g==}
+  serialize-javascript@7.1.7:
+    resolution: {integrity: sha512-1UgUFZEUwMlyfcBUsxdfjTLgmoOP0WRIdmcMUbolVmy/SuL85kt1KUaz2TepFLrG+May/bOCEae8Cm8zq4RtAQ==}
+    engines: {node: '>=20.0.0'}
 
   set-function-length@1.2.2:
     resolution: {integrity: sha512-pgRc4hJ4/sNjWCSS9AmnS40x3bNMDTknHgL5UaMBTMyJnU90EgWh1Rz+MC9eFu4BuN/UwZjKQuY/1v3rM7HMfg==}
@@ -2405,9 +2404,6 @@ packages:
     resolution: {integrity: sha512-6x6dK6zJdpTzF4sQeNYxwtvBzf6Eg4GtlesS94HOvTudUeyK2WXAaIfmDgsyslYrRBeFIlsi54AYsFGUuhmvrQ==}
     engines: {node: '>= 0.4'}
 
-  siginfo@2.0.0:
-    resolution: {integrity: sha512-ybx0WO1/8bSBLEWXZvEd7gMW3Sn3JFlW3TvX1nREbDLRNQNaeNN8WK0meBwPdAaOI7TtRRRJn/Es1zhrrCHu7g==}
-
   signal-exit@4.1.0:
     resolution: {integrity: sha512-bzyZ1e88w9O1iNJbKnOlvYTrWPDl46O1bG0D3XInv+9tkPrxrN8jUUTiFlDkkmKWgn1M6CfIA13SuGqOa9Korw==}
     engines: {node: '>=14'}
@@ -2416,15 +2412,16 @@ packages:
     resolution: {integrity: sha512-g9Q1haeby36OSStwb4ntCGGGaKsaVSjQ68fBxoQcutl5fS1vuY18H3wSt3jFyFtrkx+Kz0V1G85A4MyAdDMi2Q==}
     engines: {node: '>=8'}
 
-  smob@1.5.0:
-    resolution: {integrity: sha512-g6T+p7QO8npa+/hNx9ohv1E5pVCmWrVCUzUXJyLdMmftX6ER0oiWY/w9knEonLpnOp6b6FenKnMfR8gqwWdwig==}
-
-  source-map-js@1.2.1:
-    resolution: {integrity: sha512-UXWMKhLOwVKb728IUtQPXxfYU+usdybtUrK/8uGE8CQMvrhOpwvzDBwj0QhSL7MQc7vIsISBG8VQ8+IDQxpfQA==}
-    engines: {node: '>=0.10.0'}
+  smob@1.6.2:
+    resolution: {integrity: sha512-RQsvleCbF8cVHEv+xuDGaA4pOizFqJ0GgjtMSRo6oP8pnN7WsigHgVGey6aILRBKv4W2YOMHLqbKdnB6hpB9fw==}
+    engines: {node: '>=20.0.0'}
 
   source-map-js@1.2.4:
     resolution: {integrity: sha512-J7ZjMvHd9O1fcT/5V09QWaaSl2BbWx3F6O08spde82Namf9UB0GxRVIPiNbVsdKkoizHiSpTodo3vp2bAy91MA==}
+    engines: {node: '>=6.0.0'}
+
+  source-map-js@1.3.0:
+    resolution: {integrity: sha512-pdUVfIWcK0kCgK831ibqkZDcL7I9zljjOu0TQFnA+fiQ6y1CYqYB7RkTOHHO45FGMg5P/Mvk/+4ToQ7gAYAL5Q==}
     engines: {node: '>=6.0.0'}
 
   source-map-support@0.5.21:
@@ -2440,11 +2437,8 @@ packages:
   sprintf-js@1.0.3:
     resolution: {integrity: sha512-D9cPgkvLlV3t3IzL0D0YLvGA9Ahk4PcvVwUbN0dSGr1aP0Nrt4AEnTUbuGvquEC0mA64Gqt1fzirlRs5ibXx8g==}
 
-  stackback@0.0.2:
-    resolution: {integrity: sha512-1XMJE5fQo1jGH6Y/7ebnwPOBEkIEnT4QF32d5R1+VXdXveM0IBMJt8zfaxX1P3QhVwrYe+576+jkANtSS2mBbw==}
-
-  std-env@3.10.0:
-    resolution: {integrity: sha512-5GS12FdOZNliM5mAOxFRg7Ir0pWz8MdpYm6AY6VPkGpbA7ZzmbzNcBJQ0GPvvyWgcY7QAhCgf9Uy89I03faLkg==}
+  std-env@4.3.0:
+    resolution: {integrity: sha512-OtU/EgQ1kIm5KwqQpBC6ZEMXrZRui11w8zgfTWp8cdO9B8OaPsbA8bTHO2P+HNo1VlUTGMVBwPhydu6poeXiag==}
 
   stream-browserify@3.0.0:
     resolution: {integrity: sha512-H73RAHsVBapbim0tU2JwwOiXUj+fikfiaoYAKHF3VJfA0pe2BCzkhAHBlLG6REzE+2WNZcxOXjK7lkso+9euLA==}
@@ -2469,15 +2463,12 @@ packages:
     resolution: {integrity: sha512-vavAMRXOgBVNF6nyEEmL3DBK19iRpDcoIwW+swQ+CbGiu7lju6t+JklA1MHweoWtadgt4ISVUsXLyDq34ddcwA==}
     engines: {node: '>=4'}
 
-  strip-literal@3.1.0:
-    resolution: {integrity: sha512-8r3mkIM/2+PpjHoOtiAW8Rg3jJLHaV7xPwG+YRGrv6FP0wwk/toTpATxWYOW0BKdWwl82VT2tFYi5DlROa0Mxg==}
-
   supports-preserve-symlinks-flag@1.0.0:
     resolution: {integrity: sha512-ot0WnXS9fgdkgIcePe6RHNk1WA8+muPa6cSjeR3V8K27q9BB1rTE3R1p7Hv0z1ZyAc8s6Vvv8DIyWf681MAt0w==}
     engines: {node: '>= 0.4'}
 
-  svgo@3.3.2:
-    resolution: {integrity: sha512-OoohrmuUlBs8B8o6MB2Aevn+pRIH9zDALSR+6hhqVfa6fRwG/Qw9VUMSMW9VNg2CFc/MTIfabtdOVl9ODIJjpw==}
+  svgo@3.3.5:
+    resolution: {integrity: sha512-8SQMzdrvWaD8deUmrnYB+ASyxBVgWUOilg+A75nE/76WdLpj6LopCwiAVvkzkcqy/9b7t2Mg7faFLjg0ZRcZ3w==}
     engines: {node: '>=14.0.0'}
     hasBin: true
 
@@ -2488,8 +2479,8 @@ packages:
     resolution: {integrity: sha512-wK0Ri4fOGjv/XPy8SBHZChl8CM7uMc5VML7SqiQ0zG7+J5Vr+RMQDoHa2CNT6KHUnTGIXH34UDMkPzAUyapBZg==}
     engines: {node: '>=8'}
 
-  terser@5.44.0:
-    resolution: {integrity: sha512-nIVck8DK+GM/0Frwd+nIhZ84pR/BX7rmXMfYwyg+Sri5oGVE99/E3KvXqpC2xHFxyqXyGHTKBSioxxplrO4I4w==}
+  terser@5.51.4:
+    resolution: {integrity: sha512-VPi1CkDvCWLGUVIToctNBG+NdHbSXwOPjHJnQ3pdB0XknaldnI76wSkAFOGxV2ZdkzOP5d6gpQ5c58XvDghRvw==}
     engines: {node: '>=10'}
     hasBin: true
 
@@ -2497,33 +2488,23 @@ packages:
     resolution: {integrity: sha512-9phl76Cqm6FhSX9Xe1ZUAMLtm1BLkKj2Qd5ApyWkXzsMRaA7dgr81kf4wJmQf/hAvg8EEyJxDo3du/0KlhPiKQ==}
     engines: {node: '>=0.6.0'}
 
-  tinybench@2.9.0:
-    resolution: {integrity: sha512-0+DUvqWMValLmha6lr4kD8iAMK1HzV0/aKnCtWb9v9641TnP/MFb7Pc2bxoxQjTXAErryXVgUOfv2YqNllqGeg==}
+  tinybench@6.2.6:
+    resolution: {integrity: sha512-0VTuwLCnhglnPcrN1N4QAE2OIjYP25YJy6/o5YEYG6I9vrJ+z60WX4tLgozOyxo4M5P0XwLO/SnwPfH+mlR/Yg==}
+    engines: {node: '>=20.0.0'}
 
-  tinyexec@0.3.2:
-    resolution: {integrity: sha512-KQQR9yN7R5+OSwaK0XQoj22pwHoTlgYqmUscPYoknOoWCWfj/5/ABTMRi69FrKU5ffPVh5QcFikpWJI/P1ocHA==}
+  tinyexec@1.6.0:
+    resolution: {integrity: sha512-0NVlXz0MHQ2c6UkCEgasj3w0M8hMj3KBF1Gy35yH0yJtOowfcoRj3pei9jZYJz5a4Z4MMLL/S7/5d2Tg0fX4Cw==}
+    engines: {node: '>=18'}
 
   tinyglobby@0.2.17:
     resolution: {integrity: sha512-wXR/dYpcqKmfWpEdZjiKJOwCNFndD0DMnrW/cYjVGttEkBfVgcLFHoNrlj47mjOVic9yyNu65alsgF4NQyTa2g==}
     engines: {node: '>=12.0.0'}
 
-  tinypool@1.1.1:
-    resolution: {integrity: sha512-Zba82s87IFq9A9XmjiX5uZA/ARWDrB03OHlq+Vw1fSdt0I+4/Kutwy8BP4Y/y/aORMo61FQ0vIb5j44vSo5Pkg==}
-    engines: {node: ^18.0.0 || >=20.0.0}
+  tldts-core@7.6.10:
+    resolution: {integrity: sha512-vzgx1/xfJPXPeq9CsQn1iWvAAlwRiMuy62EXUNo8Sxgb5T2BHKhSt0uFLmx0OCTIECZS5qwaRz1IdolM4UneRA==}
 
-  tinyrainbow@2.0.0:
-    resolution: {integrity: sha512-op4nsTR47R6p0vMUUoYl/a+ljLFVtlfaXkLQmqfLR1qHma1h/ysYk4hEXZ880bf2CYgTskvTa/e196Vd5dDQXw==}
-    engines: {node: '>=14.0.0'}
-
-  tinyspy@4.0.6:
-    resolution: {integrity: sha512-u8KszXvGfU68hVcZpRHKG28T0krMuv2G5nDhiHaMLen/gIuFEgIJhaJuO69qjnXg5paSrbPMFfx3brNuN8eVSg==}
-    engines: {node: '>=14.0.0'}
-
-  tldts-core@6.1.86:
-    resolution: {integrity: sha512-Je6p7pkk+KMzMv2XXKmAE3McmolOQFdxkKw0R8EYNr7sELW46JqnNeTX8ybPiQgvg1ymCoF8LXs5fzFaZvJPTA==}
-
-  tldts@6.1.86:
-    resolution: {integrity: sha512-WMi/OQ2axVTf/ykqCQgXiIct+mSQDFdH2fkwhPwgEwvJ1kSzZRiinb0zF2Xb8u4+OqPChmyI6MEu4EezNJz+FQ==}
+  tldts@7.6.10:
+    resolution: {integrity: sha512-wtF8fVtodOhD/V/JmDIE9HrE1y6tTaLWlCQXHiJ3C7dMEMQqd6QPVMnY4zHlYaLwHZ27vrNSMkb2HAGgPobH7Q==}
     hasBin: true
 
   to-buffer@1.2.2:
@@ -2534,13 +2515,13 @@ packages:
     resolution: {integrity: sha512-65P7iz6X5yEr1cwcgvQxbbIw7Uk3gOy5dIdtZ4rDveLqhrdJP+Li/Hx6tyK0NEb+2GCyneCMJiGqrADCSNk8sQ==}
     engines: {node: '>=8.0'}
 
-  tough-cookie@5.1.2:
-    resolution: {integrity: sha512-FVDYdxtnj0G6Qm/DhNPSb8Ju59ULcup3tuJxkFb5K8Bv2pUXILbf0xZWU8PX8Ov19OXljbUyveOFwRMwkXzO+A==}
+  tough-cookie@6.1.1:
+    resolution: {integrity: sha512-rc1lW5ADTz0l5vDXcz/9SU9ud2n5c3eNyDHOaQjf1Qxiu6F4s/DcyCDRsRQ1E2jrgxrS9ig3WhK50nZtuoQ0Dw==}
     engines: {node: '>=16'}
 
-  tr46@5.1.1:
-    resolution: {integrity: sha512-hdF5ZgjTqgAntKkklYw0R03MG2x/bSzTtkxmIRw/sTNV8YXsCJ1tfLAX23lhxhHJlEf3CRCOCGGWw3vI3GaSPw==}
-    engines: {node: '>=18'}
+  tr46@6.0.0:
+    resolution: {integrity: sha512-bLVMLPtstlZ4iMQHpFHTR7GAGj2jxi8Dg0s2h2MafAE4uSWF98FC/3MomU51iQAMf8/qDUbKWf5GxuvvVcXEhw==}
+    engines: {node: '>=20'}
 
   tslib@2.8.1:
     resolution: {integrity: sha512-oJFu94HQb+KVduSUQL7wnpmqnfmLsOA/nAh6b6EH0wCEoK0/mPeXU6c3wKDV83MkOuHPRHtSXKKU99IBazS/2w==}
@@ -2570,6 +2551,10 @@ packages:
   undici-types@7.14.0:
     resolution: {integrity: sha512-QQiYxHuyZ9gQUIrmPo3IA+hUl4KYk8uSA7cHrcKd/l3p1OTpZcM0Tbp9x7FAtXdAYhlasd60ncPpgu6ihG6TOA==}
 
+  undici@7.30.5:
+    resolution: {integrity: sha512-i3Q7zyqV+qOwVSWUtILr0mXTQt0oUevFobbyCKiQ2MZKgYufbel4+RtdTcfvFt89g0kIaLkTzuYsNZNrUNnwHA==}
+    engines: {node: '>=20.18.1'}
+
   universalify@0.1.2:
     resolution: {integrity: sha512-rBJeI5CXAlmy1pV+617WB9J63U6XcazHHF2f2dbJix4XzpUF0RS3Zbj0FGIOCAva5P/d/GBOYaACQ1w+0azUkg==}
     engines: {node: '>= 4.0.0'}
@@ -2584,55 +2569,10 @@ packages:
   util@0.12.5:
     resolution: {integrity: sha512-kZf/K6hEIrWHI6XqOFUiiMa+79wE/D8Q+NCNAWclkyg3b4d2k7s0QGepNjiABc+aR3N1PAyHL7p6UcLY6LmrnA==}
 
-  vite-node@3.2.4:
-    resolution: {integrity: sha512-EbKSKh+bh1E1IFxeO0pg1n4dvoOTt0UDiXMd/qn++r98+jPO1xtJilvXldeuQ8giIB5IkpjCgMleHMNEsGH6pg==}
-    engines: {node: ^18.0.0 || ^20.0.0 || >=22.0.0}
-    hasBin: true
-
   vite-plugin-node-polyfills@0.25.0:
     resolution: {integrity: sha512-rHZ324W3LhfGPxWwQb2N048TThB6nVvnipsqBUJEzh3R9xeK9KI3si+GMQxCuAcpPJBVf0LpDtJ+beYzB3/chg==}
     peerDependencies:
       vite: ^2.0.0 || ^3.0.0 || ^4.0.0 || ^5.0.0 || ^6.0.0 || ^7.0.0
-
-  vite@7.3.8:
-    resolution: {integrity: sha512-3tTi78MAKhVk9h+YZVXMQ8POmneJuE97QUPAWtJghHzhH7BAyiqQOC2KZh1DWOsu/USB2cRXhznPByaabvYXfw==}
-    engines: {node: ^20.19.0 || >=22.12.0}
-    hasBin: true
-    peerDependencies:
-      '@types/node': ^20.19.0 || >=22.12.0
-      jiti: '>=1.21.0'
-      less: ^4.0.0
-      lightningcss: ^1.21.0
-      sass: ^1.70.0
-      sass-embedded: ^1.70.0
-      stylus: '>=0.54.8'
-      sugarss: ^5.0.0
-      terser: ^5.16.0
-      tsx: ^4.8.1
-      yaml: ^2.4.2
-    peerDependenciesMeta:
-      '@types/node':
-        optional: true
-      jiti:
-        optional: true
-      less:
-        optional: true
-      lightningcss:
-        optional: true
-      sass:
-        optional: true
-      sass-embedded:
-        optional: true
-      stylus:
-        optional: true
-      sugarss:
-        optional: true
-      terser:
-        optional: true
-      tsx:
-        optional: true
-      yaml:
-        optional: true
 
   vite@8.4.0:
     resolution: {integrity: sha512-X2nUJg+9cutlz3hzqyO6p+WTwk9H257DjwAEf9EQYUFrQbDItmetadi9gYmb+l7VDy4r3VXLUnmLTwuPmzejDw==}
@@ -2677,26 +2617,39 @@ packages:
       yaml:
         optional: true
 
-  vitest@3.2.7:
-    resolution: {integrity: sha512-KrxIJ62Fd89gfysR4WotlgZABiz2dqFPgqGzX7s+CwsqLFomRH7777ZcrOD6+WVAh7khPQP41A+BKbpcJFrdEg==}
-    engines: {node: ^18.0.0 || ^20.0.0 || >=22.0.0}
+  vitest@5.1.2:
+    resolution: {integrity: sha512-VIa2wXV208WraXUbzH+dQUrGcFpPuaiRA8HlhXS8R6/sy9cynw6OMqGj8fmAlH1hot7huTCtWUE14+FdXU3eLw==}
+    engines: {node: ^22.12.0 || ^24.0.0 || >=26.0.0}
     hasBin: true
     peerDependencies:
       '@edge-runtime/vm': '*'
-      '@types/debug': ^4.1.12
-      '@types/node': ^18.0.0 || ^20.0.0 || >=22.0.0
-      '@vitest/browser': 3.2.7
-      '@vitest/ui': 3.2.7
+      '@opentelemetry/api': ^1.9.0
+      '@types/node': ^22.0.0 || >=24.0.0
+      '@vitest/browser-playwright': 5.1.2
+      '@vitest/browser-preview': 5.1.2
+      '@vitest/browser-webdriverio': ^5.0.0-beta.5 || >=5.0.0
+      '@vitest/coverage-istanbul': 5.1.2
+      '@vitest/coverage-v8': 5.1.2
+      '@vitest/ui': 5.1.2
       happy-dom: '*'
       jsdom: '*'
+      vite: ^6.4.0 || ^7.0.0 || ^8.0.0
     peerDependenciesMeta:
       '@edge-runtime/vm':
         optional: true
-      '@types/debug':
+      '@opentelemetry/api':
         optional: true
       '@types/node':
         optional: true
-      '@vitest/browser':
+      '@vitest/browser-playwright':
+        optional: true
+      '@vitest/browser-preview':
+        optional: true
+      '@vitest/browser-webdriverio':
+        optional: true
+      '@vitest/coverage-istanbul':
+        optional: true
+      '@vitest/coverage-v8':
         optional: true
       '@vitest/ui':
         optional: true
@@ -2712,22 +2665,17 @@ packages:
     resolution: {integrity: sha512-o8qghlI8NZHU1lLPrpi2+Uq7abh4GGPpYANlalzWxyWteJOCsr/P+oPBA49TOLu5FTZO4d3F9MnWJfiMo4BkmA==}
     engines: {node: '>=18'}
 
-  webidl-conversions@7.0.0:
-    resolution: {integrity: sha512-VwddBukDzu71offAQR975unBIGqfKZpM+8ZX6ySk8nYhVoo5CYaZyzt3YBvYtRtO+aoGlqxPg/B87NGVZ/fu6g==}
-    engines: {node: '>=12'}
+  webidl-conversions@8.0.1:
+    resolution: {integrity: sha512-BMhLD/Sw+GbJC21C/UgyaZX41nPt8bUTg+jWyDeg7e7YN4xOM05YPSIXceACnXVtqyEw/LMClUQMtMZ+PGGpqQ==}
+    engines: {node: '>=20'}
 
-  whatwg-encoding@3.1.1:
-    resolution: {integrity: sha512-6qN4hJdMwfYBtE3YBTTHhoeuUrDBPZmbQaxWAqSALV/MeEnR5z1xd8UKud2RAkFoPkmB+hli1TZSnyi84xz1vQ==}
-    engines: {node: '>=18'}
-    deprecated: Use @exodus/bytes instead for a more spec-conformant and faster implementation
+  whatwg-mimetype@5.0.0:
+    resolution: {integrity: sha512-sXcNcHOC51uPGF0P/D4NVtrkjSU2fNsm9iog4ZvZJsL3rjoDAzXZhkm2MWt1y+PUdggKAYVoMAIYcs78wJ51Cw==}
+    engines: {node: '>=20'}
 
-  whatwg-mimetype@4.0.0:
-    resolution: {integrity: sha512-QaKxh0eNIi2mE9p2vEdzfagOKHCcj1pJ56EEHGQOVxp8r9/iszLUUV7v89x9O1p/T+NlTM5W7jW6+cz4Fq1YVg==}
-    engines: {node: '>=18'}
-
-  whatwg-url@14.2.0:
-    resolution: {integrity: sha512-De72GdQZzNTUBBChsXueQUnPKDkg/5A5zp7pFDuQAj5UFoENpiACU0wlCvzpAGnTkj++ihpKwKyYewn/XNUbKw==}
-    engines: {node: '>=18'}
+  whatwg-url@16.0.1:
+    resolution: {integrity: sha512-1to4zXBxmXHV3IiSSEInrreIlu02vUOvrhxJJH5vcxYTBDAx51cqZiKdyTxlecdKNSjj8EcxGBxNf6Vg+945gw==}
+    engines: {node: ^20.19.0 || ^22.12.0 || >=24.0.0}
 
   which-typed-array@1.1.24:
     resolution: {integrity: sha512-wk4Mf4pR5mRP7eYuuTBCIQ9d0ud2Fv2jRLQpfgnRjbOxAFHmjKFValgTpitVKzJJS8ajnYQV2Du1SZ8j6b/EUQ==}
@@ -2738,22 +2686,10 @@ packages:
     engines: {node: '>= 8'}
     hasBin: true
 
-  why-is-node-running@2.3.0:
-    resolution: {integrity: sha512-hUrmaWBdVDcxvYqnyh09zunKzROWjbZTiNy8dBEjkS7ehEDQibXJ7XvlmtbwuTclUiIyN+CyXQD4Vmko8fNm8w==}
-    engines: {node: '>=8'}
+  why-is-node-running@3.2.1:
+    resolution: {integrity: sha512-Tb2FUhB4vUsGQlfSquQLYkApkuPAFQXGFzxWKHHumVz2dK+X1RUm/HnID4+TfIGYJ1kTcwOaCk/buYCEJr6YjQ==}
+    engines: {node: '>=20.11'}
     hasBin: true
-
-  ws@8.23.0:
-    resolution: {integrity: sha512-wCkmX8QMOrKjgO8HW2WyDbTSGeqkocxgDzS9iR79rEAexty6/2qzilx3Ag8Tqf9ykop3irLKle0MtVn5qjVnoQ==}
-    engines: {node: '>=10.0.0'}
-    peerDependencies:
-      bufferutil: ^4.0.1
-      utf-8-validate: '>=5.0.2'
-    peerDependenciesMeta:
-      bufferutil:
-        optional: true
-      utf-8-validate:
-        optional: true
 
   xml-name-validator@5.0.0:
     resolution: {integrity: sha512-EvGK8EJ3DhaHfbRlETOWAS5pO9MZITeauHKJyb8wyajUfQUenkIg2MvLDTZ4T/TgIcm3HU0TFBgWWboAZ30UHg==}
@@ -2772,13 +2708,25 @@ packages:
 
 snapshots:
 
-  '@asamuzakjp/css-color@3.2.0':
+  '@asamuzakjp/css-color@5.1.11':
     dependencies:
-      '@csstools/css-calc': 2.1.4(@csstools/css-parser-algorithms@3.0.5(@csstools/css-tokenizer@3.0.4))(@csstools/css-tokenizer@3.0.4)
-      '@csstools/css-color-parser': 3.1.0(@csstools/css-parser-algorithms@3.0.5(@csstools/css-tokenizer@3.0.4))(@csstools/css-tokenizer@3.0.4)
-      '@csstools/css-parser-algorithms': 3.0.5(@csstools/css-tokenizer@3.0.4)
-      '@csstools/css-tokenizer': 3.0.4
-      lru-cache: 10.4.3
+      '@asamuzakjp/generational-cache': 1.0.1
+      '@csstools/css-calc': 3.4.4(@csstools/css-parser-algorithms@4.0.3(@csstools/css-tokenizer@4.0.3))(@csstools/css-tokenizer@4.0.3)
+      '@csstools/css-color-parser': 4.2.8(@csstools/css-parser-algorithms@4.0.3(@csstools/css-tokenizer@4.0.3))(@csstools/css-tokenizer@4.0.3)
+      '@csstools/css-parser-algorithms': 4.0.3(@csstools/css-tokenizer@4.0.3)
+      '@csstools/css-tokenizer': 4.0.3
+
+  '@asamuzakjp/dom-selector@7.1.1':
+    dependencies:
+      '@asamuzakjp/generational-cache': 1.0.1
+      '@asamuzakjp/nwsapi': 2.3.9
+      bidi-js: 1.1.0
+      css-tree: 3.2.1
+      is-potential-custom-element-name: 1.0.1
+
+  '@asamuzakjp/generational-cache@1.0.1': {}
+
+  '@asamuzakjp/nwsapi@2.3.9': {}
 
   '@babel/code-frame@7.27.1':
     dependencies:
@@ -2805,6 +2753,10 @@ snapshots:
       '@babel/helper-string-parser': 7.29.15
       '@babel/helper-validator-identifier': 7.29.7
 
+  '@bramus/specificity@2.4.7':
+    dependencies:
+      css-tree: 3.2.1
+
   '@changesets/apply-release-plan@7.1.1':
     dependencies:
       '@changesets/config': 3.1.4
@@ -2819,7 +2771,7 @@ snapshots:
       outdent: 0.5.0
       prettier: 2.8.8
       resolve-from: 5.0.0
-      semver: 7.7.2
+      semver: 7.8.6
 
   '@changesets/assemble-release-plan@6.0.10':
     dependencies:
@@ -2828,13 +2780,13 @@ snapshots:
       '@changesets/should-skip-package': 0.1.2
       '@changesets/types': 6.1.0
       '@manypkg/get-packages': 1.1.3
-      semver: 7.7.2
+      semver: 7.8.6
 
   '@changesets/changelog-git@0.2.1':
     dependencies:
       '@changesets/types': 6.1.0
 
-  '@changesets/cli@2.31.0(@types/node@24.7.0)':
+  '@changesets/cli@2.31.1(@types/node@24.7.0)':
     dependencies:
       '@changesets/apply-release-plan': 7.1.1
       '@changesets/assemble-release-plan': 6.0.10
@@ -2859,7 +2811,7 @@ snapshots:
       package-manager-detector: 0.2.11
       picocolors: 1.1.1
       resolve-from: 5.0.0
-      semver: 7.7.2
+      semver: 7.8.6
       spawndamnit: 3.0.1
       term-size: 2.2.1
     transitivePeerDependencies:
@@ -2885,7 +2837,7 @@ snapshots:
       '@changesets/types': 6.1.0
       '@manypkg/get-packages': 1.1.3
       picocolors: 1.1.1
-      semver: 7.7.2
+      semver: 7.8.6
 
   '@changesets/get-release-plan@4.0.16':
     dependencies:
@@ -2913,7 +2865,7 @@ snapshots:
   '@changesets/parse@0.4.3':
     dependencies:
       '@changesets/types': 6.1.0
-      js-yaml: 4.2.0
+      js-yaml: 4.3.3
 
   '@changesets/pre@2.0.2':
     dependencies:
@@ -2948,25 +2900,29 @@ snapshots:
       human-id: 4.1.3
       prettier: 2.8.8
 
-  '@csstools/color-helpers@5.1.0': {}
+  '@csstools/color-helpers@6.1.3': {}
 
-  '@csstools/css-calc@2.1.4(@csstools/css-parser-algorithms@3.0.5(@csstools/css-tokenizer@3.0.4))(@csstools/css-tokenizer@3.0.4)':
+  '@csstools/css-calc@3.4.4(@csstools/css-parser-algorithms@4.0.3(@csstools/css-tokenizer@4.0.3))(@csstools/css-tokenizer@4.0.3)':
     dependencies:
-      '@csstools/css-parser-algorithms': 3.0.5(@csstools/css-tokenizer@3.0.4)
-      '@csstools/css-tokenizer': 3.0.4
+      '@csstools/css-parser-algorithms': 4.0.3(@csstools/css-tokenizer@4.0.3)
+      '@csstools/css-tokenizer': 4.0.3
 
-  '@csstools/css-color-parser@3.1.0(@csstools/css-parser-algorithms@3.0.5(@csstools/css-tokenizer@3.0.4))(@csstools/css-tokenizer@3.0.4)':
+  '@csstools/css-color-parser@4.2.8(@csstools/css-parser-algorithms@4.0.3(@csstools/css-tokenizer@4.0.3))(@csstools/css-tokenizer@4.0.3)':
     dependencies:
-      '@csstools/color-helpers': 5.1.0
-      '@csstools/css-calc': 2.1.4(@csstools/css-parser-algorithms@3.0.5(@csstools/css-tokenizer@3.0.4))(@csstools/css-tokenizer@3.0.4)
-      '@csstools/css-parser-algorithms': 3.0.5(@csstools/css-tokenizer@3.0.4)
-      '@csstools/css-tokenizer': 3.0.4
+      '@csstools/color-helpers': 6.1.3
+      '@csstools/css-calc': 3.4.4(@csstools/css-parser-algorithms@4.0.3(@csstools/css-tokenizer@4.0.3))(@csstools/css-tokenizer@4.0.3)
+      '@csstools/css-parser-algorithms': 4.0.3(@csstools/css-tokenizer@4.0.3)
+      '@csstools/css-tokenizer': 4.0.3
 
-  '@csstools/css-parser-algorithms@3.0.5(@csstools/css-tokenizer@3.0.4)':
+  '@csstools/css-parser-algorithms@4.0.3(@csstools/css-tokenizer@4.0.3)':
     dependencies:
-      '@csstools/css-tokenizer': 3.0.4
+      '@csstools/css-tokenizer': 4.0.3
 
-  '@csstools/css-tokenizer@3.0.4': {}
+  '@csstools/css-syntax-patches-for-csstree@1.1.17(css-tree@3.2.1)':
+    optionalDependencies:
+      css-tree: 3.2.1
+
+  '@csstools/css-tokenizer@4.0.3': {}
 
   '@esbuild/aix-ppc64@0.25.10':
     optional: true
@@ -3202,6 +3158,8 @@ snapshots:
   '@esbuild/win32-x64@0.28.2':
     optional: true
 
+  '@exodus/bytes@1.16.0': {}
+
   '@floating-ui/core@1.8.0':
     dependencies:
       '@floating-ui/utils': 0.2.12
@@ -3213,15 +3171,15 @@ snapshots:
 
   '@floating-ui/utils@0.2.12': {}
 
-  '@fluixi-ui/appearance@0.1.0-alpha.10(@babel/parser@7.29.15)(@fluixi/core@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/head@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/jsx@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114)(@fluixi/router@1.0.0-alpha.114)(@fluixi/server@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/head@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/storage@1.0.0-alpha.114))(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114)(vite@8.4.0(@types/node@24.7.0)(esbuild@0.28.2)(terser@5.44.0)(tsx@4.20.6))':
+  '@fluixi-ui/appearance@0.1.0-alpha.10(@babel/parser@7.29.15)(@fluixi/core@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/head@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/jsx@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114)(@fluixi/router@1.0.0-alpha.114)(@fluixi/server@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/head@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/storage@1.0.0-alpha.114))(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114)(vite@8.4.0(@types/node@24.7.0)(esbuild@0.28.2)(terser@5.51.4)(tsx@4.20.6))':
     dependencies:
       '@fluixi-ui/kit': 0.2.0-alpha.6(@fluixi/core@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/head@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/jsx@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114)(@fluixi/router@1.0.0-alpha.114)(@fluixi/server@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/head@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/storage@1.0.0-alpha.114))(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114)
-      '@fluixi-ui/label': 0.2.0-alpha.26(@babel/parser@7.29.15)(@fluixi/core@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/head@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/jsx@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114)(@fluixi/router@1.0.0-alpha.114)(@fluixi/server@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/head@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/storage@1.0.0-alpha.114))(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114)(vite@8.4.0(@types/node@24.7.0)(esbuild@0.28.2)(terser@5.44.0)(tsx@4.20.6))
-      '@fluixi-ui/layout': 0.1.0-alpha.18(@babel/parser@7.29.15)(@fluixi/core@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/head@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/jsx@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114)(@fluixi/router@1.0.0-alpha.114)(@fluixi/server@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/head@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/storage@1.0.0-alpha.114))(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114)(vite@8.4.0(@types/node@24.7.0)(esbuild@0.28.2)(terser@5.44.0)(tsx@4.20.6))
-      '@fluixi-ui/select': 0.2.0-alpha.28(@babel/parser@7.29.15)(@fluixi/core@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/head@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/jsx@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114)(@fluixi/router@1.0.0-alpha.114)(@fluixi/server@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/head@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/storage@1.0.0-alpha.114))(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114)(vite@8.4.0(@types/node@24.7.0)(esbuild@0.28.2)(terser@5.44.0)(tsx@4.20.6))
-      '@fluixi-ui/slider': 0.2.0-alpha.26(@babel/parser@7.29.15)(@fluixi/core@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/head@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/jsx@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114)(@fluixi/router@1.0.0-alpha.114)(@fluixi/server@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/head@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/storage@1.0.0-alpha.114))(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114)(vite@8.4.0(@types/node@24.7.0)(esbuild@0.28.2)(terser@5.44.0)(tsx@4.20.6))
+      '@fluixi-ui/label': 0.2.0-alpha.26(@babel/parser@7.29.15)(@fluixi/core@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/head@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/jsx@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114)(@fluixi/router@1.0.0-alpha.114)(@fluixi/server@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/head@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/storage@1.0.0-alpha.114))(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114)(vite@8.4.0(@types/node@24.7.0)(esbuild@0.28.2)(terser@5.51.4)(tsx@4.20.6))
+      '@fluixi-ui/layout': 0.1.0-alpha.18(@babel/parser@7.29.15)(@fluixi/core@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/head@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/jsx@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114)(@fluixi/router@1.0.0-alpha.114)(@fluixi/server@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/head@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/storage@1.0.0-alpha.114))(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114)(vite@8.4.0(@types/node@24.7.0)(esbuild@0.28.2)(terser@5.51.4)(tsx@4.20.6))
+      '@fluixi-ui/select': 0.2.0-alpha.28(@babel/parser@7.29.15)(@fluixi/core@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/head@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/jsx@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114)(@fluixi/router@1.0.0-alpha.114)(@fluixi/server@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/head@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/storage@1.0.0-alpha.114))(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114)(vite@8.4.0(@types/node@24.7.0)(esbuild@0.28.2)(terser@5.51.4)(tsx@4.20.6))
+      '@fluixi-ui/slider': 0.2.0-alpha.26(@babel/parser@7.29.15)(@fluixi/core@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/head@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/jsx@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114)(@fluixi/router@1.0.0-alpha.114)(@fluixi/server@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/head@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/storage@1.0.0-alpha.114))(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114)(vite@8.4.0(@types/node@24.7.0)(esbuild@0.28.2)(terser@5.51.4)(tsx@4.20.6))
       '@fluixi-ui/theme': 0.1.0-alpha.20(@fluixi/core@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/head@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/jsx@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114)(@fluixi/router@1.0.0-alpha.114)(@fluixi/server@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/head@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/storage@1.0.0-alpha.114))(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114)
-      '@fluixi-ui/toggle-group': 0.2.0-alpha.26(@babel/parser@7.29.15)(@fluixi/core@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/head@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/jsx@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114)(@fluixi/router@1.0.0-alpha.114)(@fluixi/server@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/head@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/storage@1.0.0-alpha.114))(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114)(vite@8.4.0(@types/node@24.7.0)(esbuild@0.28.2)(terser@5.44.0)(tsx@4.20.6))
+      '@fluixi-ui/toggle-group': 0.2.0-alpha.26(@babel/parser@7.29.15)(@fluixi/core@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/head@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/jsx@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114)(@fluixi/router@1.0.0-alpha.114)(@fluixi/server@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/head@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/storage@1.0.0-alpha.114))(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114)(vite@8.4.0(@types/node@24.7.0)(esbuild@0.28.2)(terser@5.51.4)(tsx@4.20.6))
       '@fluixi-ui/tokens': 0.4.0-alpha.25(@fluixi/core@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/head@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/jsx@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114)(@fluixi/router@1.0.0-alpha.114)(@fluixi/server@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/head@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/storage@1.0.0-alpha.114))(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114)
       '@fluixi/core': 1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/head@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/jsx@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114)(@fluixi/router@1.0.0-alpha.114)(@fluixi/server@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/head@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/storage@1.0.0-alpha.114)
       '@fluixi/dom': 1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114)
@@ -3230,9 +3188,9 @@ snapshots:
       - '@babel/parser'
       - vite
 
-  '@fluixi-ui/button@0.2.0-alpha.26(@babel/parser@7.29.15)(@fluixi/core@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/head@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/jsx@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114)(@fluixi/router@1.0.0-alpha.114)(@fluixi/server@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/head@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/storage@1.0.0-alpha.114))(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114)(vite@8.4.0(@types/node@24.7.0)(esbuild@0.28.2)(terser@5.44.0)(tsx@4.20.6))':
+  '@fluixi-ui/button@0.2.0-alpha.26(@babel/parser@7.29.15)(@fluixi/core@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/head@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/jsx@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114)(@fluixi/router@1.0.0-alpha.114)(@fluixi/server@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/head@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/storage@1.0.0-alpha.114))(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114)(vite@8.4.0(@types/node@24.7.0)(esbuild@0.28.2)(terser@5.51.4)(tsx@4.20.6))':
     dependencies:
-      '@fluixi-ui/fx': 0.1.0-alpha.15(@babel/parser@7.29.15)(@fluixi/core@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/head@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/jsx@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114)(@fluixi/router@1.0.0-alpha.114)(@fluixi/server@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/head@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/storage@1.0.0-alpha.114))(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114)(vite@8.4.0(@types/node@24.7.0)(esbuild@0.28.2)(terser@5.44.0)(tsx@4.20.6))
+      '@fluixi-ui/fx': 0.1.0-alpha.15(@babel/parser@7.29.15)(@fluixi/core@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/head@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/jsx@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114)(@fluixi/router@1.0.0-alpha.114)(@fluixi/server@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/head@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/storage@1.0.0-alpha.114))(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114)(vite@8.4.0(@types/node@24.7.0)(esbuild@0.28.2)(terser@5.51.4)(tsx@4.20.6))
       '@fluixi-ui/kit': 0.2.0-alpha.6(@fluixi/core@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/head@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/jsx@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114)(@fluixi/router@1.0.0-alpha.114)(@fluixi/server@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/head@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/storage@1.0.0-alpha.114))(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114)
       '@fluixi-ui/primitives': 0.2.0-alpha.14(@fluixi/core@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/head@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/jsx@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114)(@fluixi/router@1.0.0-alpha.114)(@fluixi/server@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/head@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/storage@1.0.0-alpha.114))(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114)
       '@fluixi-ui/tokens': 0.4.0-alpha.25(@fluixi/core@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/head@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/jsx@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114)(@fluixi/router@1.0.0-alpha.114)(@fluixi/server@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/head@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/storage@1.0.0-alpha.114))(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114)
@@ -3243,20 +3201,20 @@ snapshots:
       - '@babel/parser'
       - vite
 
-  '@fluixi-ui/fx@0.1.0-alpha.15(@babel/parser@7.29.15)(@fluixi/core@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/head@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/jsx@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114)(@fluixi/router@1.0.0-alpha.114)(@fluixi/server@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/head@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/storage@1.0.0-alpha.114))(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114)(vite@8.4.0(@types/node@24.7.0)(esbuild@0.28.2)(terser@5.44.0)(tsx@4.20.6))':
+  '@fluixi-ui/fx@0.1.0-alpha.15(@babel/parser@7.29.15)(@fluixi/core@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/head@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/jsx@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114)(@fluixi/router@1.0.0-alpha.114)(@fluixi/server@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/head@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/storage@1.0.0-alpha.114))(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114)(vite@8.4.0(@types/node@24.7.0)(esbuild@0.28.2)(terser@5.51.4)(tsx@4.20.6))':
     dependencies:
       '@fluixi-ui/tokens': 0.4.0-alpha.25(@fluixi/core@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/head@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/jsx@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114)(@fluixi/router@1.0.0-alpha.114)(@fluixi/server@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/head@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/storage@1.0.0-alpha.114))(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114)
       '@fluixi/reactive': 1.0.0-alpha.114
     optionalDependencies:
       '@babel/parser': 7.29.15
-      vite: 8.4.0(@types/node@24.7.0)(esbuild@0.28.2)(terser@5.44.0)(tsx@4.20.6)
+      vite: 8.4.0(@types/node@24.7.0)(esbuild@0.28.2)(terser@5.51.4)(tsx@4.20.6)
     transitivePeerDependencies:
       - '@fluixi/core'
       - '@fluixi/dom'
 
-  '@fluixi-ui/input@0.2.0-alpha.26(@babel/parser@7.29.15)(@fluixi/core@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/head@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/jsx@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114)(@fluixi/router@1.0.0-alpha.114)(@fluixi/server@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/head@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/storage@1.0.0-alpha.114))(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114)(vite@8.4.0(@types/node@24.7.0)(esbuild@0.28.2)(terser@5.44.0)(tsx@4.20.6))':
+  '@fluixi-ui/input@0.2.0-alpha.26(@babel/parser@7.29.15)(@fluixi/core@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/head@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/jsx@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114)(@fluixi/router@1.0.0-alpha.114)(@fluixi/server@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/head@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/storage@1.0.0-alpha.114))(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114)(vite@8.4.0(@types/node@24.7.0)(esbuild@0.28.2)(terser@5.51.4)(tsx@4.20.6))':
     dependencies:
-      '@fluixi-ui/fx': 0.1.0-alpha.15(@babel/parser@7.29.15)(@fluixi/core@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/head@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/jsx@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114)(@fluixi/router@1.0.0-alpha.114)(@fluixi/server@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/head@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/storage@1.0.0-alpha.114))(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114)(vite@8.4.0(@types/node@24.7.0)(esbuild@0.28.2)(terser@5.44.0)(tsx@4.20.6))
+      '@fluixi-ui/fx': 0.1.0-alpha.15(@babel/parser@7.29.15)(@fluixi/core@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/head@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/jsx@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114)(@fluixi/router@1.0.0-alpha.114)(@fluixi/server@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/head@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/storage@1.0.0-alpha.114))(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114)(vite@8.4.0(@types/node@24.7.0)(esbuild@0.28.2)(terser@5.51.4)(tsx@4.20.6))
       '@fluixi-ui/kit': 0.2.0-alpha.6(@fluixi/core@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/head@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/jsx@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114)(@fluixi/router@1.0.0-alpha.114)(@fluixi/server@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/head@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/storage@1.0.0-alpha.114))(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114)
       '@fluixi-ui/primitives': 0.2.0-alpha.14(@fluixi/core@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/head@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/jsx@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114)(@fluixi/router@1.0.0-alpha.114)(@fluixi/server@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/head@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/storage@1.0.0-alpha.114))(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114)
       '@fluixi-ui/tokens': 0.4.0-alpha.25(@fluixi/core@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/head@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/jsx@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114)(@fluixi/router@1.0.0-alpha.114)(@fluixi/server@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/head@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/storage@1.0.0-alpha.114))(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114)
@@ -3273,9 +3231,9 @@ snapshots:
       '@fluixi/dom': 1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114)
       '@fluixi/reactive': 1.0.0-alpha.114
 
-  '@fluixi-ui/label@0.2.0-alpha.26(@babel/parser@7.29.15)(@fluixi/core@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/head@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/jsx@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114)(@fluixi/router@1.0.0-alpha.114)(@fluixi/server@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/head@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/storage@1.0.0-alpha.114))(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114)(vite@8.4.0(@types/node@24.7.0)(esbuild@0.28.2)(terser@5.44.0)(tsx@4.20.6))':
+  '@fluixi-ui/label@0.2.0-alpha.26(@babel/parser@7.29.15)(@fluixi/core@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/head@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/jsx@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114)(@fluixi/router@1.0.0-alpha.114)(@fluixi/server@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/head@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/storage@1.0.0-alpha.114))(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114)(vite@8.4.0(@types/node@24.7.0)(esbuild@0.28.2)(terser@5.51.4)(tsx@4.20.6))':
     dependencies:
-      '@fluixi-ui/fx': 0.1.0-alpha.15(@babel/parser@7.29.15)(@fluixi/core@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/head@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/jsx@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114)(@fluixi/router@1.0.0-alpha.114)(@fluixi/server@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/head@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/storage@1.0.0-alpha.114))(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114)(vite@8.4.0(@types/node@24.7.0)(esbuild@0.28.2)(terser@5.44.0)(tsx@4.20.6))
+      '@fluixi-ui/fx': 0.1.0-alpha.15(@babel/parser@7.29.15)(@fluixi/core@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/head@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/jsx@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114)(@fluixi/router@1.0.0-alpha.114)(@fluixi/server@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/head@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/storage@1.0.0-alpha.114))(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114)(vite@8.4.0(@types/node@24.7.0)(esbuild@0.28.2)(terser@5.51.4)(tsx@4.20.6))
       '@fluixi-ui/kit': 0.2.0-alpha.6(@fluixi/core@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/head@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/jsx@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114)(@fluixi/router@1.0.0-alpha.114)(@fluixi/server@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/head@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/storage@1.0.0-alpha.114))(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114)
       '@fluixi-ui/tokens': 0.4.0-alpha.25(@fluixi/core@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/head@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/jsx@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114)(@fluixi/router@1.0.0-alpha.114)(@fluixi/server@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/head@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/storage@1.0.0-alpha.114))(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114)
       '@fluixi/core': 1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/head@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/jsx@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114)(@fluixi/router@1.0.0-alpha.114)(@fluixi/server@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/head@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/storage@1.0.0-alpha.114)
@@ -3285,9 +3243,9 @@ snapshots:
       - '@babel/parser'
       - vite
 
-  '@fluixi-ui/layout@0.1.0-alpha.18(@babel/parser@7.29.15)(@fluixi/core@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/head@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/jsx@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114)(@fluixi/router@1.0.0-alpha.114)(@fluixi/server@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/head@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/storage@1.0.0-alpha.114))(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114)(vite@8.4.0(@types/node@24.7.0)(esbuild@0.28.2)(terser@5.44.0)(tsx@4.20.6))':
+  '@fluixi-ui/layout@0.1.0-alpha.18(@babel/parser@7.29.15)(@fluixi/core@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/head@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/jsx@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114)(@fluixi/router@1.0.0-alpha.114)(@fluixi/server@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/head@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/storage@1.0.0-alpha.114))(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114)(vite@8.4.0(@types/node@24.7.0)(esbuild@0.28.2)(terser@5.51.4)(tsx@4.20.6))':
     dependencies:
-      '@fluixi-ui/fx': 0.1.0-alpha.15(@babel/parser@7.29.15)(@fluixi/core@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/head@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/jsx@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114)(@fluixi/router@1.0.0-alpha.114)(@fluixi/server@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/head@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/storage@1.0.0-alpha.114))(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114)(vite@8.4.0(@types/node@24.7.0)(esbuild@0.28.2)(terser@5.44.0)(tsx@4.20.6))
+      '@fluixi-ui/fx': 0.1.0-alpha.15(@babel/parser@7.29.15)(@fluixi/core@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/head@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/jsx@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114)(@fluixi/router@1.0.0-alpha.114)(@fluixi/server@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/head@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/storage@1.0.0-alpha.114))(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114)(vite@8.4.0(@types/node@24.7.0)(esbuild@0.28.2)(terser@5.51.4)(tsx@4.20.6))
       '@fluixi-ui/polymorphic': 0.2.0-alpha.1(@fluixi/core@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/head@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/jsx@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114)(@fluixi/router@1.0.0-alpha.114)(@fluixi/server@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/head@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/storage@1.0.0-alpha.114))(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114)
       '@fluixi-ui/tokens': 0.4.0-alpha.25(@fluixi/core@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/head@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/jsx@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114)(@fluixi/router@1.0.0-alpha.114)(@fluixi/server@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/head@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/storage@1.0.0-alpha.114))(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114)
       '@fluixi/core': 1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/head@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/jsx@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114)(@fluixi/router@1.0.0-alpha.114)(@fluixi/server@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/head@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/storage@1.0.0-alpha.114)
@@ -3297,9 +3255,9 @@ snapshots:
       - '@babel/parser'
       - vite
 
-  '@fluixi-ui/listbox@0.2.0-alpha.26(@babel/parser@7.29.15)(@fluixi/core@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/head@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/jsx@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114)(@fluixi/router@1.0.0-alpha.114)(@fluixi/server@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/head@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/storage@1.0.0-alpha.114))(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114)(vite@8.4.0(@types/node@24.7.0)(esbuild@0.28.2)(terser@5.44.0)(tsx@4.20.6))':
+  '@fluixi-ui/listbox@0.2.0-alpha.26(@babel/parser@7.29.15)(@fluixi/core@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/head@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/jsx@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114)(@fluixi/router@1.0.0-alpha.114)(@fluixi/server@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/head@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/storage@1.0.0-alpha.114))(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114)(vite@8.4.0(@types/node@24.7.0)(esbuild@0.28.2)(terser@5.51.4)(tsx@4.20.6))':
     dependencies:
-      '@fluixi-ui/fx': 0.1.0-alpha.15(@babel/parser@7.29.15)(@fluixi/core@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/head@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/jsx@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114)(@fluixi/router@1.0.0-alpha.114)(@fluixi/server@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/head@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/storage@1.0.0-alpha.114))(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114)(vite@8.4.0(@types/node@24.7.0)(esbuild@0.28.2)(terser@5.44.0)(tsx@4.20.6))
+      '@fluixi-ui/fx': 0.1.0-alpha.15(@babel/parser@7.29.15)(@fluixi/core@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/head@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/jsx@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114)(@fluixi/router@1.0.0-alpha.114)(@fluixi/server@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/head@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/storage@1.0.0-alpha.114))(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114)(vite@8.4.0(@types/node@24.7.0)(esbuild@0.28.2)(terser@5.51.4)(tsx@4.20.6))
       '@fluixi-ui/kit': 0.2.0-alpha.6(@fluixi/core@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/head@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/jsx@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114)(@fluixi/router@1.0.0-alpha.114)(@fluixi/server@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/head@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/storage@1.0.0-alpha.114))(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114)
       '@fluixi-ui/primitives': 0.2.0-alpha.14(@fluixi/core@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/head@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/jsx@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114)(@fluixi/router@1.0.0-alpha.114)(@fluixi/server@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/head@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/storage@1.0.0-alpha.114))(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114)
       '@fluixi-ui/tokens': 0.4.0-alpha.25(@fluixi/core@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/head@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/jsx@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114)(@fluixi/router@1.0.0-alpha.114)(@fluixi/server@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/head@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/storage@1.0.0-alpha.114))(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114)
@@ -3326,11 +3284,11 @@ snapshots:
     transitivePeerDependencies:
       - '@fluixi/dom'
 
-  '@fluixi-ui/select@0.2.0-alpha.28(@babel/parser@7.29.15)(@fluixi/core@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/head@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/jsx@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114)(@fluixi/router@1.0.0-alpha.114)(@fluixi/server@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/head@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/storage@1.0.0-alpha.114))(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114)(vite@8.4.0(@types/node@24.7.0)(esbuild@0.28.2)(terser@5.44.0)(tsx@4.20.6))':
+  '@fluixi-ui/select@0.2.0-alpha.28(@babel/parser@7.29.15)(@fluixi/core@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/head@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/jsx@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114)(@fluixi/router@1.0.0-alpha.114)(@fluixi/server@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/head@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/storage@1.0.0-alpha.114))(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114)(vite@8.4.0(@types/node@24.7.0)(esbuild@0.28.2)(terser@5.51.4)(tsx@4.20.6))':
     dependencies:
-      '@fluixi-ui/fx': 0.1.0-alpha.15(@babel/parser@7.29.15)(@fluixi/core@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/head@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/jsx@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114)(@fluixi/router@1.0.0-alpha.114)(@fluixi/server@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/head@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/storage@1.0.0-alpha.114))(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114)(vite@8.4.0(@types/node@24.7.0)(esbuild@0.28.2)(terser@5.44.0)(tsx@4.20.6))
+      '@fluixi-ui/fx': 0.1.0-alpha.15(@babel/parser@7.29.15)(@fluixi/core@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/head@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/jsx@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114)(@fluixi/router@1.0.0-alpha.114)(@fluixi/server@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/head@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/storage@1.0.0-alpha.114))(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114)(vite@8.4.0(@types/node@24.7.0)(esbuild@0.28.2)(terser@5.51.4)(tsx@4.20.6))
       '@fluixi-ui/kit': 0.2.0-alpha.6(@fluixi/core@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/head@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/jsx@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114)(@fluixi/router@1.0.0-alpha.114)(@fluixi/server@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/head@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/storage@1.0.0-alpha.114))(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114)
-      '@fluixi-ui/listbox': 0.2.0-alpha.26(@babel/parser@7.29.15)(@fluixi/core@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/head@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/jsx@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114)(@fluixi/router@1.0.0-alpha.114)(@fluixi/server@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/head@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/storage@1.0.0-alpha.114))(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114)(vite@8.4.0(@types/node@24.7.0)(esbuild@0.28.2)(terser@5.44.0)(tsx@4.20.6))
+      '@fluixi-ui/listbox': 0.2.0-alpha.26(@babel/parser@7.29.15)(@fluixi/core@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/head@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/jsx@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114)(@fluixi/router@1.0.0-alpha.114)(@fluixi/server@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/head@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/storage@1.0.0-alpha.114))(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114)(vite@8.4.0(@types/node@24.7.0)(esbuild@0.28.2)(terser@5.51.4)(tsx@4.20.6))
       '@fluixi-ui/primitives': 0.2.0-alpha.14(@fluixi/core@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/head@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/jsx@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114)(@fluixi/router@1.0.0-alpha.114)(@fluixi/server@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/head@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/storage@1.0.0-alpha.114))(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114)
       '@fluixi-ui/tokens': 0.4.0-alpha.25(@fluixi/core@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/head@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/jsx@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114)(@fluixi/router@1.0.0-alpha.114)(@fluixi/server@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/head@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/storage@1.0.0-alpha.114))(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114)
       '@fluixi/core': 1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/head@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/jsx@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114)(@fluixi/router@1.0.0-alpha.114)(@fluixi/server@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/head@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/storage@1.0.0-alpha.114)
@@ -3340,9 +3298,9 @@ snapshots:
       - '@babel/parser'
       - vite
 
-  '@fluixi-ui/slider@0.2.0-alpha.26(@babel/parser@7.29.15)(@fluixi/core@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/head@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/jsx@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114)(@fluixi/router@1.0.0-alpha.114)(@fluixi/server@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/head@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/storage@1.0.0-alpha.114))(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114)(vite@8.4.0(@types/node@24.7.0)(esbuild@0.28.2)(terser@5.44.0)(tsx@4.20.6))':
+  '@fluixi-ui/slider@0.2.0-alpha.26(@babel/parser@7.29.15)(@fluixi/core@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/head@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/jsx@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114)(@fluixi/router@1.0.0-alpha.114)(@fluixi/server@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/head@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/storage@1.0.0-alpha.114))(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114)(vite@8.4.0(@types/node@24.7.0)(esbuild@0.28.2)(terser@5.51.4)(tsx@4.20.6))':
     dependencies:
-      '@fluixi-ui/fx': 0.1.0-alpha.15(@babel/parser@7.29.15)(@fluixi/core@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/head@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/jsx@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114)(@fluixi/router@1.0.0-alpha.114)(@fluixi/server@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/head@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/storage@1.0.0-alpha.114))(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114)(vite@8.4.0(@types/node@24.7.0)(esbuild@0.28.2)(terser@5.44.0)(tsx@4.20.6))
+      '@fluixi-ui/fx': 0.1.0-alpha.15(@babel/parser@7.29.15)(@fluixi/core@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/head@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/jsx@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114)(@fluixi/router@1.0.0-alpha.114)(@fluixi/server@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/head@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/storage@1.0.0-alpha.114))(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114)(vite@8.4.0(@types/node@24.7.0)(esbuild@0.28.2)(terser@5.51.4)(tsx@4.20.6))
       '@fluixi-ui/kit': 0.2.0-alpha.6(@fluixi/core@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/head@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/jsx@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114)(@fluixi/router@1.0.0-alpha.114)(@fluixi/server@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/head@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/storage@1.0.0-alpha.114))(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114)
       '@fluixi-ui/tokens': 0.4.0-alpha.25(@fluixi/core@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/head@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/jsx@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114)(@fluixi/router@1.0.0-alpha.114)(@fluixi/server@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/head@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/storage@1.0.0-alpha.114))(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114)
       '@fluixi/core': 1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/head@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/jsx@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114)(@fluixi/router@1.0.0-alpha.114)(@fluixi/server@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/head@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/storage@1.0.0-alpha.114)
@@ -3352,9 +3310,9 @@ snapshots:
       - '@babel/parser'
       - vite
 
-  '@fluixi-ui/styles@0.1.0-alpha.9(@babel/parser@7.29.15)(@fluixi/core@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/head@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/jsx@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114)(@fluixi/router@1.0.0-alpha.114)(@fluixi/server@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/head@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/storage@1.0.0-alpha.114))(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114)(vite@8.4.0(@types/node@24.7.0)(esbuild@0.28.2)(terser@5.44.0)(tsx@4.20.6))':
+  '@fluixi-ui/styles@0.1.0-alpha.9(@babel/parser@7.29.15)(@fluixi/core@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/head@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/jsx@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114)(@fluixi/router@1.0.0-alpha.114)(@fluixi/server@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/head@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/storage@1.0.0-alpha.114))(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114)(vite@8.4.0(@types/node@24.7.0)(esbuild@0.28.2)(terser@5.51.4)(tsx@4.20.6))':
     dependencies:
-      '@fluixi-ui/button': 0.2.0-alpha.26(@babel/parser@7.29.15)(@fluixi/core@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/head@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/jsx@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114)(@fluixi/router@1.0.0-alpha.114)(@fluixi/server@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/head@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/storage@1.0.0-alpha.114))(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114)(vite@8.4.0(@types/node@24.7.0)(esbuild@0.28.2)(terser@5.44.0)(tsx@4.20.6))
+      '@fluixi-ui/button': 0.2.0-alpha.26(@babel/parser@7.29.15)(@fluixi/core@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/head@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/jsx@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114)(@fluixi/router@1.0.0-alpha.114)(@fluixi/server@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/head@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/storage@1.0.0-alpha.114))(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114)(vite@8.4.0(@types/node@24.7.0)(esbuild@0.28.2)(terser@5.51.4)(tsx@4.20.6))
       '@fluixi-ui/tokens': 0.4.0-alpha.25(@fluixi/core@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/head@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/jsx@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114)(@fluixi/router@1.0.0-alpha.114)(@fluixi/server@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/head@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/storage@1.0.0-alpha.114))(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114)
     transitivePeerDependencies:
       - '@babel/parser'
@@ -3372,9 +3330,9 @@ snapshots:
       '@fluixi/dom': 1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114)
       '@fluixi/reactive': 1.0.0-alpha.114
 
-  '@fluixi-ui/toggle-group@0.2.0-alpha.26(@babel/parser@7.29.15)(@fluixi/core@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/head@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/jsx@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114)(@fluixi/router@1.0.0-alpha.114)(@fluixi/server@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/head@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/storage@1.0.0-alpha.114))(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114)(vite@8.4.0(@types/node@24.7.0)(esbuild@0.28.2)(terser@5.44.0)(tsx@4.20.6))':
+  '@fluixi-ui/toggle-group@0.2.0-alpha.26(@babel/parser@7.29.15)(@fluixi/core@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/head@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/jsx@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114)(@fluixi/router@1.0.0-alpha.114)(@fluixi/server@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/head@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/storage@1.0.0-alpha.114))(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114)(vite@8.4.0(@types/node@24.7.0)(esbuild@0.28.2)(terser@5.51.4)(tsx@4.20.6))':
     dependencies:
-      '@fluixi-ui/fx': 0.1.0-alpha.15(@babel/parser@7.29.15)(@fluixi/core@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/head@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/jsx@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114)(@fluixi/router@1.0.0-alpha.114)(@fluixi/server@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/head@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/storage@1.0.0-alpha.114))(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114)(vite@8.4.0(@types/node@24.7.0)(esbuild@0.28.2)(terser@5.44.0)(tsx@4.20.6))
+      '@fluixi-ui/fx': 0.1.0-alpha.15(@babel/parser@7.29.15)(@fluixi/core@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/head@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/jsx@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114)(@fluixi/router@1.0.0-alpha.114)(@fluixi/server@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/head@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/storage@1.0.0-alpha.114))(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114)(vite@8.4.0(@types/node@24.7.0)(esbuild@0.28.2)(terser@5.51.4)(tsx@4.20.6))
       '@fluixi-ui/kit': 0.2.0-alpha.6(@fluixi/core@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/head@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/jsx@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114)(@fluixi/router@1.0.0-alpha.114)(@fluixi/server@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/head@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/storage@1.0.0-alpha.114))(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114)
       '@fluixi-ui/primitives': 0.2.0-alpha.14(@fluixi/core@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/head@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/jsx@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114)(@fluixi/router@1.0.0-alpha.114)(@fluixi/server@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/head@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/storage@1.0.0-alpha.114))(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114)
       '@fluixi-ui/tokens': 0.4.0-alpha.25(@fluixi/core@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/head@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/jsx@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114)(@fluixi/router@1.0.0-alpha.114)(@fluixi/server@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/head@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/storage@1.0.0-alpha.114))(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114)
@@ -3393,9 +3351,9 @@ snapshots:
     transitivePeerDependencies:
       - '@fluixi/dom'
 
-  '@fluixi/cli@1.0.0-alpha.114(f1e7f476552626e880f623d3ef29b10b)':
+  '@fluixi/cli@1.0.0-alpha.114(28b01e30eab81d2333b785cd2858b755)':
     dependencies:
-      '@fluixi/start': 1.0.0-alpha.114(3d4b5f651d0c0586d4824e925148bd3b)
+      '@fluixi/start': 1.0.0-alpha.114(82b07a628f228783a806645e59e9052d)
       '@fluixi/ts-plugin': 1.0.0-alpha.114
       typescript-api: typescript@6.0.3
     optionalDependencies:
@@ -3463,7 +3421,7 @@ snapshots:
       '@fluixi/head': 1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114)
       '@fluixi/reactive': 1.0.0-alpha.114
 
-  '@fluixi/start@1.0.0-alpha.114(3d4b5f651d0c0586d4824e925148bd3b)':
+  '@fluixi/start@1.0.0-alpha.114(82b07a628f228783a806645e59e9052d)':
     dependencies:
       '@fluixi/compiler': 1.0.0-alpha.114
       '@fluixi/core': 1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/head@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/jsx@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114)(@fluixi/router@1.0.0-alpha.114)(@fluixi/server@1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/head@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/storage@1.0.0-alpha.114)
@@ -3472,10 +3430,10 @@ snapshots:
       '@fluixi/head': 1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114)
       '@fluixi/reactive': 1.0.0-alpha.114
       '@fluixi/server': 1.0.0-alpha.114(@fluixi/dom@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/head@1.0.0-alpha.114(@fluixi/reactive@1.0.0-alpha.114))(@fluixi/reactive@1.0.0-alpha.114)
-      '@fluixi/vite-plugin': 1.0.0-alpha.114(vite@8.4.0(@types/node@24.7.0)(esbuild@0.28.2)(terser@5.44.0)(tsx@4.20.6))
+      '@fluixi/vite-plugin': 1.0.0-alpha.114(vite@8.4.0(@types/node@24.7.0)(esbuild@0.28.2)(terser@5.51.4)(tsx@4.20.6))
       esbuild: 0.27.7
-      vite: 8.4.0(@types/node@24.7.0)(esbuild@0.28.2)(terser@5.44.0)(tsx@4.20.6)
-      vite-plugin-node-polyfills: 0.25.0(rollup@4.52.4)(vite@8.4.0(@types/node@24.7.0)(esbuild@0.28.2)(terser@5.44.0)(tsx@4.20.6))
+      vite: 8.4.0(@types/node@24.7.0)(esbuild@0.28.2)(terser@5.51.4)(tsx@4.20.6)
+      vite-plugin-node-polyfills: 0.25.0(rollup@4.71.1)(vite@8.4.0(@types/node@24.7.0)(esbuild@0.28.2)(terser@5.51.4)(tsx@4.20.6))
     transitivePeerDependencies:
       - '@babel/core'
       - '@babel/generator'
@@ -3501,12 +3459,12 @@ snapshots:
 
   '@fluixi/utils@1.0.0-alpha.114': {}
 
-  '@fluixi/vite-plugin@1.0.0-alpha.114(vite@8.4.0(@types/node@24.7.0)(esbuild@0.28.2)(terser@5.44.0)(tsx@4.20.6))':
+  '@fluixi/vite-plugin@1.0.0-alpha.114(vite@8.4.0(@types/node@24.7.0)(esbuild@0.28.2)(terser@5.51.4)(tsx@4.20.6))':
     dependencies:
       '@fluixi/compiler': 1.0.0-alpha.114
       '@fluixi/devtools': 1.0.0-alpha.114
     optionalDependencies:
-      vite: 8.4.0(@types/node@24.7.0)(esbuild@0.28.2)(terser@5.44.0)(tsx@4.20.6)
+      vite: 8.4.0(@types/node@24.7.0)(esbuild@0.28.2)(terser@5.51.4)(tsx@4.20.6)
     transitivePeerDependencies:
       - '@babel/core'
       - '@babel/generator'
@@ -3522,10 +3480,10 @@ snapshots:
 
   '@jridgewell/gen-mapping@0.3.13':
     dependencies:
-      '@jridgewell/sourcemap-codec': 1.5.5
+      '@jridgewell/sourcemap-codec': 1.6.0
       '@jridgewell/trace-mapping': 0.3.31
 
-  '@jridgewell/resolve-uri@3.1.2': {}
+  '@jridgewell/resolve-uri@3.1.3': {}
 
   '@jridgewell/source-map@0.3.11':
     dependencies:
@@ -3534,10 +3492,12 @@ snapshots:
 
   '@jridgewell/sourcemap-codec@1.5.5': {}
 
+  '@jridgewell/sourcemap-codec@1.6.0': {}
+
   '@jridgewell/trace-mapping@0.3.31':
     dependencies:
-      '@jridgewell/resolve-uri': 3.1.2
-      '@jridgewell/sourcemap-codec': 1.5.5
+      '@jridgewell/resolve-uri': 3.1.3
+      '@jridgewell/sourcemap-codec': 1.6.0
 
   '@manypkg/find-root@1.1.0':
     dependencies:
@@ -3621,134 +3581,144 @@ snapshots:
 
   '@rolldown/pluginutils@1.1.1': {}
 
-  '@rollup/plugin-commonjs@28.0.6(rollup@4.52.4)':
+  '@rollup/plugin-commonjs@28.0.6(rollup@4.71.1)':
     dependencies:
-      '@rollup/pluginutils': 5.3.0(rollup@4.52.4)
+      '@rollup/pluginutils': 5.3.0(rollup@4.71.1)
       commondir: 1.0.1
       estree-walker: 2.0.2
-      fdir: 6.5.0(picomatch@4.0.3)
+      fdir: 6.5.0(picomatch@4.0.7)
       is-reference: 1.2.1
       magic-string: 0.30.19
-      picomatch: 4.0.3
+      picomatch: 4.0.7
     optionalDependencies:
-      rollup: 4.52.4
+      rollup: 4.71.1
 
-  '@rollup/plugin-inject@5.0.5(rollup@4.52.4)':
+  '@rollup/plugin-inject@5.0.5(rollup@4.71.1)':
     dependencies:
-      '@rollup/pluginutils': 5.3.0(rollup@4.52.4)
+      '@rollup/pluginutils': 5.3.0(rollup@4.71.1)
       estree-walker: 2.0.2
       magic-string: 0.30.19
     optionalDependencies:
-      rollup: 4.52.4
+      rollup: 4.71.1
 
-  '@rollup/plugin-json@6.1.0(rollup@4.52.4)':
+  '@rollup/plugin-json@6.1.0(rollup@4.71.1)':
     dependencies:
-      '@rollup/pluginutils': 5.3.0(rollup@4.52.4)
+      '@rollup/pluginutils': 5.3.0(rollup@4.71.1)
     optionalDependencies:
-      rollup: 4.52.4
+      rollup: 4.71.1
 
-  '@rollup/plugin-node-resolve@16.0.2(rollup@4.52.4)':
+  '@rollup/plugin-node-resolve@16.0.2(rollup@4.71.1)':
     dependencies:
-      '@rollup/pluginutils': 5.3.0(rollup@4.52.4)
+      '@rollup/pluginutils': 5.3.0(rollup@4.71.1)
       '@types/resolve': 1.20.2
       deepmerge: 4.3.1
       is-module: 1.0.0
       resolve: 1.22.10
     optionalDependencies:
-      rollup: 4.52.4
+      rollup: 4.71.1
 
-  '@rollup/plugin-terser@0.4.4(rollup@4.52.4)':
+  '@rollup/plugin-terser@1.1.0(rollup@4.71.1)':
     dependencies:
-      serialize-javascript: 6.0.2
-      smob: 1.5.0
-      terser: 5.44.0
+      serialize-javascript: 7.1.7
+      smob: 1.6.2
+      terser: 5.51.4
     optionalDependencies:
-      rollup: 4.52.4
+      rollup: 4.71.1
 
-  '@rollup/plugin-typescript@12.1.4(rollup@4.52.4)(tslib@2.8.1)(typescript@5.9.3)':
+  '@rollup/plugin-typescript@12.1.4(rollup@4.71.1)(tslib@2.8.1)(typescript@5.9.3)':
     dependencies:
-      '@rollup/pluginutils': 5.3.0(rollup@4.52.4)
+      '@rollup/pluginutils': 5.3.0(rollup@4.71.1)
       resolve: 1.22.10
       typescript: 5.9.3
     optionalDependencies:
-      rollup: 4.52.4
+      rollup: 4.71.1
       tslib: 2.8.1
 
-  '@rollup/pluginutils@5.3.0(rollup@4.52.4)':
+  '@rollup/pluginutils@5.3.0(rollup@4.71.1)':
     dependencies:
       '@types/estree': 1.0.8
       estree-walker: 2.0.2
-      picomatch: 4.0.3
+      picomatch: 4.0.7
     optionalDependencies:
-      rollup: 4.52.4
+      rollup: 4.71.1
 
-  '@rollup/rollup-android-arm-eabi@4.52.4':
+  '@rollup/rollup-android-arm-eabi@4.71.1':
     optional: true
 
-  '@rollup/rollup-android-arm64@4.52.4':
+  '@rollup/rollup-android-arm64@4.71.1':
     optional: true
 
-  '@rollup/rollup-darwin-arm64@4.52.4':
+  '@rollup/rollup-android-x64@4.71.1':
     optional: true
 
-  '@rollup/rollup-darwin-x64@4.52.4':
+  '@rollup/rollup-darwin-arm64@4.71.1':
     optional: true
 
-  '@rollup/rollup-freebsd-arm64@4.52.4':
+  '@rollup/rollup-darwin-x64@4.71.1':
     optional: true
 
-  '@rollup/rollup-freebsd-x64@4.52.4':
+  '@rollup/rollup-freebsd-arm64@4.71.1':
     optional: true
 
-  '@rollup/rollup-linux-arm-gnueabihf@4.52.4':
+  '@rollup/rollup-freebsd-x64@4.71.1':
     optional: true
 
-  '@rollup/rollup-linux-arm-musleabihf@4.52.4':
+  '@rollup/rollup-linux-arm-gnueabihf@4.71.1':
     optional: true
 
-  '@rollup/rollup-linux-arm64-gnu@4.52.4':
+  '@rollup/rollup-linux-arm-musleabihf@4.71.1':
     optional: true
 
-  '@rollup/rollup-linux-arm64-musl@4.52.4':
+  '@rollup/rollup-linux-arm64-gnu@4.71.1':
     optional: true
 
-  '@rollup/rollup-linux-loong64-gnu@4.52.4':
+  '@rollup/rollup-linux-arm64-musl@4.71.1':
     optional: true
 
-  '@rollup/rollup-linux-ppc64-gnu@4.52.4':
+  '@rollup/rollup-linux-loong64-gnu@4.71.1':
     optional: true
 
-  '@rollup/rollup-linux-riscv64-gnu@4.52.4':
+  '@rollup/rollup-linux-loong64-musl@4.71.1':
     optional: true
 
-  '@rollup/rollup-linux-riscv64-musl@4.52.4':
+  '@rollup/rollup-linux-ppc64-gnu@4.71.1':
     optional: true
 
-  '@rollup/rollup-linux-s390x-gnu@4.52.4':
+  '@rollup/rollup-linux-ppc64-musl@4.71.1':
     optional: true
 
-  '@rollup/rollup-linux-x64-gnu@4.52.4':
+  '@rollup/rollup-linux-riscv64-gnu@4.71.1':
     optional: true
 
-  '@rollup/rollup-linux-x64-musl@4.52.4':
+  '@rollup/rollup-linux-riscv64-musl@4.71.1':
     optional: true
 
-  '@rollup/rollup-openharmony-arm64@4.52.4':
+  '@rollup/rollup-linux-s390x-gnu@4.71.1':
     optional: true
 
-  '@rollup/rollup-win32-arm64-msvc@4.52.4':
+  '@rollup/rollup-linux-x64-gnu@4.71.1':
     optional: true
 
-  '@rollup/rollup-win32-ia32-msvc@4.52.4':
+  '@rollup/rollup-linux-x64-musl@4.71.1':
     optional: true
 
-  '@rollup/rollup-win32-x64-gnu@4.52.4':
+  '@rollup/rollup-openbsd-x64@4.71.1':
     optional: true
 
-  '@rollup/rollup-win32-x64-msvc@4.52.4':
+  '@rollup/rollup-openharmony-arm64@4.71.1':
     optional: true
 
-  '@trysound/sax@0.2.0': {}
+  '@rollup/rollup-win32-arm64-msvc@4.71.1':
+    optional: true
+
+  '@rollup/rollup-win32-ia32-msvc@4.71.1':
+    optional: true
+
+  '@rollup/rollup-win32-x64-gnu@4.71.1':
+    optional: true
+
+  '@rollup/rollup-win32-x64-msvc@4.71.1':
+    optional: true
 
   '@types/chai@5.2.3':
     dependencies:
@@ -3756,6 +3726,8 @@ snapshots:
       assertion-error: 2.0.1
 
   '@types/deep-eql@4.0.2': {}
+
+  '@types/estree@1.0.11': {}
 
   '@types/estree@1.0.8': {}
 
@@ -3771,53 +3743,20 @@ snapshots:
 
   '@types/resolve@1.20.2': {}
 
-  '@vitest/expect@3.2.7':
+  '@vitest/mocker@5.1.2(vite@8.4.0(@types/node@24.7.0)(esbuild@0.28.2)(terser@5.51.4)(tsx@4.20.6))':
     dependencies:
-      '@types/chai': 5.2.3
-      '@vitest/spy': 3.2.7
-      '@vitest/utils': 3.2.7
-      chai: 5.3.3
-      tinyrainbow: 2.0.0
-
-  '@vitest/mocker@3.2.7(vite@7.3.8(@types/node@24.7.0)(lightningcss@1.33.0)(terser@5.44.0)(tsx@4.20.6))':
-    dependencies:
-      '@vitest/spy': 3.2.7
+      '@jridgewell/trace-mapping': 0.3.31
+      '@vitest/spy': 5.1.2
       estree-walker: 3.0.3
-      magic-string: 0.30.19
+      magic-string: 1.5.4
     optionalDependencies:
-      vite: 7.3.8(@types/node@24.7.0)(lightningcss@1.33.0)(terser@5.44.0)(tsx@4.20.6)
+      vite: 8.4.0(@types/node@24.7.0)(esbuild@0.28.2)(terser@5.51.4)(tsx@4.20.6)
 
-  '@vitest/pretty-format@3.2.7':
-    dependencies:
-      tinyrainbow: 2.0.0
+  '@vitest/spy@5.1.2': {}
 
-  '@vitest/runner@3.2.7':
-    dependencies:
-      '@vitest/utils': 3.2.7
-      pathe: 2.0.3
-      strip-literal: 3.1.0
+  '@xmldom/xmldom@0.8.15': {}
 
-  '@vitest/snapshot@3.2.7':
-    dependencies:
-      '@vitest/pretty-format': 3.2.7
-      magic-string: 0.30.19
-      pathe: 2.0.3
-
-  '@vitest/spy@3.2.7':
-    dependencies:
-      tinyspy: 4.0.6
-
-  '@vitest/utils@3.2.7':
-    dependencies:
-      '@vitest/pretty-format': 3.2.7
-      loupe: 3.2.1
-      tinyrainbow: 2.0.0
-
-  '@xmldom/xmldom@0.8.11': {}
-
-  acorn@8.15.0: {}
-
-  agent-base@7.1.4: {}
+  acorn@8.19.2: {}
 
   ansi-colors@4.1.3: {}
 
@@ -3856,6 +3795,10 @@ snapshots:
   better-path-resolve@1.0.0:
     dependencies:
       is-windows: 1.0.2
+
+  bidi-js@1.1.0:
+    dependencies:
+      require-from-string: 2.0.2
 
   bn.js@4.12.5: {}
 
@@ -3928,8 +3871,6 @@ snapshots:
 
   builtin-status-codes@3.0.0: {}
 
-  cac@6.7.14: {}
-
   call-bind-apply-helpers@1.0.2:
     dependencies:
       es-errors: 1.3.0
@@ -3947,17 +3888,9 @@ snapshots:
       call-bind-apply-helpers: 1.0.2
       get-intrinsic: 1.3.0
 
-  chai@5.3.3:
-    dependencies:
-      assertion-error: 2.0.1
-      check-error: 2.1.3
-      deep-eql: 5.0.2
-      loupe: 3.2.1
-      pathval: 2.0.1
+  chai@6.3.0: {}
 
   chardet@2.1.0: {}
-
-  check-error@2.1.3: {}
 
   cipher-base@1.0.7:
     dependencies:
@@ -4003,7 +3936,7 @@ snapshots:
 
   create-require@1.1.1: {}
 
-  cross-spawn@7.0.6:
+  cross-spawn@7.1.2:
     dependencies:
       path-key: 3.1.1
       shebang-command: 2.0.0
@@ -4035,12 +3968,17 @@ snapshots:
   css-tree@2.2.1:
     dependencies:
       mdn-data: 2.0.28
-      source-map-js: 1.2.1
+      source-map-js: 1.3.0
 
   css-tree@2.3.1:
     dependencies:
       mdn-data: 2.0.30
-      source-map-js: 1.2.1
+      source-map-js: 1.3.0
+
+  css-tree@3.2.1:
+    dependencies:
+      mdn-data: 2.27.1
+      source-map-js: 1.3.0
 
   css-what@6.2.2: {}
 
@@ -4048,25 +3986,16 @@ snapshots:
     dependencies:
       css-tree: 2.2.1
 
-  cssstyle@4.6.0:
-    dependencies:
-      '@asamuzakjp/css-color': 3.2.0
-      rrweb-cssom: 0.8.0
-
   csstype@3.2.3: {}
 
-  data-urls@5.0.0:
+  data-urls@7.0.0:
     dependencies:
-      whatwg-mimetype: 4.0.0
-      whatwg-url: 14.2.0
-
-  debug@4.4.3:
-    dependencies:
-      ms: 2.1.3
+      whatwg-mimetype: 5.0.0
+      whatwg-url: 16.0.1
+    transitivePeerDependencies:
+      - '@noble/hashes'
 
   decimal.js@10.6.0: {}
-
-  deep-eql@5.0.2: {}
 
   deepmerge@4.3.1: {}
 
@@ -4144,13 +4073,13 @@ snapshots:
 
   entities@4.5.0: {}
 
-  entities@6.0.1: {}
+  entities@9.0.0: {}
 
   es-define-property@1.0.1: {}
 
   es-errors@1.3.0: {}
 
-  es-module-lexer@1.7.0: {}
+  es-module-lexer@2.3.2: {}
 
   es-object-atoms@1.1.2:
     dependencies:
@@ -4242,6 +4171,7 @@ snapshots:
       '@esbuild/win32-arm64': 0.28.2
       '@esbuild/win32-ia32': 0.28.2
       '@esbuild/win32-x64': 0.28.2
+    optional: true
 
   esprima@4.0.1: {}
 
@@ -4249,7 +4179,7 @@ snapshots:
 
   estree-walker@3.0.3:
     dependencies:
-      '@types/estree': 1.0.8
+      '@types/estree': 1.0.11
 
   events@3.3.0: {}
 
@@ -4273,10 +4203,6 @@ snapshots:
   fastq@1.19.1:
     dependencies:
       reusify: 1.1.0
-
-  fdir@6.5.0(picomatch@4.0.3):
-    optionalDependencies:
-      picomatch: 4.0.3
 
   fdir@6.5.0(picomatch@4.0.7):
     optionalDependencies:
@@ -4395,31 +4321,15 @@ snapshots:
       minimalistic-assert: 1.0.1
       minimalistic-crypto-utils: 1.0.1
 
-  html-encoding-sniffer@4.0.0:
+  html-encoding-sniffer@6.0.0:
     dependencies:
-      whatwg-encoding: 3.1.1
-
-  http-proxy-agent@7.0.2:
-    dependencies:
-      agent-base: 7.1.4
-      debug: 4.4.3
+      '@exodus/bytes': 1.16.0
     transitivePeerDependencies:
-      - supports-color
+      - '@noble/hashes'
 
   https-browserify@1.0.0: {}
 
-  https-proxy-agent@7.0.6:
-    dependencies:
-      agent-base: 7.1.4
-      debug: 4.4.3
-    transitivePeerDependencies:
-      - supports-color
-
   human-id@4.1.3: {}
-
-  iconv-lite@0.6.3:
-    dependencies:
-      safer-buffer: 2.1.2
 
   iconv-lite@0.7.0:
     dependencies:
@@ -4499,43 +4409,40 @@ snapshots:
   js-tokens@4.0.0:
     optional: true
 
-  js-tokens@9.0.1: {}
-
-  js-yaml@3.14.1:
+  js-yaml@3.15.3:
     dependencies:
       argparse: 1.0.10
       esprima: 4.0.1
 
-  js-yaml@4.2.0:
+  js-yaml@4.3.3:
     dependencies:
       argparse: 2.0.1
 
-  jsdom@26.1.0:
+  jsdom@29.1.1:
     dependencies:
-      cssstyle: 4.6.0
-      data-urls: 5.0.0
+      '@asamuzakjp/css-color': 5.1.11
+      '@asamuzakjp/dom-selector': 7.1.1
+      '@bramus/specificity': 2.4.7
+      '@csstools/css-syntax-patches-for-csstree': 1.1.17(css-tree@3.2.1)
+      '@exodus/bytes': 1.16.0
+      css-tree: 3.2.1
+      data-urls: 7.0.0
       decimal.js: 10.6.0
-      html-encoding-sniffer: 4.0.0
-      http-proxy-agent: 7.0.2
-      https-proxy-agent: 7.0.6
+      html-encoding-sniffer: 6.0.0
       is-potential-custom-element-name: 1.0.1
-      nwsapi: 2.2.28
-      parse5: 7.3.0
-      rrweb-cssom: 0.8.0
+      lru-cache: 11.6.8
+      parse5: 8.1.1
       saxes: 6.0.0
       symbol-tree: 3.2.4
-      tough-cookie: 5.1.2
+      tough-cookie: 6.1.1
+      undici: 7.30.5
       w3c-xmlserializer: 5.0.0
-      webidl-conversions: 7.0.0
-      whatwg-encoding: 3.1.1
-      whatwg-mimetype: 4.0.0
-      whatwg-url: 14.2.0
-      ws: 8.23.0
+      webidl-conversions: 8.0.1
+      whatwg-mimetype: 5.0.0
+      whatwg-url: 16.0.1
       xml-name-validator: 5.0.0
     transitivePeerDependencies:
-      - bufferutil
-      - supports-color
-      - utf-8-validate
+      - '@noble/hashes'
 
   jsonfile@4.0.0:
     optionalDependencies:
@@ -4600,9 +4507,7 @@ snapshots:
 
   lodash.startcase@4.4.0: {}
 
-  loupe@3.2.1: {}
-
-  lru-cache@10.4.3: {}
+  lru-cache@11.6.8: {}
 
   magic-string@0.30.19:
     dependencies:
@@ -4611,6 +4516,10 @@ snapshots:
   magic-string@0.30.21:
     dependencies:
       '@jridgewell/sourcemap-codec': 1.5.5
+
+  magic-string@1.5.4:
+    dependencies:
+      '@jridgewell/sourcemap-codec': 1.6.0
 
   math-intrinsics@1.1.0: {}
 
@@ -4624,12 +4533,14 @@ snapshots:
 
   mdn-data@2.0.30: {}
 
+  mdn-data@2.27.1: {}
+
   merge2@1.4.1: {}
 
   micromatch@4.0.8:
     dependencies:
       braces: 3.0.3
-      picomatch: 2.3.1
+      picomatch: 2.3.2
 
   miller-rabin@4.0.1:
     dependencies:
@@ -4641,8 +4552,6 @@ snapshots:
   minimalistic-crypto-utils@1.0.1: {}
 
   mri@1.2.0: {}
-
-  ms@2.1.3: {}
 
   nanoid@3.3.20: {}
 
@@ -4683,8 +4592,6 @@ snapshots:
     dependencies:
       boolbase: 1.0.0
 
-  nwsapi@2.2.28: {}
-
   object-inspect@1.14.0: {}
 
   object-is@1.1.6:
@@ -4702,6 +4609,8 @@ snapshots:
       es-object-atoms: 1.1.2
       has-symbols: 1.1.0
       object-keys: 1.1.1
+
+  obug@3.0.0: {}
 
   os-browserify@0.3.0: {}
 
@@ -4745,9 +4654,9 @@ snapshots:
       pbkdf2: 3.1.7
       safe-buffer: 5.2.1
 
-  parse5@7.3.0:
+  parse5@8.1.1:
     dependencies:
-      entities: 6.0.1
+      entities: 9.0.0
 
   path-browserify@1.0.1: {}
 
@@ -4758,10 +4667,6 @@ snapshots:
   path-parse@1.0.7: {}
 
   path-type@4.0.0: {}
-
-  pathe@2.0.3: {}
-
-  pathval@2.0.1: {}
 
   pbkdf2@3.1.7:
     dependencies:
@@ -4774,9 +4679,7 @@ snapshots:
 
   picocolors@1.1.1: {}
 
-  picomatch@2.3.1: {}
-
-  picomatch@4.0.3: {}
+  picomatch@2.3.2: {}
 
   picomatch@4.0.7: {}
 
@@ -4840,7 +4743,7 @@ snapshots:
   read-yaml-file@1.1.0:
     dependencies:
       graceful-fs: 4.2.11
-      js-yaml: 3.14.1
+      js-yaml: 3.15.3
       pify: 4.0.1
       strip-bom: 3.0.0
 
@@ -4859,6 +4762,8 @@ snapshots:
       inherits: 2.0.4
       string_decoder: 1.4.0
       util-deprecate: 1.0.2
+
+  require-from-string@2.0.2: {}
 
   resolve-from@5.0.0: {}
 
@@ -4899,43 +4804,45 @@ snapshots:
       '@rolldown/binding-win32-arm64-msvc': 1.3.4
       '@rolldown/binding-win32-x64-msvc': 1.3.4
 
-  rollup-plugin-dts@6.2.3(rollup@4.52.4)(typescript@5.9.3):
+  rollup-plugin-dts@6.2.3(rollup@4.71.1)(typescript@5.9.3):
     dependencies:
       magic-string: 0.30.19
-      rollup: 4.52.4
+      rollup: 4.71.1
       typescript: 5.9.3
     optionalDependencies:
       '@babel/code-frame': 7.27.1
 
-  rollup@4.52.4:
+  rollup@4.71.1:
     dependencies:
-      '@types/estree': 1.0.8
+      '@types/estree': 1.0.11
     optionalDependencies:
-      '@rollup/rollup-android-arm-eabi': 4.52.4
-      '@rollup/rollup-android-arm64': 4.52.4
-      '@rollup/rollup-darwin-arm64': 4.52.4
-      '@rollup/rollup-darwin-x64': 4.52.4
-      '@rollup/rollup-freebsd-arm64': 4.52.4
-      '@rollup/rollup-freebsd-x64': 4.52.4
-      '@rollup/rollup-linux-arm-gnueabihf': 4.52.4
-      '@rollup/rollup-linux-arm-musleabihf': 4.52.4
-      '@rollup/rollup-linux-arm64-gnu': 4.52.4
-      '@rollup/rollup-linux-arm64-musl': 4.52.4
-      '@rollup/rollup-linux-loong64-gnu': 4.52.4
-      '@rollup/rollup-linux-ppc64-gnu': 4.52.4
-      '@rollup/rollup-linux-riscv64-gnu': 4.52.4
-      '@rollup/rollup-linux-riscv64-musl': 4.52.4
-      '@rollup/rollup-linux-s390x-gnu': 4.52.4
-      '@rollup/rollup-linux-x64-gnu': 4.52.4
-      '@rollup/rollup-linux-x64-musl': 4.52.4
-      '@rollup/rollup-openharmony-arm64': 4.52.4
-      '@rollup/rollup-win32-arm64-msvc': 4.52.4
-      '@rollup/rollup-win32-ia32-msvc': 4.52.4
-      '@rollup/rollup-win32-x64-gnu': 4.52.4
-      '@rollup/rollup-win32-x64-msvc': 4.52.4
+      '@rollup/rollup-android-arm-eabi': 4.71.1
+      '@rollup/rollup-android-arm64': 4.71.1
+      '@rollup/rollup-android-x64': 4.71.1
+      '@rollup/rollup-darwin-arm64': 4.71.1
+      '@rollup/rollup-darwin-x64': 4.71.1
+      '@rollup/rollup-freebsd-arm64': 4.71.1
+      '@rollup/rollup-freebsd-x64': 4.71.1
+      '@rollup/rollup-linux-arm-gnueabihf': 4.71.1
+      '@rollup/rollup-linux-arm-musleabihf': 4.71.1
+      '@rollup/rollup-linux-arm64-gnu': 4.71.1
+      '@rollup/rollup-linux-arm64-musl': 4.71.1
+      '@rollup/rollup-linux-loong64-gnu': 4.71.1
+      '@rollup/rollup-linux-loong64-musl': 4.71.1
+      '@rollup/rollup-linux-ppc64-gnu': 4.71.1
+      '@rollup/rollup-linux-ppc64-musl': 4.71.1
+      '@rollup/rollup-linux-riscv64-gnu': 4.71.1
+      '@rollup/rollup-linux-riscv64-musl': 4.71.1
+      '@rollup/rollup-linux-s390x-gnu': 4.71.1
+      '@rollup/rollup-linux-x64-gnu': 4.71.1
+      '@rollup/rollup-linux-x64-musl': 4.71.1
+      '@rollup/rollup-openbsd-x64': 4.71.1
+      '@rollup/rollup-openharmony-arm64': 4.71.1
+      '@rollup/rollup-win32-arm64-msvc': 4.71.1
+      '@rollup/rollup-win32-ia32-msvc': 4.71.1
+      '@rollup/rollup-win32-x64-gnu': 4.71.1
+      '@rollup/rollup-win32-x64-msvc': 4.71.1
       fsevents: 2.3.3
-
-  rrweb-cssom@0.8.0: {}
 
   run-parallel@1.2.0:
     dependencies:
@@ -4953,15 +4860,15 @@ snapshots:
 
   safer-buffer@2.1.2: {}
 
+  sax@1.8.1: {}
+
   saxes@6.0.0:
     dependencies:
       xmlchars: 2.2.0
 
-  semver@7.7.2: {}
+  semver@7.8.6: {}
 
-  serialize-javascript@6.0.2:
-    dependencies:
-      randombytes: 2.1.0
+  serialize-javascript@7.1.7: {}
 
   set-function-length@1.2.2:
     dependencies:
@@ -5014,17 +4921,15 @@ snapshots:
       side-channel-map: 1.0.1
       side-channel-weakmap: 1.0.2
 
-  siginfo@2.0.0: {}
-
   signal-exit@4.1.0: {}
 
   slash@3.0.0: {}
 
-  smob@1.5.0: {}
-
-  source-map-js@1.2.1: {}
+  smob@1.6.2: {}
 
   source-map-js@1.2.4: {}
+
+  source-map-js@1.3.0: {}
 
   source-map-support@0.5.21:
     dependencies:
@@ -5035,14 +4940,12 @@ snapshots:
 
   spawndamnit@3.0.1:
     dependencies:
-      cross-spawn: 7.0.6
+      cross-spawn: 7.1.2
       signal-exit: 4.1.0
 
   sprintf-js@1.0.3: {}
 
-  stackback@0.0.2: {}
-
-  std-env@3.10.0: {}
+  std-env@4.3.0: {}
 
   stream-browserify@3.0.0:
     dependencies:
@@ -5074,30 +4977,26 @@ snapshots:
 
   strip-bom@3.0.0: {}
 
-  strip-literal@3.1.0:
-    dependencies:
-      js-tokens: 9.0.1
-
   supports-preserve-symlinks-flag@1.0.0: {}
 
-  svgo@3.3.2:
+  svgo@3.3.5:
     dependencies:
-      '@trysound/sax': 0.2.0
       commander: 7.2.0
       css-select: 5.2.2
       css-tree: 2.3.1
       css-what: 6.2.2
       csso: 5.0.5
       picocolors: 1.1.1
+      sax: 1.8.1
 
   symbol-tree@3.2.4: {}
 
   term-size@2.2.1: {}
 
-  terser@5.44.0:
+  terser@5.51.4:
     dependencies:
       '@jridgewell/source-map': 0.3.11
-      acorn: 8.15.0
+      acorn: 8.19.2
       commander: 2.20.3
       source-map-support: 0.5.21
 
@@ -5105,26 +5004,20 @@ snapshots:
     dependencies:
       setimmediate: 1.0.5
 
-  tinybench@2.9.0: {}
+  tinybench@6.2.6: {}
 
-  tinyexec@0.3.2: {}
+  tinyexec@1.6.0: {}
 
   tinyglobby@0.2.17:
     dependencies:
       fdir: 6.5.0(picomatch@4.0.7)
       picomatch: 4.0.7
 
-  tinypool@1.1.1: {}
+  tldts-core@7.6.10: {}
 
-  tinyrainbow@2.0.0: {}
-
-  tinyspy@4.0.6: {}
-
-  tldts-core@6.1.86: {}
-
-  tldts@6.1.86:
+  tldts@7.6.10:
     dependencies:
-      tldts-core: 6.1.86
+      tldts-core: 7.6.10
 
   to-buffer@1.2.2:
     dependencies:
@@ -5136,11 +5029,11 @@ snapshots:
     dependencies:
       is-number: 7.0.0
 
-  tough-cookie@5.1.2:
+  tough-cookie@6.1.1:
     dependencies:
-      tldts: 6.1.86
+      tldts: 7.6.10
 
-  tr46@5.1.1:
+  tr46@6.0.0:
     dependencies:
       punycode: 2.3.1
 
@@ -5167,6 +5060,8 @@ snapshots:
 
   undici-types@7.14.0: {}
 
+  undici@7.30.5: {}
+
   universalify@0.1.2: {}
 
   url@0.11.4:
@@ -5184,51 +5079,15 @@ snapshots:
       is-typed-array: 1.1.15
       which-typed-array: 1.1.24
 
-  vite-node@3.2.4(@types/node@24.7.0)(lightningcss@1.33.0)(terser@5.44.0)(tsx@4.20.6):
+  vite-plugin-node-polyfills@0.25.0(rollup@4.71.1)(vite@8.4.0(@types/node@24.7.0)(esbuild@0.28.2)(terser@5.51.4)(tsx@4.20.6)):
     dependencies:
-      cac: 6.7.14
-      debug: 4.4.3
-      es-module-lexer: 1.7.0
-      pathe: 2.0.3
-      vite: 7.3.8(@types/node@24.7.0)(lightningcss@1.33.0)(terser@5.44.0)(tsx@4.20.6)
-    transitivePeerDependencies:
-      - '@types/node'
-      - jiti
-      - less
-      - lightningcss
-      - sass
-      - sass-embedded
-      - stylus
-      - sugarss
-      - supports-color
-      - terser
-      - tsx
-      - yaml
-
-  vite-plugin-node-polyfills@0.25.0(rollup@4.52.4)(vite@8.4.0(@types/node@24.7.0)(esbuild@0.28.2)(terser@5.44.0)(tsx@4.20.6)):
-    dependencies:
-      '@rollup/plugin-inject': 5.0.5(rollup@4.52.4)
+      '@rollup/plugin-inject': 5.0.5(rollup@4.71.1)
       node-stdlib-browser: 1.3.1
-      vite: 8.4.0(@types/node@24.7.0)(esbuild@0.28.2)(terser@5.44.0)(tsx@4.20.6)
+      vite: 8.4.0(@types/node@24.7.0)(esbuild@0.28.2)(terser@5.51.4)(tsx@4.20.6)
     transitivePeerDependencies:
       - rollup
 
-  vite@7.3.8(@types/node@24.7.0)(lightningcss@1.33.0)(terser@5.44.0)(tsx@4.20.6):
-    dependencies:
-      esbuild: 0.28.2
-      fdir: 6.5.0(picomatch@4.0.3)
-      picomatch: 4.0.3
-      postcss: 8.5.33
-      rollup: 4.52.4
-      tinyglobby: 0.2.17
-    optionalDependencies:
-      '@types/node': 24.7.0
-      fsevents: 2.3.3
-      lightningcss: 1.33.0
-      terser: 5.44.0
-      tsx: 4.20.6
-
-  vite@8.4.0(@types/node@24.7.0)(esbuild@0.28.2)(terser@5.44.0)(tsx@4.20.6):
+  vite@8.4.0(@types/node@24.7.0)(esbuild@0.28.2)(terser@5.51.4)(tsx@4.20.6):
     dependencies:
       lightningcss: 1.33.0
       picomatch: 4.0.7
@@ -5240,50 +5099,30 @@ snapshots:
       esbuild: 0.28.2
       fsevents: 2.3.3
       napi-windows-process-start-time: 0.1.0
-      terser: 5.44.0
+      terser: 5.51.4
       tsx: 4.20.6
 
-  vitest@3.2.7(@types/node@24.7.0)(jsdom@26.1.0)(lightningcss@1.33.0)(terser@5.44.0)(tsx@4.20.6):
+  vitest@5.1.2(@types/node@24.7.0)(jsdom@29.1.1)(vite@8.4.0(@types/node@24.7.0)(esbuild@0.28.2)(terser@5.51.4)(tsx@4.20.6)):
     dependencies:
       '@types/chai': 5.2.3
-      '@vitest/expect': 3.2.7
-      '@vitest/mocker': 3.2.7(vite@7.3.8(@types/node@24.7.0)(lightningcss@1.33.0)(terser@5.44.0)(tsx@4.20.6))
-      '@vitest/pretty-format': 3.2.7
-      '@vitest/runner': 3.2.7
-      '@vitest/snapshot': 3.2.7
-      '@vitest/spy': 3.2.7
-      '@vitest/utils': 3.2.7
-      chai: 5.3.3
-      debug: 4.4.3
+      '@vitest/mocker': 5.1.2(vite@8.4.0(@types/node@24.7.0)(esbuild@0.28.2)(terser@5.51.4)(tsx@4.20.6))
+      chai: 6.3.0
+      es-module-lexer: 2.3.2
       expect-type: 1.4.0
-      magic-string: 0.30.19
-      pathe: 2.0.3
-      picomatch: 4.0.3
-      std-env: 3.10.0
-      tinybench: 2.9.0
-      tinyexec: 0.3.2
+      magic-string: 1.5.4
+      obug: 3.0.0
+      picomatch: 4.0.7
+      std-env: 4.3.0
+      tinybench: 6.2.6
+      tinyexec: 1.6.0
       tinyglobby: 0.2.17
-      tinypool: 1.1.1
-      tinyrainbow: 2.0.0
-      vite: 7.3.8(@types/node@24.7.0)(lightningcss@1.33.0)(terser@5.44.0)(tsx@4.20.6)
-      vite-node: 3.2.4(@types/node@24.7.0)(lightningcss@1.33.0)(terser@5.44.0)(tsx@4.20.6)
-      why-is-node-running: 2.3.0
+      vite: 8.4.0(@types/node@24.7.0)(esbuild@0.28.2)(terser@5.51.4)(tsx@4.20.6)
+      why-is-node-running: 3.2.1
     optionalDependencies:
       '@types/node': 24.7.0
-      jsdom: 26.1.0
+      jsdom: 29.1.1
     transitivePeerDependencies:
-      - jiti
-      - less
-      - lightningcss
       - msw
-      - sass
-      - sass-embedded
-      - stylus
-      - sugarss
-      - supports-color
-      - terser
-      - tsx
-      - yaml
 
   vm-browserify@1.1.2: {}
 
@@ -5291,18 +5130,17 @@ snapshots:
     dependencies:
       xml-name-validator: 5.0.0
 
-  webidl-conversions@7.0.0: {}
+  webidl-conversions@8.0.1: {}
 
-  whatwg-encoding@3.1.1:
+  whatwg-mimetype@5.0.0: {}
+
+  whatwg-url@16.0.1:
     dependencies:
-      iconv-lite: 0.6.3
-
-  whatwg-mimetype@4.0.0: {}
-
-  whatwg-url@14.2.0:
-    dependencies:
-      tr46: 5.1.1
-      webidl-conversions: 7.0.0
+      '@exodus/bytes': 1.16.0
+      tr46: 6.0.0
+      webidl-conversions: 8.0.1
+    transitivePeerDependencies:
+      - '@noble/hashes'
 
   which-typed-array@1.1.24:
     dependencies:
@@ -5318,12 +5156,7 @@ snapshots:
     dependencies:
       isexe: 2.0.0
 
-  why-is-node-running@2.3.0:
-    dependencies:
-      siginfo: 2.0.0
-      stackback: 0.0.2
-
-  ws@8.23.0: {}
+  why-is-node-running@3.2.1: {}
 
   xml-name-validator@5.0.0: {}
 
